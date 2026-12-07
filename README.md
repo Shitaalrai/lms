@@ -13,4 +13,4 @@ Frontend for **Lunar LMS**, a learning management system where trainers publish 
 ## Tech stack
 
 - React + Vite (JavaScript)
-- Tailwind CSS
+- Tailwind CSS.
