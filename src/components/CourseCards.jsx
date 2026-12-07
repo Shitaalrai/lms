@@ -1,38 +1,12 @@
 import React, { useState } from "react";
 import Badge from "./ui/Badge";
+import Avatar from "./ui/Avatar";
+import Button from "./ui/Button";
+import { FaStar } from "react-icons/fa6";
 
 function CourseCards() {
   const [Courses] = [
     [
-      {
-        id: "3fa85f64-5717-4562-b3fc-2c963f66afa1",
-        title: "Complete React JS Development",
-        subtitle:
-          "Master React from beginner to advanced with practical projects",
-        slug: "complete-react-js-development",
-        category_name: "Web Development",
-        category_full_path:
-          "Development > Web Development > Frontend Development",
-        price_detail: {
-          currency: "NPR",
-          amount: "5000.00",
-          discount_amount: "1000.00",
-          final_amount: "4000.00",
-        },
-        trainer_name: "Rahul Sharma",
-        trainer_username: "rahulsharma",
-        thumbnail:
-          "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800",
-        difficulty_level: "beginner",
-        average_rating: "4.8",
-        total_reviews: 245,
-        total_students: 1850,
-        total_lessons: 65,
-        total_duration_seconds: 28800,
-        is_featured: true,
-        is_video_free: true,
-        video: "https://example.com/videos/react-introduction.mp4",
-      },
       {
         id: "3fa85f64-5717-4562-b3fc-2c963f66afa2",
         title: "Full Stack Web Development with MERN",
@@ -151,22 +125,52 @@ function CourseCards() {
     <>
       {Courses.map((course, i) => {
         return (
-          
-            <div className="courseCard ">
-              <div className="relative h-[15rem]">
-                <img
-                  src={course.thumbnail}
-                  alt=""
-                  className="w-full rounded-2xl h-full object-cover"
-                />
-                <Badge badgeType="featured" className="absolute top-5 right-5">
-                  Featured
-                </Badge>
+          <div className="courseCard w-[21rem] cursor-pointer">
+            <div className="relative h-[15rem]">
+              <img
+                src={course.thumbnail}
+                alt=""
+                className="w-full rounded-t-xl h-full object-cover"
+              />
+              {course.is_featured && <Badge badgeType="featured" className="absolute top-5 right-5">  Featured
+              </Badge> }
+            </div>
+            <div className="flex flex-col gap-2 px-4 py-2">
+              <div>
+                <span className="text-purple-600 text-sm font-semibold">{course.category_name}</span>
               </div>
               <div>
-                <p>{course.title}</p>
+                <p className="text-[18px] font-bold">{course.title}</p>
+              </div>
+              <div className="flex gap-2 items-center">
+                <div className="h-8 w-8">
+                  <Avatar name={course.trainer_name} />
+                </div>
+                <span className="text-[14px] text-gray-400">
+                  {course.trainer_name}
+                </span>
+              </div>
+              <div className="flex justify-between items-center text-[14px]">
+                <div className="flex items-center">
+                <span className="flex gap-2  text-gray-400"><FaStar size={20} color="yellow" /><span className="text-black font-bold">{course.average_rating}</span></span>
+                <span className=" text-gray-400">({course.total_reviews})</span>
+                </div>
+                <div className="flex gap-2">
+                  <span className=" text-gray-400">
+                    {course.total_lessons} lessons
+                  </span>
+                  <span className="text-gray-400">
+                    · {course.difficulty_level}
+                  </span>
+                </div>
+              </div>
+              <div className="h-0.1 w-full border text-gray-300"></div>
+              <div className="flex justify-between items-center">
+                <span className="text-lg font-bold">{course.price_detail.currency} {course.price_detail.amount}</span>
+                <Button btnType="secondary">View</Button>
               </div>
             </div>
+          </div>
         );
       })}
     </>
