@@ -5,6 +5,7 @@ import Input from "../../components/ui/Input.jsx";
 import Tag from "../../components/ui/Tag.jsx";
 import Badge from "../../components/ui/Badge.jsx";
 import Avatar from "../../components/ui/Avatar.jsx";
+import { FaArrowTrendUp, FaUser } from "react-icons/fa6";
 import { FaCode, FaUser } from "react-icons/fa6";
 import { IoChatboxOutline, IoMoonOutline } from "react-icons/io5";
 import Section from "../../components/ui/Section.jsx";
@@ -15,6 +16,13 @@ import { BsCurrencyDollar } from "react-icons/bs";
 import CourseCards from "../../components/CourseCards.jsx";
 
 const HomePage = () => {
+  const stats = [
+    { value: "25,000+", label: "Active learners" },
+    { value: "320+", label: "Courses" },
+    { value: "140", label: "Verified trainers" },
+    { value: "4.7", label: "Average rating" },
+  ];
+
   const category = [
     {
       title: "Programming",
@@ -58,6 +66,17 @@ const HomePage = () => {
       iconBg: "bg-rose-100",
       iconColor: "text-rose-600",
     },
+  ];
+
+  const trending = [
+    { title: "Next.js" },
+    { title: "Python" },
+    { title: "Figma" },
+    { title: "SQL" },
+    { title: "ILETS" },
+    { title: "Flutter" },
+    { title: "Digital Marketing" },
+    { title: "Excel" },
   ];
 
   return (
@@ -137,11 +156,73 @@ const HomePage = () => {
       </Section>
 
       {/* card section part  */}
-      <Section title={"Featured Courses"} subtitle={"Hand-picked by our team"}>
-        <div className="grid grid-cols-5 gap-4">
+      <Section
+        title={"Featured Courses"}
+        subtitle={"Hand-picked by our team"}
+        linkLabel={"View all"}
+        linkTo="/courses"
+      >
+        <div className="grid grid-cols-4 gap-4 justify-center">
           <CourseCards />
         </div>
       </Section>
+
+      {/* trending insight part */}
+      <Section
+        title={
+          <span className="flex gap-2 items-center">
+            <FaArrowTrendUp size={20} /> Trending searches this week
+          </span>
+        }
+        subtitle={"What learner in Nepal are looking for right now"}
+        className="mx-15 my-8 card"
+        linkLabel={"See insights"}
+        linkTo="/trending"
+      >
+        <div className="flex gap-2">
+          {trending.map((trend, i) => {
+            return (
+              <span className="inline-flex gap-4 text-[14px] cursor-pointer font-semibold items-center rounded-xl border py-1 px-3 border-[#E6E8F0] bg-white">
+                <FaArrowTrendUp size={15} /> {trend.title}
+              </span>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* Status part */}
+      <div>
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-6 mx-15 my-10">
+          {stats.map((item) => (
+            <div
+              key={item.value}
+              className="flex flex-col gap-3 justify-center items-center border border-[#E6E8F0] bg-white px-4 py-6 rounded-xl"
+            >
+              <h2 className="text-4xl font-bold text-primary">{item.value}</h2>
+              <p className="text-sm font-semibold text-gray-500">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* last section  */}
+      <div className="mx-15 mb-15 flex justify-between items-center rounded-2xl border border-[#E6E8F0] bg-black p-8 h-[8rem]">
+        <div>
+          <h1 className="text-2xl text-white font-bold">
+            {" "}
+            Share what you know. Earn while you teach.
+          </h1>
+          <p className="text-gray-400 text-[14px]">
+            Apply as a trainer, publish your course and get paid directly to
+            eSewa, Khalti or your bank.
+          </p>
+        </div>
+        <div>
+          <Button btnType="accent">Become a tainer</Button>
+        </div>
+      </div>
     </>
   );
 };
