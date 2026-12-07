@@ -1,8 +1,13 @@
 import React from 'react'
+import Section from '../../components/ui/Section'
 
 const CourseCatalogPage = () => {
   return (
-    <div>CourseCatalogPage</div>
+    <>
+      <Section title={"All Courses"} subtitle={"showing 118 courses for 'programming'"}>
+       
+      </Section>
+    </>
   )
 }
 

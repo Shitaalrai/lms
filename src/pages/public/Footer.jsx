@@ -25,7 +25,7 @@ const Footer = () => {
   return (
     <footer className="w-full bg-slate-900 text-white">
       <div className="px-16 py-12">
-        <div className="grid gap-10 md:grid-cols-6">
+        <div className="grid gap-10   md:grid-cols-6">
           <div className='col-span-2'>
             <div className="flex items-center gap-2">
               <span className="flex size-8 items-center justify-center rounded-full bg-primary text-white">
@@ -44,7 +44,7 @@ const Footer = () => {
               <h3 className="text-sm font-semibold">{fl.title}</h3>
               <ul className="mt-3 space-y-2">
                 {fl.links.map((link) => (
-                  <li key={link}>
+                  <li key={link} >
                     <span
                       className="text-sm text-slate-400 transition-colors hover:text-white"
                     >
