@@ -1,6 +1,6 @@
 # Lunar LMS Frontend
 
-Frontend for **Lunar LMS**, a learning management system where trainers publish courses and learners enroll, pay (eSewa, Khalti or bank transfer) and learn. Built with React, Vite and Tailwind CSS, and connected to the Lunar LMS REST API.
+Frontend for **Lunar LMS**, a learning management system where trainers publish courses and learners enroll. Built with React, Vite and Tailwind CSS, and connected to the Lunar LMS REST API.
 
 ## Features
 
