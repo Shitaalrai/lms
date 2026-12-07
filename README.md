@@ -1,16 +1,16 @@
-# React + Vite
+# Lunar LMS Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend for **Lunar LMS**, a learning management system where trainers publish courses and learners enroll, pay (eSewa, Khalti or bank transfer) and learn. Built with React, Vite and Tailwind CSS, and connected to the Lunar LMS REST API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Public site:** home, course catalog, course detail, trending searches, community Q&A, trainer profiles
+- **Auth:** login, sign up, email OTP verification, password reset
+- **Learner:** dashboard, my courses, orders, lesson player, profile
+- **Trainer:** dashboard, course builder, earnings and payouts, online classes
+- **Admin:** overview, users, trainers, course moderation, payment verification, finance, categories, search analytics, YouTube channels
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React + Vite (JavaScript)
+- Tailwind CSS
