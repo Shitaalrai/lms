@@ -15,7 +15,7 @@ const Section = ({
       <div className="mb-4 flex items-center justify-between gap-4">
         <div>
           <h2 className="text-[22px] font-bold tracking-wide">{title}</h2>
-          {subtitle && <p className='text-[14px]'> {subtitle} </p>}
+          {subtitle && <p className='text-[14px] text-gray-500'> {subtitle} </p>}
         </div>
         {linkLabel && (
           <Link
