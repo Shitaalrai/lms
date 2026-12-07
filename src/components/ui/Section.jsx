@@ -7,12 +7,16 @@ const Section = ({
   linkLabel,
   linkTo = '/',
   className = '',
+  subtitle,
   children,
 }) => {
   return (
     <section className={`px-16  py-2 lg:py-4 ${className}`}>
       <div className="mb-4 flex items-center justify-between gap-4">
-        <h2 className="text-[22px] font-bold tracking-wide">{title}</h2>
+        <div>
+          <h2 className="text-[22px] font-bold tracking-wide">{title}</h2>
+          {subtitle && <p className='text-[14px]'> {subtitle} </p>}
+        </div>
         {linkLabel && (
           <Link
             to={linkTo}
