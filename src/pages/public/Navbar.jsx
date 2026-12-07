@@ -45,9 +45,9 @@ const UserMenu = ({ user, logout, hasUnread }) => {
 
   return (
     <>
-     
 
-    
+
+
 
       <div className="relative">
         <button
@@ -55,26 +55,25 @@ const UserMenu = ({ user, logout, hasUnread }) => {
           onClick={() => setOpen((prev) => !prev)}
           className="cursor-pointer"
         >
-         <div className="flex items-center gap-2.5 rounded-full bg-white py-1 pl-1 pr-3 transition hover:bg-[#F6F7FB]">
-  <div className="h-9 w-9 shrink-0">
-    <Avatar name={user.name} />
-  </div>
-  <div className="max-w-[140px] truncate text-[13px] font-semibold text-[#14142B]">
-    {user.name}
-  </div>
-  <FaChevronDown
-    size={12}
-    className={`shrink-0 text-[#6B6F85] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-  />
-</div>
+          <div className="flex items-center gap-2.5 rounded-full bg-white py-1 pl-1 pr-3 transition hover:bg-[#F6F7FB]">
+            <div className="h-9 w-9 shrink-0">
+              <Avatar name={user.name} />
+            </div>
+            <div className="max-w-[140px] truncate text-[13px] font-semibold text-[#14142B]">
+              {user.name}
+            </div>
+            <FaChevronDown
+              size={12}
+              className={`shrink-0 text-[#6B6F85] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+            />
+          </div>
         </button>
 
         <div
-          className={`absolute right-0 z-10 mt-2 w-64 rounded-lg border border-gray-200 bg-white p-2 shadow-lg transition-all duration-300 ease-out ${
-            open
+          className={`absolute right-0 z-10 mt-2 w-64 rounded-lg border border-gray-200 bg-white p-2 shadow-lg transition-all duration-300 ease-out ${open
               ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
               : "pointer-events-none -translate-y-2 scale-95 opacity-0"
-          }`}
+            }`}
         >
           <div className="border-b border-gray-200 px-3 pb-3 pt-2">
             <p className="truncate text-sm font-semibold text-gray-900">{user.email}</p>
@@ -123,16 +122,15 @@ const Navbar = ({ hasUnread }) => {
   }, [pathname]);
 
   const mobileLinkClass = ({ isActive }) =>
-    `block rounded-xl px-4 py-3 text-base font-semibold transition-colors duration-200 ${
-      isActive
-        ? "bg-blue-50 text-blue-700"
-        : "text-gray-600 hover:bg-slate-50 hover:text-gray-900"
+    `block rounded-xl px-4 py-3 text-base font-semibold transition-colors duration-200 ${isActive
+      ? "bg-blue-50 text-blue-700"
+      : "text-gray-600 hover:bg-slate-50 hover:text-gray-900"
     }`;
 
   return (
     <header className="relative w-full border-b border-slate-200 bg-white">
-      <div className="flex h-16 items-center justify-between px-4 sm:px-8 lg:px-16">
-        <div className="flex min-w-0 items-center gap-10">
+      <div className="flex h-16 items-center justify-between px-4 sm:px-8 lg:px-16 ">
+        <div className="flex min-w-0 items-center gap-10 ">
           <Link to="/" className="flex items-center gap-2">
             <span className="flex size-8 items-center justify-center rounded-full bg-primary text-white">
               <FaBook size={16} />
@@ -146,8 +144,7 @@ const Navbar = ({ hasUnread }) => {
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `text-sm font-semibold transition-colors hover:text-primary ${
-                    isActive ? "text-primary" : "text-slate-600"
+                  `text-sm font-semibold transition-colors hover:text-primary ${isActive ? "text-primary" : "text-slate-600"
                   }`
                 }
               >
@@ -167,7 +164,7 @@ const Navbar = ({ hasUnread }) => {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            
+
             className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gray-300 text-gray-600 transition-colors duration-200 hover:bg-slate-50 hover:text-gray-900 lg:hidden"
           >
             {menuOpen ? <FiX size={18} /> : <FiMenu size={18} />}
@@ -177,9 +174,8 @@ const Navbar = ({ hasUnread }) => {
 
       <div
         id="mobile-menu"
-        className={`absolute left-0 right-0 top-full z-40 overflow-hidden border-b-2 border-slate-200 bg-white shadow-lg transition-all duration-300 ease-out lg:hidden ${
-          menuOpen ? "max-h-[75vh] opacity-100" : "max-h-0 opacity-0"
-        }`}
+        className={`absolute left-0 right-0 top-full z-40 overflow-hidden border-b-2 border-slate-200 bg-white shadow-lg transition-all duration-300 ease-out lg:hidden ${menuOpen ? "max-h-[75vh] opacity-100" : "max-h-0 opacity-0"
+          }`}
       >
         <div className="flex max-h-[75vh] flex-col gap-1 overflow-y-auto p-3">
           {navLinks.map((link) => (
