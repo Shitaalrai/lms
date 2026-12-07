@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+
+  --color-primary: #5b4bdb;
+  --color-primary-dark: #4637b8;
+  --color-primary-tint: #eeebff;
+  --color-bg: #f6f7fb;
+
+  --radius-btn: 10px;
+}
+
+body {
+  @apply bg-bg font-sans text-sm leading-normal text-slate-900 antialiased;
+}
+
+.card {
+ @apply  rounded-2xl border border-[#E6E8F0] bg-white p-5 
+}
+.btn {
+  @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-btn border border-transparent px-4 text-sm font-semibold leading-none whitespace-nowrap;
+}
+
+.btn:not(:disabled) {
+  @apply transition-[color,background-color,border-color,scale];
+}
+
+.btn:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+.btn:active:not(:disabled) {
+  @apply scale-[0.97];
+}
+
+.btn:disabled {
+  @apply cursor-not-allowed opacity-55 pointer-events-none;
+}
+
+.btn-primary {
+  @apply bg-primary text-white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  @apply bg-primary-dark;
+}
+
+.btn-accent {
+  @apply bg-amber-400 text-slate-900;
+}
+
+.btn-accent:hover:not(:disabled) {
+  @apply bg-amber-500;
+}
+
+.btn-secondary {
+  @apply border-slate-200 bg-white text-slate-900;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  @apply border-slate-300 bg-bg;
+}
+
+.btn-approve {
+  @apply bg-emerald-500 text-white;
+}
+
+.btn-approve:hover:not(:disabled) {
+  @apply bg-emerald-600;
+}
+
+.btn-reject {
+  @apply border-red-200 bg-white text-red-500;
+}
+
+.btn-reject:hover:not(:disabled) {
+  @apply border-red-500 bg-red-50;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-primary;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  @apply bg-primary-tint;
+}
+
+.input {
+  @apply block h-10 w-full rounded-btn border border-slate-200 bg-white px-3 text-sm text-slate-900 transition-[border-color,box-shadow];
+}
+
+.input::placeholder {
+  @apply text-slate-500;
+}
+
+.input:hover:not(:disabled) {
+  @apply border-slate-300;
+}
+
+.input:focus {
+  @apply border-slate-400 outline-none ring-4 ring-slate-200/60 shadow-[0_0_12px_rgba(148,163,184,0.35)];
+}
+
+.input:disabled {
+  @apply cursor-not-allowed bg-bg text-slate-500;
+}
+
+.input-icon {
+  @apply pl-[42px];
+}
+
+.field {
+  @apply relative block;
+}
+
+.field-icon {
+  @apply pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-slate-500;
+}
+
+.label {
+  @apply mb-1.5 block text-xs font-semibold;
+}
+
+.tag {
+  @apply inline-flex h-6 cursor-pointer items-center gap-1 rounded-full border border-transparent px-2.5 text-xs font-semibold leading-none whitespace-nowrap;
+}
+
+.tag:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+.tag:disabled {
+  @apply cursor-not-allowed opacity-60 pointer-events-none;
+}
+
+.tag-chip {
+  @apply border-slate-200 bg-white text-slate-900;
+}
+
+.tag-selected {
+  @apply bg-slate-900 text-white;
+}
+
+.badge {
+  @apply inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs font-semibold leading-none whitespace-nowrap;
+}
+
+.badge-published {
+  @apply bg-emerald-50 text-emerald-600;
+}
+
+.badge-review {
+  @apply bg-blue-50 text-blue-600;
+}
+
+.badge-pending {
+  @apply bg-amber-100 text-amber-600;
+}
+
+.badge-rejected {
+  @apply bg-red-50 text-red-600;
+}
+
+.badge-featured {
+  @apply bg-indigo-50 text-indigo-600;
+}
+
+.badge-draft {
+  @apply bg-slate-200 text-slate-600;
+}
+/* 
+h1: 30px,bold
+h2 : 22 px, bold
+heading 3: 16px bold,
+texts:14px,
+captions/sub-text:12px
+
+
+*/
