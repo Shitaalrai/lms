@@ -245,7 +245,7 @@ const HomePage = () => {
         linkLabel={"All categories"}
         linkTo="/courses"
       >
-        <div className="grid grid-cols-6 gap-4">
+        <div className="grid grid-cols-3 gap-4 md:grid-cols-6 md:gap-4">
           {category.map((catagories, i) => {
             return (
               <div
@@ -285,27 +285,6 @@ const HomePage = () => {
         </div>
       </Section>
 
-      {/* trending insight part */}
-      <Section
-        className="mx-16 my-2 lg:my-4 card"
-        title={
-          <span className="flex gap-2 items-center">
-            <FaArrowTrendUp size={20} /> Trending searches this week
-          </span>
-        }
-        subtitle={"What learner in Nepal are looking for right now"}
-        linkLabel={"See insights"}
-        linkTo="/trending"
-      >
-        <div className="flex flex-wrap gap-2">
-          {trending.map((trend) => (
-            <Tag key={trend.title}>
-              <FaArrowTrendUp size={15} /> {trend.title}
-            </Tag>
-          ))}
-        </div>
-      </Section>
-
       {/* Status part */}
       <Section>
         <div>
@@ -326,19 +305,19 @@ const HomePage = () => {
       </Section>
 
       <Section>
-        <div className=" flex justify-between  items-center rounded-2xl border border-[#E6E8F0] bg-black p-8 h-[8rem]">
+        <div className="flex justify-between items-center rounded-2xl border border-[#E6E8F0] bg-black p-8 min-h-[8rem]">
           <div>
-            <h1 className="text-2xl text-white font-bold">
+            <h1 className="text-lg md:text-2xl text-white font-bold">
               {" "}
               Share what you know. Earn while you teach.
             </h1>
-            <p className="text-gray-400 text-[14px]">
+            <p className="text-gray-400 text-[12px] md:text-[14px]">
               Apply as a trainer, publish your course and get paid directly to
               eSewa, Khalti or your bank.
             </p>
           </div>
           <div>
-            <Button btnType="accent">Become a tainer</Button>
+            <Button btnType="accent">Become trainer</Button>
           </div>
         </div>
       </Section>
