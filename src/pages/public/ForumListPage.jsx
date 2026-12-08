@@ -1,4 +1,14 @@
 import React from 'react'
+import Section from '../../components/ui/Section'
+import Input from '../../components/ui/Input'
+import { FiSearch } from 'react-icons/fi'
+import Tag from '../../components/ui/Tag'
+import CommunityCard from '../../components/ui/CommunityCard'
+import Button from '../../components/ui/Button'
+import { FaPlus } from "react-icons/fa6";
+import Badge from '../../components/ui/Badge'
+import Avatar from '../../components/ui/Avatar'
+
 
 const ForumListPage = () => {
   const forumQuestions = [
@@ -97,9 +107,119 @@ const ForumListPage = () => {
     updated_at: "2026-12-06T08:15:00.000Z",
   },
 ]
+
+const topContributors = [{
+      "id": 1,
+      "name": "Sita Gurung",
+      "points": 1820,
+
+    },
+    {
+      "id": 2,
+      "name": "Rohan Thapa",
+      "points": 1340,
+    },
+    {
+      "id": 3,
+      "name": "Maya Rai",
+      "points": 980,
+    }
+  ]
+
   return (
-    <div>ForumListPage</div>
-  )
+    <>
+      <Section
+        title={"Community Q&A"}
+        subtitle={"Ask questions, Share questions, Learn together."}
+        className='border '
+      >
+        <div className="flex flex-col lg:flex-row gap-5 items-center">
+          <div className="lg:w-[75%] w-full ">
+            <Input
+              icon={<FiSearch size={18} />}
+              iconPlacement="left"
+              placeholder="Search questions..."
+            />
+          </div>
+          <div className="flex gap-4 flex-wrap lg:flex-nowrap">
+            <Tag tagType="selected">Newest</Tag>
+            <Tag>Most voted</Tag>
+            <Tag>Unanswered</Tag>
+            <Tag>Solved</Tag>
+          </div>
+        </div>
+
+        <div className=" flex flex-col gap-4 lg:grid lg:grid-cols-4 mt-5 lg:gap-x-2 ">
+          <div className="col-span-3 flex flex-col gap-4">
+            {forumQuestions.map((question, index) => {
+              return (
+                <CommunityCard
+                  key={index}
+                  title={question.title}
+                  upvotes={question.upvotes_count}
+                  ansCount={question.answers_count}
+                  authorName={question.author.name}
+                  uploaddate={question.created_at}
+                  tags={question.tags}
+                />
+              );
+            })}
+          </div>
+          <div className="flex flex-col gap-4 ">
+            <div>
+              <Button btnType="primary" className="w-full">
+                <FaPlus />
+                Ask a question
+              </Button>
+            </div>
+            <div className="card flex flex-col gap-3">
+              <p className="font-bold">Popular Tags</p>
+            
+              <div className="flex gap-2">
+                <Badge badgeType="draft">#next.js</Badge>
+                <Badge badgeType="draft">#react</Badge>
+                <Badge badgeType="draft">#python</Badge>
+              </div>
+              <div className="flex gap-2">
+                <Badge badgeType="draft">#sql</Badge>
+                <Badge badgeType="draft">#figma</Badge>
+                <Badge badgeType="draft">#ielts</Badge>
+                <Badge badgeType="draft">#flutter</Badge>
+              </div>
+              <div className="flex gap-2">
+                <Badge badgeType="draft">#excel</Badge>
+                <Badge badgeType="draft">#career</Badge>
+                <Badge badgeType="draft">#seo</Badge>
+              </div>
+            </div>
+            
+            <div className='card flex flex-col gap-2 mb-2 lg:mb-0'>
+              <p className='font-bold'>Top contributors</p>
+              {
+                topContributors.map((topContributor,index)=>{
+                  return (
+                    <div key={index} className='flex justify-between items-center'>
+                      <div className='flex justify-center items-center gap-2'>
+                        <div className="h-8 w-8">
+                          <Avatar name={topContributor.name} />
+                        </div>
+                        <span className='font-semibold'>{topContributor.name}</span>
+                      </div>
+                      <div>
+                        <span className='text-[12px] text-gray-500'>{topContributor.points} pts</span>
+                      </div>
+                    </div>
+                  );
+                })
+              }
+
+            </div>
+      
+          </div>
+        </div>
+      </Section>
+    </>
+  );
 }
 
 export default ForumListPage
