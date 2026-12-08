@@ -26,12 +26,12 @@ const getColor = (name = '') => {
 }
 
 
-const Avatar = ({ name, src }) => {
+const Avatar = ({ name, className }) => {
 
 
     return (
         <span
-            className="flex h-full w-full items-center justify-center rounded-full font-bold text-white"
+            className={`flex h-full w-full items-center justify-center rounded-full font-bold text-white ${className}`}
 
             style={{ backgroundColor: getColor(name) }}
         >
