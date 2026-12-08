@@ -5,7 +5,7 @@ import Input from "../../components/ui/Input.jsx";
 import Tag from "../../components/ui/Tag.jsx";
 import Badge from "../../components/ui/Badge.jsx";
 import Avatar from "../../components/ui/Avatar.jsx";
-import { FaArrowTrendUp, FaUser } from "react-icons/fa6";
+import { FaArrowTrendUp } from "react-icons/fa6";
 import { FaCode, FaUser } from "react-icons/fa6";
 import { IoChatboxOutline, IoMoonOutline } from "react-icons/io5";
 import Section from "../../components/ui/Section.jsx";
@@ -16,6 +16,122 @@ import { BsCurrencyDollar } from "react-icons/bs";
 import CourseCards from "../../components/CourseCards.jsx";
 
 const HomePage = () => {
+  const Courses = 
+    [
+      {
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa2",
+        title: "Full Stack Web Development with MERN",
+        subtitle:
+          "Build modern full-stack applications using MongoDB, Express, React and Node.js",
+        slug: "full-stack-web-development-mern",
+        category_name: "Web Development",
+        category_full_path:
+          "Development > Web Development > Full Stack Development",
+        price_detail: {
+          currency: "NPR",
+          amount: "8000.00",
+          discount_amount: "2000.00",
+          final_amount: "6000.00",
+        },
+        trainer_name: "Amit Verma",
+        trainer_username: "amitverma",
+        thumbnail:
+          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
+        difficulty_level: "intermediate",
+        average_rating: "4.9",
+        total_reviews: 512,
+        total_students: 3200,
+        total_lessons: 92,
+        total_duration_seconds: 54000,
+        is_featured: true,
+        is_video_free: true,
+        video: "https://example.com/videos/mern-introduction.mp4",
+      },
+      {
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa3",
+        title: "Python Programming for Beginners",
+        subtitle:
+          "Learn Python programming from scratch through hands-on exercises",
+        slug: "python-programming-for-beginners",
+        category_name: "Programming",
+        category_full_path: "Development > Programming > Python",
+        price_detail: {
+          currency: "NPR",
+          amount: "3500.00",
+          discount_amount: "500.00",
+          final_amount: "3000.00",
+        },
+        trainer_name: "Sneha Patel",
+        trainer_username: "snehapatel",
+        thumbnail:
+          "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800",
+        difficulty_level: "beginner",
+        average_rating: "4.7",
+        total_reviews: 328,
+        total_students: 2450,
+        total_lessons: 48,
+        total_duration_seconds: 21600,
+        is_featured: false,
+        is_video_free: true,
+        video: "https://example.com/videos/python-introduction.mp4",
+      },
+      {
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa4",
+        title: "UI UX Design Masterclass",
+        subtitle: "Learn user interface and user experience design using Figma",
+        slug: "ui-ux-design-masterclass",
+        category_name: "UI UX Design",
+        category_full_path: "Design > UI UX Design > Product Design",
+        price_detail: {
+          currency: "NPR",
+          amount: "4500.00",
+          discount_amount: "1000.00",
+          final_amount: "3500.00",
+        },
+        trainer_name: "Priya Singh",
+        trainer_username: "priyasingh",
+        thumbnail:
+          "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=800",
+        difficulty_level: "beginner",
+        average_rating: "4.6",
+        total_reviews: 189,
+        total_students: 1200,
+        total_lessons: 54,
+        total_duration_seconds: 25200,
+        is_featured: true,
+        is_video_free: false,
+        video: "https://example.com/videos/uiux-introduction.mp4",
+      },
+      {
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa5",
+        title: "Advanced JavaScript Concepts",
+        subtitle:
+          "Understand closures, promises, async programming and modern JavaScript",
+        slug: "advanced-javascript-concepts",
+        category_name: "Programming",
+        category_full_path: "Development > Programming > JavaScript",
+        price_detail: {
+          currency: "NPR",
+          amount: "4000.00",
+          discount_amount: "500.00",
+          final_amount: "3500.00",
+        },
+        trainer_name: "Arjun Thapa",
+        trainer_username: "arjunthapa",
+        thumbnail:
+          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800",
+        difficulty_level: "advanced",
+        average_rating: "4.9",
+        total_reviews: 410,
+        total_students: 2100,
+        total_lessons: 42,
+        total_duration_seconds: 18000,
+        is_featured: false,
+        is_video_free: true,
+        video: "https://example.com/videos/javascript-introduction.mp4",
+      },
+    ];
+
   const stats = [
     { value: "25,000+", label: "Active learners" },
     { value: "320+", label: "Courses" },
@@ -86,7 +202,9 @@ const HomePage = () => {
           <div>
             <h2 className="text-5xl font-bold ">Learn skills that</h2>
             <h2 className="text-5xl font-bold ">
-              move your career <span className="text-primary relative">forward.
+              move your career{" "}
+              <span className="text-primary relative">
+                forward.
                 <img
                   src="/images/Curve.png"
                   alt=""
@@ -120,7 +238,6 @@ const HomePage = () => {
             className="h-full w-full object-contain"
           />
         </div>
-
       </Section>
 
       <Section
@@ -130,7 +247,6 @@ const HomePage = () => {
       >
         <div className="grid grid-cols-6 gap-4">
           {category.map((catagories, i) => {
-
             return (
               <div
                 key={i}
@@ -163,7 +279,23 @@ const HomePage = () => {
         linkTo="/courses"
       >
         <div className="grid grid-cols-4 gap-4 justify-center">
-          <CourseCards />
+          {Courses.map((course, i) => {
+            return (
+              <CourseCards
+                thumbnail={course.thumbnail}
+                is_featured={course.is_featured}
+                category_name={course.category_name}
+                title={course.title}
+                trainer_name={course.trainer_name}
+                average_rating={course.average_rating}
+                total_reviews={course.total_reviews}
+                total_lessons={course.total_lessons}
+                difficulty_level={course.difficulty_level}
+                currency={course.price_detail.currency}
+                amount={course.price_detail.amount}
+              />
+            );
+          })}
         </div>
       </Section>
 
@@ -174,19 +306,21 @@ const HomePage = () => {
             <FaArrowTrendUp size={20} /> Trending searches this week
           </span>
         }
-        subtitle={"What learner in Nepal are looking for right now"}
         className="mx-15 my-8 card"
+        subtitle={"What learner in Nepal are looking for right now"}
         linkLabel={"See insights"}
         linkTo="/trending"
       >
-        <div className="flex gap-2">
-          {trending.map((trend, i) => {
-            return (
-              <span className="inline-flex gap-4 text-[14px] cursor-pointer font-semibold items-center rounded-xl border py-1 px-3 border-[#E6E8F0] bg-white">
-                <FaArrowTrendUp size={15} /> {trend.title}
-              </span>
-            );
-          })}
+        <div>
+          <div className="flex gap-2">
+            {trending.map((trend, i) => {
+              return (
+                <Tag>
+                  <FaArrowTrendUp size={15} /> {trend.title}
+                </Tag>
+              );
+            })}
+          </div>
         </div>
       </Section>
 
@@ -208,7 +342,7 @@ const HomePage = () => {
       </div>
 
       {/* last section  */}
-      <div className="mx-15 mb-15 flex justify-between items-center rounded-2xl border border-[#E6E8F0] bg-black p-8 h-[8rem]">
+      <div className=" flex justify-between mx-15 my-8 items-center rounded-2xl border border-[#E6E8F0] bg-black p-8 h-[8rem]">
         <div>
           <h1 className="text-2xl text-white font-bold">
             {" "}
