@@ -14,9 +14,7 @@ import { MdOutlineBarChart, MdOutlineCheck } from "react-icons/md";
 import { TbBrandDatabricks, TbCategory } from "react-icons/tb";
 import { BsCurrencyDollar } from "react-icons/bs";
 import CourseCards from "../../components/CourseCards.jsx";
-
-const HomePage = () => {
-  const Courses = 
+export const Courses =
     [
       {
         id: "3fa85f64-5717-4562-b3fc-2c963f66afa2",
@@ -131,6 +129,8 @@ const HomePage = () => {
         video: "https://example.com/videos/javascript-introduction.mp4",
       },
     ];
+const HomePage = () => {
+  
 
   const stats = [
     { value: "25,000+", label: "Active learners" },
@@ -278,85 +278,70 @@ const HomePage = () => {
         linkLabel={"View all"}
         linkTo="/courses"
       >
-        <div className="grid grid-cols-4 gap-4 justify-center">
-          {Courses.map((course, i) => {
-            return (
-              <CourseCards
-                thumbnail={course.thumbnail}
-                is_featured={course.is_featured}
-                category_name={course.category_name}
-                title={course.title}
-                trainer_name={course.trainer_name}
-                average_rating={course.average_rating}
-                total_reviews={course.total_reviews}
-                total_lessons={course.total_lessons}
-                difficulty_level={course.difficulty_level}
-                currency={course.price_detail.currency}
-                amount={course.price_detail.amount}
-              />
-            );
-          })}
+        <div className="grid place-items-center  grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 justify-center">
+          {Courses.map((course) => (
+            <CourseCards key={course.id} course={course} />
+          ))}
         </div>
       </Section>
 
       {/* trending insight part */}
       <Section
+        className="mx-16 my-2 lg:my-4 card"
         title={
           <span className="flex gap-2 items-center">
             <FaArrowTrendUp size={20} /> Trending searches this week
           </span>
         }
-        className="mx-15 my-8 card"
         subtitle={"What learner in Nepal are looking for right now"}
         linkLabel={"See insights"}
         linkTo="/trending"
       >
-        <div>
-          <div className="flex gap-2">
-            {trending.map((trend, i) => {
-              return (
-                <Tag>
-                  <FaArrowTrendUp size={15} /> {trend.title}
-                </Tag>
-              );
-            })}
-          </div>
+        <div className="flex flex-wrap gap-2">
+          {trending.map((trend) => (
+            <Tag key={trend.title}>
+              <FaArrowTrendUp size={15} /> {trend.title}
+            </Tag>
+          ))}
         </div>
       </Section>
 
       {/* Status part */}
-      <div>
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-6 mx-15 my-10">
-          {stats.map((item) => (
-            <div
-              key={item.value}
-              className="flex flex-col gap-3 justify-center items-center border border-[#E6E8F0] bg-white px-4 py-6 rounded-xl"
-            >
-              <h2 className="text-4xl font-bold text-primary">{item.value}</h2>
-              <p className="text-sm font-semibold text-gray-500">
-                {item.label}
-              </p>
-            </div>
-          ))}
+      <Section>
+        <div>
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-6 ">
+            {stats.map((item) => (
+              <div
+                key={item.value}
+                className="flex flex-col gap-3 justify-center items-center border border-[#E6E8F0] bg-white px-4 py-6 rounded-xl"
+              >
+                <h2 className="text-4xl font-bold text-primary">{item.value}</h2>
+                <p className="text-sm font-semibold text-gray-500">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </Section>
 
-      {/* last section  */}
-      <div className=" flex justify-between mx-15 my-8 items-center rounded-2xl border border-[#E6E8F0] bg-black p-8 h-[8rem]">
-        <div>
-          <h1 className="text-2xl text-white font-bold">
-            {" "}
-            Share what you know. Earn while you teach.
-          </h1>
-          <p className="text-gray-400 text-[14px]">
-            Apply as a trainer, publish your course and get paid directly to
-            eSewa, Khalti or your bank.
-          </p>
+      <Section>
+        <div className=" flex justify-between  items-center rounded-2xl border border-[#E6E8F0] bg-black p-8 h-[8rem]">
+          <div>
+            <h1 className="text-2xl text-white font-bold">
+              {" "}
+              Share what you know. Earn while you teach.
+            </h1>
+            <p className="text-gray-400 text-[14px]">
+              Apply as a trainer, publish your course and get paid directly to
+              eSewa, Khalti or your bank.
+            </p>
+          </div>
+          <div>
+            <Button btnType="accent">Become a tainer</Button>
+          </div>
         </div>
-        <div>
-          <Button btnType="accent">Become a tainer</Button>
-        </div>
-      </div>
+      </Section>
     </>
   );
 };

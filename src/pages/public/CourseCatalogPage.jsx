@@ -7,6 +7,8 @@ import { TbCurrencyRupeeNepalese } from 'react-icons/tb'
 import Tag from '../../components/ui/Tag'
 import { HiStar } from 'react-icons/hi'
 import { BiPlus } from 'react-icons/bi'
+import { Courses } from './HomePage'
+import CourseCards from '../../components/CourseCards'
 
 const CourseCatalogPage = () => {
   const [showFilter, setshowFilter] = useState(false)
@@ -40,12 +42,7 @@ const CourseCatalogPage = () => {
         "Free only", "Has free preview video"
       ]
     },
-    {
-      label: "Minimum rating",
-      filters: [
-        "3", "4", "5"
-      ]
-    },
+   
 
   ]
   return (
@@ -166,11 +163,11 @@ const CourseCatalogPage = () => {
               </h2>
               <div className='flex items-center gap-3'>
                 {
-                  [3, 4, 5].map((e) => <Tag tagType={`${e===4 ? "selected":"chip"}`} key={e}>
+                  [3, 4, 5].map((e) => <Tag tagType={`${e === 4 ? "selected" : "chip"}`} key={e}>
 
                     {e}
                     <HiStar size={16} />
-                   <BiPlus />
+                    <BiPlus />
 
                   </Tag>)
                 }
@@ -184,8 +181,11 @@ const CourseCatalogPage = () => {
               <span className='text-gray-500  text-[16px]'>Only active jobs from approved companies are shown.</span>
             </div>
 
-
-
+            <div className="mt-5 grid grid-cols-1 gap-4  place-items-center sm:grid-cols-2 lg:grid-cols-3">
+              {Courses.map((course) => (
+                <CourseCards key={course.id} course={course} />
+              ))}
+            </div>
           </div>
         </div>
 
