@@ -117,14 +117,14 @@ const TrendingPage = () => {
         }
         subtitle={"See what Nepal is searching for. Updated daily."}
       >
-        <div className=" py-2 flex gap-6">
+        <div className=" py-2 flex flex-col  gap-3 md:flex-row md:gap-6">
           <div className="flex gap-1">
             <Tag>Today</Tag>
             <Tag tagType="selected">This week</Tag>
             <Tag>This month</Tag>
           </div>
 
-          <div className="flex gap-1">
+          <div className="flex gap-3 flex-wrap md:flex-nowrap md:gap-1">
             <Tag tagType="selected">All</Tag>
             <Tag>Trending</Tag>
             <Tag>popular</Tag>
@@ -145,8 +145,8 @@ const TrendingPage = () => {
                 <div key={index} className="flex justify-between items-center border-b border-b-gray-200 py-3 px-2">
                   <div className="flex items-center gap-5">
                     <p className="font-semibold">{data.rank}</p>
-                    <div>
-                      <p className="font-bold">{data.topic}</p>
+                    <div className="pr-2">
+                      <p className="font-bold text-[12px]">{data.topic}</p>
                       <p className="text-[12px] text-gray-400">{data.search_volume} searches</p>
                     </div>
                   </div>
