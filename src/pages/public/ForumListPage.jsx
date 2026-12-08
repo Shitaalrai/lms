@@ -108,30 +108,14 @@ const ForumListPage = () => {
   },
 ]
 
-const topContributors = [{
-      "id": 1,
-      "name": "Sita Gurung",
-      "points": 1820,
 
-    },
-    {
-      "id": 2,
-      "name": "Rohan Thapa",
-      "points": 1340,
-    },
-    {
-      "id": 3,
-      "name": "Maya Rai",
-      "points": 980,
-    }
-  ]
 
   return (
     <>
       <Section
         title={"Community Q&A"}
         subtitle={"Ask questions, Share questions, Learn together."}
-        className='border '
+        
       >
         <div className="flex flex-col lg:flex-row gap-5 items-center">
           <div className="lg:w-[75%] w-full ">
@@ -154,7 +138,8 @@ const topContributors = [{
             {forumQuestions.map((question, index) => {
               return (
                 <CommunityCard
-                  key={index}
+                  key={question.id}
+                  id={question.id}
                   title={question.title}
                   upvotes={question.upvotes_count}
                   ansCount={question.answers_count}
@@ -193,27 +178,7 @@ const topContributors = [{
               </div>
             </div>
             
-            <div className='card flex flex-col gap-2 mb-2 lg:mb-0'>
-              <p className='font-bold'>Top contributors</p>
-              {
-                topContributors.map((topContributor,index)=>{
-                  return (
-                    <div key={index} className='flex justify-between items-center'>
-                      <div className='flex justify-center items-center gap-2'>
-                        <div className="h-8 w-8">
-                          <Avatar name={topContributor.name} />
-                        </div>
-                        <span className='font-semibold'>{topContributor.name}</span>
-                      </div>
-                      <div>
-                        <span className='text-[12px] text-gray-500'>{topContributor.points} pts</span>
-                      </div>
-                    </div>
-                  );
-                })
-              }
-
-            </div>
+            
       
           </div>
         </div>
