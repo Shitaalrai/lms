@@ -1,31 +1,28 @@
 import { createContext, useState } from 'react'
 
+const TEST_USER = {
+  id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',
+  username: 'trainer',
+  name: 'Trainer',
+  email: 'trainer@gmail.com',
+  phone_number: '+9779800000000',
+  roles: ['LEARNER'],
+  has_trainer_profile: true,
+  avatar: null,
+}
+
+const TEST_TOKEN =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTc2MDYxLCJpYXQiOjE3OTY1NzI0NjEsImp0aSI6ImQwYzFjMmZlYzM5ZDQ0YWJhOWVhZjFhY2EzNWYzNThjIiwidXNlcl9pZCI6ImJiYmJiYmJiLWJiYmItYmJiYi1iYmJiLWJiYmJiYmJiYmJiYiJ9.xhUDb_Jm1WPowhulJIjvPEOw4R6sauMGtyigtSNC6eI'
+
 const AuthContext = createContext()
 
 const AuthContextProvider = ({ children }) => {
-  const [user, setUser] = useState({
-    "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
-    "username": "trainer",
-    "name": "Trainer",
-    "email": "trainer@gmail.com",
-    "phone_number": "+9779800000000",
-    "roles": [
-      "TRAINER"
-    ],
-    "has_trainer_profile": true,
-    "avatar": null
+  const [user, setUser] = useState(() => {
+    return JSON.parse(localStorage.getItem('user')) 
   })
-  // const [user, setUser] = useState(() => {
-  //   return JSON.parse(localStorage.getItem('user')) || null
-  // })
-
-  // {
-  //   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTc2MDYxLCJpYXQiOjE3OTY1NzI0NjEsImp0aSI6ImQwYzFjMmZlYzM5ZDQ0YWJhOWVhZjFhY2EzNWYzNThjIiwidXNlcl9pZCI6ImJiYmJiYmJiLWJiYmItYmJiYi1iYmJiLWJiYmJiYmJiYmJiYiJ9.xhUDb_Jm1WPowhulJIjvPEOw4R6sauMGtyigtSNC6eI",
-  //   "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5OTE2NDQ2MSwiaWF0IjoxNzk2NTcyNDYxLCJqdGkiOiI5ZDU4NDNhZWNiYTk0YzY0OTNhMWNlMGQ3MmJmYTNlMiIsInVzZXJfaWQiOiJiYmJiYmJiYi1iYmJiLWJiYmItYmJiYi1iYmJiYmJiYmJiYmIifQ.9s56isY78sxn6xmntNhj7yMYahJz-7cdPWSrj9V7QB0"
-  // }
 
   const [token, setToken] = useState(() => {
-    return localStorage.getItem('token') || ''
+    return localStorage.getItem('access_token') ?? TEST_TOKEN
   })
 
   const login = (user, tokens) => {
@@ -38,6 +35,7 @@ const AuthContextProvider = ({ children }) => {
     setUser(user)
     setToken(tokens.access_token)
   }
+
   const logout = () => {
     localStorage.removeItem('user')
     localStorage.removeItem('access_token')

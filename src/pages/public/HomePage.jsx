@@ -278,7 +278,7 @@ const HomePage = () => {
         linkLabel={"View all"}
         linkTo="/courses"
       >
-        <div className="grid place-items-center  grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 justify-center">
+        <div className="grid  grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 justify-center">
           {Courses.map((course) => (
             <CourseCards key={course.id} course={course} />
           ))}

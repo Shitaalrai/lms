@@ -1,11 +1,12 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { FaBook, FaChevronDown } from "react-icons/fa6";
+import { FaChevronDown } from "react-icons/fa6";
 import { FiBell, FiLogOut, FiMenu, FiMoon, FiUser, FiX } from "react-icons/fi";
 import { BsFillGridFill } from "react-icons/bs";
 import { AuthContext } from "../../context/AuthContext";
 import Button from "../../components/ui/Button";
 import Avatar from "../../components/ui/Avatar";
+import Logo from "../../components/ui/Logo";
 
 const navLinks = [
   { label: "Courses", to: "/courses" },
@@ -16,21 +17,21 @@ const navLinks = [
 
 
 const redirectProfile = {
-  SEEKER: "/seeker/profile",
-  COMPANY: "/employer/profile",
-  ADMIN: "/admin/",
+  LEARNER: "/learner/profile",
+  TRAINER: "/trainer/profile",
+  ADMIN: "/admin/profile",
 };
 
 const LoginBtns = () => (
   <>
-    <Link to="/login" className="hidden sm:block">
+    <Link to="/auth" state={{tab:"login"}} className="hidden sm:block">
       <Button
         btnType="secondary"
       >
         Log in
       </Button>
     </Link>
-    <Link to="/signup" className="hidden sm:block">
+    <Link to="/auth" state={{tab:"signup"}} className="hidden sm:block">
       <Button
         btnType="primary"
       >
@@ -85,7 +86,7 @@ const UserMenu = ({ user, logout, hasUnread }) => {
           <ul className="mt-2 space-y-1 text-sm font-medium text-gray-700">
             <li>
               <Link
-                to={redirectProfile[user.role] || "/"}
+                to={redirectProfile[user.roles?.[0]] || "/"}
                 onClick={() => setOpen(false)}
                 className="flex w-full items-center gap-3 rounded-md px-3 py-2 hover:bg-gray-100 hover:text-indigo-600"
               >
@@ -131,12 +132,7 @@ const Navbar = ({ hasUnread }) => {
     <header className="relative w-full border-b border-slate-200 bg-white">
       <div className="flex h-16 items-center justify-between px-4 sm:px-8 lg:px-16 ">
         <div className="flex min-w-0 items-center gap-10 ">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-full bg-primary text-white">
-              <FaBook size={16} />
-            </span>
-            <span className="text-[17px] font-bold text-slate-900">Lunar LMS</span>
-          </Link>
+          <Logo />
 
           <nav className="hidden items-center gap-6 lg:flex">
             {navLinks.map((link) => (

@@ -8,7 +8,7 @@ const PublicOnlyRoute = () => {
   const { user, token } = useContext(AuthContext)
 
   if (user && token) {
-    return <Navigate to={RoleDashboard[user.role] ?? '/'} replace />
+    return <Navigate to={RoleDashboard[user.roles?.[0]] ?? '/'} replace />
   }
 
   return <Outlet />
