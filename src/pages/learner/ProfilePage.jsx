@@ -1,9 +1,116 @@
-import React from 'react'
+import React from "react";
+import Avatar from "../../components/ui/Avatar";
+import Button from "../../components/ui/Button";
+import { IoCloudUploadOutline, IoLocationOutline } from "react-icons/io5";
+import { FiPhone, FiUser } from "react-icons/fi";
+import Input from "../../components/ui/Input";
 
 const ProfilePage = () => {
-  return (
-    <div>ProfilePage</div>
-  )
-}
+  const user = [
+    {
+      id: "a1b2c3d4-3333-4222-8333-123456789003",
+      username: "alex_smith",
+      name: "Alex Smith",
+      email: "alex.smith@example.com",
+      phone_number: "+977-9801234567",
+      roles: ["student", "trainer"],
+      has_trainer_profile: true,
+      avatar: "https://i.pravatar.cc/150?img=11",
+    },
+  ];
 
-export default ProfilePage
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <h2 className="text-[22px] font-bold tracking-wide">
+          Profile & Settings
+        </h2>
+        <p className="text-[14px] text-gray-500">
+          Manage your account details.
+        </p>
+      </div>
+
+      <div className="flex gap-6">
+        <div>
+          {user.map((info) => {
+            return (
+              <div className="card flex flex-col items-center justify-center gap-2 w-[24rem] ">
+                <div className="h-20 w-20 text-2xl">
+                  <Avatar name={info.name} />
+                </div>
+                <div className="flex flex-col justify-center items-center">
+                  <p className="font-bold text-2xl truncate max-w-[10ch]">
+                    {info.name}
+                  </p>
+                  <p className="text-[14px] text-gray-400">{info.username}</p>
+                </div>
+                <div>
+                  <Button btnType="secondary">
+                    <IoCloudUploadOutline size={20} /> Change photo
+                  </Button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="w-full flex flex-col justify-center gap-3 card">
+          <h1 className="font-bold text-2xl">Personal information</h1>
+          <form className="flex flex-col gap-4">
+            <div className="grid grid-cols-2 gap-2">
+              <Input
+                id="firstname"
+                name="firstname"
+                label={"First name"}
+                placeholder="John"
+              />
+              <Input
+                id="lastname"
+                name="lastname"
+                label={"Last name"}
+                placeholder="Willson"
+              />
+            </div>
+            <div className="flex flex-col gap-4" >
+              <div className="grid grid-cols-2 gap-2">
+                <Input
+                  id="username"
+                  name="username"
+                  label={"Username"}
+                  placeholder="Willson@hero"
+                />
+                <Input
+                  id="phone"
+                  name="phone"
+                  label={"Phone"}
+                  placeholder="+977 98XXXXXXX"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <Input
+                  id="email"
+                  name="email"
+                  label={"Email"}
+                  placeholder="John@example.com"
+                />
+                <Input
+                  id="location"
+                  name="location"
+                  label={"Location"}
+                  placeholder="Biratnagar, Koshi"
+                />
+              </div>
+              <div>
+                <Input
+                  label={"Bio"}
+                  placeholder="Computer science student learning web development."
+                />
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProfilePage;
