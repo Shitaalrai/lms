@@ -1,6 +1,5 @@
 import React from 'react'
-import { FaBook } from 'react-icons/fa6'
-import { FiMoon } from 'react-icons/fi'
+import Logo from '../../components/ui/Logo.jsx'
 
 const footerLinks = [
   {
@@ -27,12 +26,7 @@ const Footer = () => {
       <div className="px-16 py-12">
         <div className="grid gap-10   md:grid-cols-6">
           <div className='col-span-2'>
-            <div className="flex items-center gap-2">
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-white">
-                <FaBook size={16} />
-              </span>
-              <span className="text-[17px] font-bold">Lunar LMS</span>
-            </div>
+            <Logo />
             <p className="mt-3 max-w-xs text-sm text-slate-400">
               Learn from Nepal's best trainers. Pay with eSewa, Khalti or bank
               transfer.

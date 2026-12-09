@@ -181,7 +181,7 @@ const CourseCatalogPage = () => {
               <span className='text-gray-500  text-[16px]'>Only active jobs from approved companies are shown.</span>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-4  place-items-center sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4   sm:grid-cols-2 lg:grid-cols-3">
               {Courses.map((course) => (
                 <CourseCards key={course.id} course={course} />
               ))}

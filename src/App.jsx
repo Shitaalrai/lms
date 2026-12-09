@@ -9,13 +9,22 @@ import ForumQuestionPage from './pages/public/ForumQuestionPage'
 import TrainerProfilePage from './pages/public/TrainerProfilePage'
 import BecomeTrainerPage from './pages/public/BecomeTrainerPage'
 import AuthLayout from './layouts/AuthLayout'
-import LoginPage from './pages/auth/LoginPage'
+import AuthPage from './pages/auth/AuthPage'
 import SignUpPage from './pages/auth/SignUpPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 import TrendingPage from './pages/public/TrendingPage'
 import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import PublicOnlyRoute from './routes/PublicOnlyRoute'
+import RoleRoute from './routes/RoleRoute'
 import Help from './pages/help/Help'
+import LearnerLayout from './layouts/LearnerLayout'
+import DashboardPage from './pages/learner/DashboardPage'
+import MyCoursesPage from './pages/learner/MyCoursesPage'
+import LessonPlayerPage from './pages/learner/LessonPlayerPage'
+import CheckoutPage from './pages/learner/CheckoutPage'
+import MyOrdersPage from './pages/learner/MyOrdersPage'
+import NotificationsPage from './pages/learner/NotificationsPage'
+import ProfilePage from './pages/learner/ProfilePage'
 
 
 
@@ -37,13 +46,33 @@ const router = createBrowserRouter([
     ],
   },
   {
+    path: 'learner',
+    element: <RoleRoute allowedRoles="LEARNER" />,
+    children: [
+      {
+        element: <LearnerLayout />,
+        children: [
+          { path: '', element: <DashboardPage /> },
+          { path: 'courses', element: <MyCoursesPage /> },
+          {
+            path: 'courses/:courseId/lessons/:lessonId',
+            element: <LessonPlayerPage />,
+          },
+          { path: 'checkout/:courseId', element: <CheckoutPage /> },
+          { path: 'orders', element: <MyOrdersPage /> },
+          { path: 'notifications', element: <NotificationsPage /> },
+          { path: 'profile', element: <ProfilePage /> },
+        ],
+      },
+    ],
+  },
+  {
     element: <PublicOnlyRoute />,
     children: [
       {
         element: <AuthLayout />,
         children: [
-          { path: 'login', element: <LoginPage /> },
-          { path: 'signup', element: <SignUpPage /> },
+          { path: 'auth', element: <AuthPage/> },
           { path: 'verify-email', element: <VerifyEmailPage /> },
           { path: 'reset-password', element: <ResetPasswordPage /> },
         ],
