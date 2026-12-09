@@ -187,7 +187,7 @@ const Navbar = ({ hasUnread }) => {
 
           {!user && (
             <div className="mt-2 flex flex-col gap-2 border-t border-gray-200 pt-3 sm:hidden">
-              <Link to="/login" onClick={() => setMenuOpen(false)}>
+              <Link to="/auth" state={{ tab: "login" }} onClick={() => setMenuOpen(false)}>
                 <Button
                   btnType="secondary"
                   className="w-full"
@@ -195,9 +195,10 @@ const Navbar = ({ hasUnread }) => {
                   Log in
                 </Button>
               </Link>
-              <Link to="/signup" onClick={() => setMenuOpen(false)}>
+              <Link to="/auth" state={{ tab: "signup" }} onClick={() => setMenuOpen(false)}>
                 <Button
-                  btnType="primary w-full"
+                  btnType="primary"
+                  className="w-full"
                 >
                   Sign up for free
                 </Button>

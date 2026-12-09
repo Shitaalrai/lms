@@ -10,10 +10,10 @@ import TrainerProfilePage from './pages/public/TrainerProfilePage'
 import BecomeTrainerPage from './pages/public/BecomeTrainerPage'
 import AuthLayout from './layouts/AuthLayout'
 import AuthPage from './pages/auth/AuthPage'
-import SignUpPage from './pages/auth/SignUpPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 import TrendingPage from './pages/public/TrendingPage'
 import ResetPasswordPage from './pages/auth/ResetPasswordPage'
+import ResetPasswordConfirmPage from './pages/auth/ResetPasswordConfirmPage'
 import PublicOnlyRoute from './routes/PublicOnlyRoute'
 import RoleRoute from './routes/RoleRoute'
 import Help from './pages/help/Help'
@@ -75,6 +75,7 @@ const router = createBrowserRouter([
           { path: 'auth', element: <AuthPage/> },
           { path: 'verify-email', element: <VerifyEmailPage /> },
           { path: 'reset-password', element: <ResetPasswordPage /> },
+          { path: 'reset-password/confirm', element: <ResetPasswordConfirmPage /> },
         ],
       },
     ],
