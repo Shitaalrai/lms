@@ -310,9 +310,9 @@ const CourseDetailPage = () => {
                   <span className="text-sm text-gray-800 hover:text-purple-700 font-semibold cursor-pointer">
                     Q&A Discussions
                   </span>
-                  <span className="text-sm text-gray-800 hover:text-purple-700 font-semibold cursor-pointer">
+                  {/* <span className="text-sm text-gray-800 hover:text-purple-700 font-semibold cursor-pointer">
                     Live classes
-                  </span>
+                  </span> */}
                 </div>
                 {/* long line  */}
                 <div className="w-full border h-0.1 text-gray-300"></div>
@@ -505,12 +505,12 @@ const CourseDetailPage = () => {
                         <div>
                           <span>{<feature.Icon size={24} />}</span>
                         </div>
-                        <div className="flex gap-1">
+                        <div className="flex gap-2">
                           <p className="text-md text-gray-800">
                             {feature.title}
                           </p>
                           <p className="text-md text-gray-800">
-                            · {feature.description}
+                             {feature.description}
                           </p>
                         </div>
                       </div>

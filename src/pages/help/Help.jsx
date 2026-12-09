@@ -1,80 +1,80 @@
-import React from 'react'
-import { FiSearch } from 'react-icons/fi'
-import { FaUser } from 'react-icons/fa6'
-import Button from '../../components/ui/Button.jsx'
-import Input from '../../components/ui/Input.jsx'
-import Tag from '../../components/ui/Tag.jsx'
-import Badge from '../../components/ui/Badge.jsx'
-import Section from '../../components/ui/Section.jsx'
-import Avatar from '../../components/ui/Avatar.jsx'
+import React from "react";
+import { FiSearch } from "react-icons/fi";
+import { FaUser } from "react-icons/fa6";
+import Button from "../../components/ui/Button.jsx";
+import Input from "../../components/ui/Input.jsx";
+import Tag from "../../components/ui/Tag.jsx";
+import Badge from "../../components/ui/Badge.jsx";
+import Section from "../../components/ui/Section.jsx";
+import Avatar from "../../components/ui/Avatar.jsx";
 
 const codeClass =
-    'mt-4 overflow-x-auto rounded-xl bg-[#14142B] p-4 text-[13px] text-[#E6E8F0]'
-
-
+  "mt-4 overflow-x-auto rounded-xl bg-[#14142B] p-4 text-[13px] text-[#E6E8F0]";
 
 const Help = () => {
-    return (
-        <div className="w-full">
-            <Section title="Browse" linkLabel="Browse all" linkTo="/browse">
-                <div>This is inside section</div>
+  return (
+    <div className="w-full">
+      <Section title="Browse" linkLabel="Browse all" linkTo="/browse">
+        <div>This is inside section</div>
 
-                <pre className={codeClass}>
-                    {`<Section title="Browse" linkLabel="Browse all" linkTo="/browse">
+        <pre className={codeClass}>
+          {`<Section title="Browse" linkLabel="Browse all" linkTo="/browse">
   ...content
 </Section>`}
-                </pre>
-            </Section>
+        </pre>
+      </Section>
 
-            <Section title="Buttons">
-                <div className="flex flex-wrap items-center gap-3">
-                    <Button btnType="primary">Primary</Button>
-                    <Button btnType="accent">Accent</Button>
-                    <Button btnType="secondary">Secondary</Button>
-                    <Button btnType="approve">Approve</Button>
-                    <Button btnType="reject">Reject</Button>
-                    <Button btnType="ghost">Ghost</Button>
-                    <Button btnType="primary" disabled>Disabled</Button>
-                </div>
+      <Section title="Buttons">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button btnType="primary">Primary</Button>
+          <Button btnType="accent">Accent</Button>
+          <Button btnType="secondary">Secondary</Button>
+          <Button btnType="approve">Approve</Button>
+          <Button btnType="reject">Reject</Button>
+          <Button btnType="ghost">Ghost</Button>
+          <Button btnType="primary" disabled>
+            Disabled
+          </Button>
+        </div>
 
-                <pre className={codeClass}>
-                    {`<Button btnType="primary">Primary</Button>
+        <pre className={codeClass}>
+          {`<Button btnType="primary">Primary</Button>
 <Button btnType="accent">Accent</Button>
 <Button btnType="secondary">Secondary</Button>
 <Button btnType="approve">Approve</Button>
 <Button btnType="reject">Reject</Button>
 <Button btnType="ghost">Ghost</Button>
 <Button btnType="primary" disabled>Disabled</Button>`}
-                </pre>
-            </Section>
+        </pre>
+      </Section>
 
-            <Section title="Inputs">
-                <div className="grid gap-4 sm:grid-cols-2">
-                    <Input id="demo-email" label="Email" placeholder="you@example.com" />
-                    <Input
-                        id="demo-name"
-                        label="Full name"
-                        placeholder="Aarav Sharma"
-                        icon={<FaUser size={18} />}
-                        iconPlacement="right"
-                    />
-                    <Input
-                        id="demo-search"
-                        label="Search"
-                        placeholder="Search courses..."
-                        icon={<FiSearch size={18} />}
-                        iconPlacement="left"
-                    />
-                    <Input
-                        id="demo-disabled"
-                        label="Disabled"
-                        placeholder="Can't edit this"
-                        disabled
-                    />
-                </div>
+      <Section title="Inputs">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input id="demo-email" label="Email" placeholder="you@example.com" />
+          <Input
+            id="demo-name"
+            label="Full name"
+            placeholder="Aarav Sharma"
+            icon={<FaUser size={18} />}
+            iconPlacement="right"
+          />
+          <Input
+            id="demo-search"
+            label="Search"
+            placeholder="Search courses..."
+            icon={<FiSearch size={18} />}
+            iconPlacement="left"
+          />
+          <Input
+            id="demo-disabled"
+            label="Disabled"
+            placeholder="Can't edit this"
+            disabled
+          />
+        </div>
 
-                <pre className={codeClass}>
-                    {`<Input id="email" label="Email" placeholder="you@example.com" />
+        <pre className={codeClass}>
+          {`<Input id="email" label="Email" placeholder="you@example.com" />
 
 {/* icon on the right */}
 <Input label="Full name" icon={<FaUser size={18} />} iconPlacement="right" />
@@ -83,56 +83,56 @@ const Help = () => {
 <Input label="Search" icon={<FiSearch size={18} />} iconPlacement="left" />
 
 <Input label="Disabled" disabled />`}
-                </pre>
-            </Section>
+        </pre>
+      </Section>
 
-            <Section title="Tags">
-                <div className="flex flex-wrap items-center gap-3">
-                    <Tag>Chip</Tag>
-                    <Tag tagType="selected">Selected chip</Tag>
-                </div>
+      <Section title="Tags">
+        <div className="flex flex-wrap items-center gap-3">
+          <Tag>Chip</Tag>
+          <Tag tagType="selected">Selected chip</Tag>
+        </div>
 
-                <pre className={codeClass}>
-                    {`<Tag>Chip</Tag>
+        <pre className={codeClass}>
+          {`<Tag>Chip</Tag>
 <Tag tagType="selected">Selected chip</Tag>`}
-                </pre>
-            </Section>
+        </pre>
+      </Section>
 
-            <Section title="Badges">
-                <div className="flex flex-wrap items-center gap-3">
-                    <Badge badgeType="published">Published</Badge>
-                    <Badge badgeType="review">In review</Badge>
-                    <Badge badgeType="pending">Pending</Badge>
-                    <Badge badgeType="rejected">Rejected</Badge>
-                    <Badge badgeType="featured">Featured</Badge>
-                    <Badge badgeType="draft">Draft</Badge>
-                </div>
+      <Section title="Badges">
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge badgeType="published">Published</Badge>
+          <Badge badgeType="review">In review</Badge>
+          <Badge badgeType="pending">Pending</Badge>
+          <Badge badgeType="rejected">Rejected</Badge>
+          <Badge badgeType="featured">Featured</Badge>
+          <Badge badgeType="draft">Draft</Badge>
+        </div>
 
-                <pre className={codeClass}>
-                    {`<Badge badgeType="published">Published</Badge>
+        <pre className={codeClass}>
+          {`<Badge badgeType="published">Published</Badge>
 <Badge badgeType="review">In review</Badge>
 <Badge badgeType="pending">Pending</Badge>
 <Badge badgeType="rejected">Rejected</Badge>
 <Badge badgeType="featured">Featured</Badge>
 <Badge badgeType="draft">Draft</Badge>`}
-                </pre>
-            </Section>
+        </pre>
+      </Section>
 
-            <Section title="Avatar" linkLabel="Browse All" linkTo="/browse">
-                <div className="flex flex-wrap items-center gap-3">
-                    <div className="h-8 w-8">
-                        <Avatar name="Jhon Doe" />
-                    </div>
-                    <div className="h-12 w-12">
-                        <Avatar name="Sita Gurung" />
-                    </div>
-                    <div className="h-16 w-16">
-                        <Avatar name="Rohan Thapa" />
-                    </div>
-                </div>
+      <Section title="Avatar" linkLabel="Browse All" linkTo="/browse">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="h-8 w-8">
+            <Avatar name="Jhon Doe" />
+          </div>
+          <div className="h-12 w-12">
+            <Avatar name="Sita Gurung" />
+          </div>
+          <div className="h-16 w-16">
+            <Avatar name="Rohan Thapa" />
+          </div>
+        </div>
 
-                <pre className={codeClass}>
-                    {`{/* the parent div decides the size */}
+        <pre className={codeClass}>
+          {`{/* the parent div decides the size */}
 <div className="h-8 w-8">
   <Avatar name="Jhon Doe" />
 </div>
@@ -140,12 +140,10 @@ const Help = () => {
 <div className="h-16 w-16">
   <Avatar name="Rohan Thapa" />
 </div>`}
-                </pre>
-            </Section>
-        </div>
-    )
-}
+        </pre>
+      </Section>
+    </div>
+  );
+};
 
-
-
-export default Help
+export default Help;
