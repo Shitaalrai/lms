@@ -18,7 +18,7 @@ const AuthContext = createContext()
 
 const AuthContextProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    return JSON.parse(localStorage.getItem('user')) 
+    return JSON.parse(localStorage.getItem('user')) ?? TEST_USER
   })
 
   const [token, setToken] = useState(() => {
