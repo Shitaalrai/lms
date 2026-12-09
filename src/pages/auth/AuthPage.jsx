@@ -12,7 +12,7 @@ const AuthPage = () => {
     setActiveTab(tab)
   }
   return (
-    <div className='flex w-[460px]  flex-col gap-4 rounded-2xl border border-[#E6E8F0] bg-white p-9 shadow-[0_4px_24px_rgba(20,20,43,0.06)]'>
+    <>
       <div className="flex gap-2 rounded-xl bg-slate-100 p-1">
         <button
           onClick={() => handleAuth('login')}
@@ -37,7 +37,8 @@ const AuthPage = () => {
       <div className='flex min-h-[360px] flex-col'>
         {activeTab === 'login' ? <LoginForm /> : <SignUpForm />}
       </div>
-    </div>
+    </>
+
   )
 }
 
