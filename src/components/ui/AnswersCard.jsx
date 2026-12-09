@@ -1,7 +1,7 @@
 import React from 'react'
 import { IoArrowUpSharp } from 'react-icons/io5'
 import Avatar from './Avatar';
-import { formatDistanceToNowStrict } from 'date-fns';
+import { formattedDate } from '../../pages/help/helper';
 
 
 const AnswersCard = ({id, title,name,content,created_at,upvotes_count}) => {
@@ -23,7 +23,7 @@ const AnswersCard = ({id, title,name,content,created_at,upvotes_count}) => {
                 <span className='font-bold'>{name}</span>
               </div>
               <div className='text-[12px] text-gray-500 pr-3'>
-                 <p>{formatDistanceToNowStrict(new Date(`${created_at}`), { addSuffix: true })}</p>
+                 <p>{formattedDate(created_at)}</p>
               </div>
           </div>
           <div className='font-normal'>
