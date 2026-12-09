@@ -32,7 +32,7 @@ const BecomeTrainerPage = () => {
     },
   ];
   return (
-    <Section className="flex justify-center gap-8">
+    <Section className="flex items-start justify-center gap-8">
       <div className="flex flex-col gap-4 w-[100rem]">
         <div>
           <Badge className="text-purple-600! bg-purple-100!">
