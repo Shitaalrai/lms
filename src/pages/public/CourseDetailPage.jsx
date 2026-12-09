@@ -15,9 +15,10 @@ import { LiaCertificateSolid } from "react-icons/lia";
 import { MdOutlineChatBubbleOutline } from "react-icons/md";
 import { BiLock } from "react-icons/bi";
 import { GoLock } from "react-icons/go";
+import Loader from "../../components/ui/Loader";
 
 const CourseDetailPage = () => {
-  const completeJson = [
+  const course = 
     {
       id: "course_001",
       title: "React & Next.js Bootcamp",
@@ -226,13 +227,14 @@ const CourseDetailPage = () => {
 
       created_at: "2026-10-01T10:00:00Z",
       updated_at: "2026-11-20T10:00:00Z",
-    },
-  ];
+    }
+  
+  // /api/courses/{course_slug}/ get course , gives course id , trainer details , video , category,thumbnail, description blaa blaa
+  // use the id from that to fetch /api/courses/${course.id}/reviews/ and  /api/courses/${course.id}/curriculums/
+
   return (
     <>
-      {completeJson.map((course) => {
-        return (
-          <>
+   
             <Section className="bg-black flex flex-col gap-2">
               <div className="py-10">
                 <div className="flex gap-2">
@@ -363,10 +365,10 @@ const CourseDetailPage = () => {
                           return (
                             <div
                               key={list.id}
-                              className="flex flex-col justify-center w-full"
+                              className="flex flex-col justify-center w-full border-t border-gray-200"
                             >
-                              <div className="flex p-2 justify-between">
-                                <span className="flex items-center gap-3 text-[14px] p-2">
+                              <div className="flex p-2 justify-between ">
+                                <span className="flex items-center gap-3 text-[14px] p-2 ">
                                   {
                                     <list.Icon
                                       size={19}
@@ -386,9 +388,7 @@ const CourseDetailPage = () => {
                                   </span>
                                 </div>
                               </div>
-                              {index !== lists.lessons.length - 1 && (
-                                <div className="border-t border-gray-200" />
-                              )}
+                              
                             </div>
                           );
                         })}
@@ -521,9 +521,6 @@ const CourseDetailPage = () => {
             </Section>
           </>
         );
-      })}
-    </>
-  );
 };
 
 export default CourseDetailPage;
