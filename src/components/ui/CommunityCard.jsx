@@ -1,9 +1,9 @@
 import React from 'react'
 import { IoArrowUpSharp } from "react-icons/io5";
 import Avatar from './Avatar';
-import { formatDistanceToNowStrict } from "date-fns";
 import Badge from './Badge';
 import { Link } from 'react-router-dom';
+import { formattedDate } from '../../pages/help/helper';
 
 
 
@@ -36,7 +36,7 @@ const CommunityCard = ( {id, title, upvotes, tags=[], ansCount, authorName, uplo
                 <Avatar name={authorName} />
               </div>
               <p>{authorName}</p>
-              <p>{formatDistanceToNowStrict(new Date(`${uploaddate}`), { addSuffix: true })}</p>
+              <p>{formattedDate(uploaddate)}</p>
           </div>
         </div>
       </div>
