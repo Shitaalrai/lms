@@ -6,7 +6,7 @@ const TEST_USER = {
   name: 'Trainer',
   email: 'trainer@gmail.com',
   phone_number: '+9779800000000',
-  roles: ['LEARNER'],
+  roles: ['TRAINER'],
   has_trainer_profile: true,
   avatar: null,
 }
@@ -18,7 +18,7 @@ const AuthContext = createContext()
 
 const AuthContextProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    return JSON.parse(localStorage.getItem('user')) ?? TEST_USER
+    return JSON.parse(localStorage.getItem('user'))  ?? TEST_USER
   })
 
   const [token, setToken] = useState(() => {

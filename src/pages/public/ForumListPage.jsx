@@ -8,6 +8,7 @@ import Button from '../../components/ui/Button'
 import { FaPlus } from "react-icons/fa6";
 import Badge from '../../components/ui/Badge'
 import Avatar from '../../components/ui/Avatar'
+import { Link, Outlet } from 'react-router-dom'
 
 
 const ForumListPage = () => {
@@ -151,12 +152,12 @@ const ForumListPage = () => {
             })}
           </div>
           <div className="flex flex-col gap-4 ">
-            <div>
+            <Link to="/forum/ask">
               <Button btnType="primary" className="w-full">
                 <FaPlus />
                 Ask a question
               </Button>
-            </div>
+            </Link>
             <div className="card flex flex-col gap-3">
               <p className="font-bold">Popular Tags</p>
             
@@ -183,6 +184,7 @@ const ForumListPage = () => {
           </div>
         </div>
       </Section>
+       <Outlet /> 
     </>
   );
 }
