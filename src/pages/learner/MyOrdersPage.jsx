@@ -1,6 +1,14 @@
 import React from "react";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
+import { formattedDate } from "../help/helper";
+
+export const dateFormat = (date) =>
+  new Date(date).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 
 const MyOrdersPage = () => {
   const ordersJson = [
@@ -268,7 +276,9 @@ const MyOrdersPage = () => {
                       {order.status}
                     </Badge>
                   </td>
-                  <td className=" py-4.5 px-5 font-semibold">{(order.created_at)}</td>
+                  <td className=" py-4.5 px-5  text-gray-500">
+                    {dateFormat(order.created_at)}
+                  </td>
                   <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold">
                     {order.status == "PENDING_PAYMENT" ? (
                       <Button btnType="primary">Upload proof</Button>
