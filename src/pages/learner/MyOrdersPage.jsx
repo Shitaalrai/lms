@@ -1,6 +1,7 @@
 import React from "react";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
+import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 
 const MyOrdersPage = () => {
   const ordersJson = [
@@ -228,13 +229,10 @@ const MyOrdersPage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <h2 className="text-[22px] font-bold tracking-wide">My Orders</h2>
-        <p className="text-[14px] text-gray-500">
-          {" "}
-          Track your payments and enrollments.{" "}
-        </p>
-      </div>
+      <DashboardSectionHeader
+        title="My Orders"
+        subtitle="Track your payments and enrollments."
+      />
 
       {/* Table  */}
       <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">

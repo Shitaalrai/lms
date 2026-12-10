@@ -187,3 +187,6 @@ captions/sub-text:14px
 
 
 */
+.courseBefore{
+  @apply relative  pb-5 before:absolute  before:transition-all before:duration-200 before:content-[""] before:h-0.5  before:-inset-x-[6px]  before:-bottom-px before:bg-primary
+}

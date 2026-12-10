@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import Badge from "./ui/Badge";
-import Avatar from "./ui/Avatar";
-import Button from "./ui/Button";
+import Badge from "./Badge";
+import Avatar from "./Avatar";
+import Button from "./Button";
 import { FaStar } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
@@ -13,7 +13,7 @@ function CourseCards({ course }) {
     <>
       
 <Link to={`/courses/${id}`}>
-  <div className="courseCard group flex w-full max-w-[21rem] flex-col overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+  <div className="courseCard group flex w-full max-w-[25rem] flex-col overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
   
     <div className="relative h-[10rem] shrink-0 overflow-hidden">
       <img

@@ -8,7 +8,7 @@ import Tag from '../../components/ui/Tag'
 import { HiStar } from 'react-icons/hi'
 import { BiPlus } from 'react-icons/bi'
 import { Courses } from './HomePage'
-import CourseCards from '../../components/CourseCards'
+import CourseCards from '../../components/ui/CourseCards'
 
 const CourseCatalogPage = () => {
   const [showFilter, setshowFilter] = useState(false)
