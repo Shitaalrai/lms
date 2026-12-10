@@ -1,14 +1,9 @@
 import React from "react";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
+import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import { formattedDate } from "../help/helper";
 
-export const dateFormat = (date) =>
-  new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
 
 const MyOrdersPage = () => {
   const ordersJson = [
@@ -236,13 +231,10 @@ const MyOrdersPage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <h2 className="text-[22px] font-bold tracking-wide">My Orders</h2>
-        <p className="text-[14px] text-gray-500">
-          {" "}
-          Track your payments and enrollments.{" "}
-        </p>
-      </div>
+      <DashboardSectionHeader
+        title="My Orders"
+        subtitle="Track your payments and enrollments."
+      />
 
       {/* Table  */}
       <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">
@@ -277,7 +269,7 @@ const MyOrdersPage = () => {
                     </Badge>
                   </td>
                   <td className=" py-4.5 px-5  text-gray-500">
-                    {dateFormat(order.created_at)}
+                    {formattedDate(order.created_at)}
                   </td>
                   <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold">
                     {order.status == "PENDING_PAYMENT" ? (

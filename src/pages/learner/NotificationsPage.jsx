@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import Button from '../../components/ui/Button'
+import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
 import { FiAward, FiBell, FiBook, FiBriefcase, FiCheckCircle, FiCreditCard, FiDollarSign, FiLock, FiPlay, FiShield, FiXCircle } from 'react-icons/fi';
 import { formattedDate } from '../help/helper';
 import { IoNotificationsOffSharp } from 'react-icons/io5';
@@ -107,15 +108,11 @@ const NotificationsPage = () => {
 }
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <div>
-          <h2 className="text-[22px] font-bold tracking-wide">Notification</h2>
-        </div>
-        <div>
-          <Button btnType='secondary'>Mark all as read</Button>
-        </div>
-
-      </div>
+      <DashboardSectionHeader
+        title="Notification"
+        className="mb-4"
+        action={<Button btnType='secondary'>Mark all as read</Button>}
+      />
       <div className='mt-10 flex flex-col gap-4 '>
         {
           notifications.length == 0 ?

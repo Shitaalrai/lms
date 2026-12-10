@@ -13,7 +13,7 @@ import { CiMobile3, CiSearch } from "react-icons/ci";
 import { MdOutlineBarChart, MdOutlineCheck } from "react-icons/md";
 import { TbBrandDatabricks, TbCategory } from "react-icons/tb";
 import { BsCurrencyDollar } from "react-icons/bs";
-import CourseCards from "../../components/CourseCards.jsx";
+import CourseCards from "../../components/ui/CourseCards.jsx";
 export const Courses =
     [
       {

@@ -6,6 +6,29 @@ import Badge from "../../components/ui/Badge";
 import { FiTrendingDown } from "react-icons/fi";
 
 
+export const TrendingSearches = ({ rank, topic, search_volume, growth_percentage }) => {
+  return (
+    <div className="flex justify-between items-center border-b border-b-gray-200 py-3 px-2">
+      <div className="flex items-center gap-5">
+        <p className="font-semibold">{rank}</p>
+        <div className="pr-2">
+          <p className="font-bold text-[12px]">{topic}</p>
+          <p className="text-[12px] text-gray-400">{search_volume} searches</p>
+        </div>
+      </div>
+      <div className="flex gap-3 items-center pr-4">
+        {
+          (growth_percentage >= 0) ?
+            <div className="text-green-500"><FiTrendingUp size={25} /></div> :
+            <div className="text-red-500"><FiTrendingDown size={25} /></div>
+        }
+        <Badge badgeType={`${growth_percentage >= 0 ? "published" : "rejected"} `}>
+          {growth_percentage}
+        </Badge>
+      </div>
+    </div>
+  )
+}
 
 const TrendingPage = () => {
   const topicData = {
@@ -140,31 +163,11 @@ const TrendingPage = () => {
               <p className="text-[14px] text-gray-400 pr-4">Volume . growth</p>
             </div>
 
-            {topicData.results.map((data, index) => {
-              return (
-                <div key={index} className="flex justify-between items-center border-b border-b-gray-200 py-3 px-2">
-                  <div className="flex items-center gap-5">
-                    <p className="font-semibold">{data.rank}</p>
-                    <div className="pr-2">
-                      <p className="font-bold text-[12px]">{data.topic}</p>
-                      <p className="text-[12px] text-gray-400">{data.search_volume} searches</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-3 items-center pr-4">
-                    {
-                      (data.growth_percentage >= 0)?
-                      <div className="text-green-500"><FiTrendingUp size={25} /></div>:
-                      <div className="text-red-500"><FiTrendingDown size={25} /></div>
-                    }
-                    <Badge badgeType={`${data.growth_percentage >=0 ? "published":"rejected"} `}>
-                      {data.growth_percentage}
-                    </Badge>
-                  </div>
-                </div>
-              );
-            })}
+            {topicData.results.map((data, index) => (
+              <TrendingSearches key={index} {...data} />
+            ))}
           </div>
-          
+
         </div>
       </Section>
     </>
