@@ -4,12 +4,6 @@ import Button from "../../components/ui/Button";
 import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import { formattedDate } from "../help/helper";
 
-export const dateFormat = (date) =>
-  new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
 
 const MyOrdersPage = () => {
   const ordersJson = [
@@ -275,7 +269,7 @@ const MyOrdersPage = () => {
                     </Badge>
                   </td>
                   <td className=" py-4.5 px-5  text-gray-500">
-                    {dateFormat(order.created_at)}
+                    {formattedDate(order.created_at)}
                   </td>
                   <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold">
                     {order.status == "PENDING_PAYMENT" ? (
