@@ -1,12 +1,13 @@
 import { createContext, useState } from 'react'
 
+
 const TEST_USER = {
   id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',
   username: 'trainer',
   name: 'Trainer',
   email: 'trainer@gmail.com',
   phone_number: '+9779800000000',
-  roles: ['LEARNER'],
+  roles: ['TRAINER'],
   has_trainer_profile: true,
   avatar: null,
 }

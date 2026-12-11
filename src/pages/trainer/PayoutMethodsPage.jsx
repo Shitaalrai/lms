@@ -1,5 +1,8 @@
-import React from 'react'
-import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
+import React from "react";
+import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
+import { FiCreditCard } from "react-icons/fi";
+import Badge from "../../components/ui/Badge";
+import Button from "../../components/ui/Button";
 
 export const paymentMethods = [
   {
@@ -43,8 +46,41 @@ const PayoutMethodsPage = () => {
         title="Payout Methods"
         subtitle="Where admin sends your earnings."
       />
-    </>
-  )
-}
+      <div className="grid grid-cols-3 mt-4">
+        <div className="col-span-2 flex flex-col gap-3">
+          {paymentMethods.map((paymentdata) => {
+            return (
+              <div className="card flex gap-2 justify-between">
+                <div className="flex gap-2">
+                  <div className="h-[3rem] w-[3rem] bg-violet-200 rounded-2xl flex justify-center items-center text-violet-600">
+                    <FiCreditCard size={20} />
+                  </div>
+                  <div>
+                    <div className="flex gap-1.5">
+                      {paymentdata.provider}
+                      <span>
+                        <Badge badgeType="published">default</Badge>
+                      </span>
+                    </div>
+                    <div>
+                      {paymentdata.account_name} . {paymentdata.account_number}
+                    </div>
+                  </div>
+                </div>
 
-export default PayoutMethodsPage
+                <div>
+                  <div className="flex gap-2">
+                    <Button btnType="secondary">Secondary</Button>
+                    <Button btnType="reject">Reject</Button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default PayoutMethodsPage;
