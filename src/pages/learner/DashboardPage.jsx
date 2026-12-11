@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { FiBook, FiCheckCircle, FiClock, FiPlayCircle } from 'react-icons/fi'
 import { FaArrowLeft } from 'react-icons/fa6'
 import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
+import StatsCard from '../../components/ui/StatsCard'
 import { MyCoursesCard } from './MyCoursesPage'
 import { TrendingSearches } from '../public/TrendingPage'
 import CommunityCard, { CommunityMini } from '../../components/ui/CommunityCard'
@@ -160,39 +161,21 @@ const DashboardPage = () => {
   ]
   return (
     <div>
-      <div className=" flex items-center justify-between gap-4">
-        <div>
-          <h2 className="text-[22px] font-bold tracking-wide">Welcome back, {user.name}</h2>
-          <p className='text-[14px] text-gray-500'> Pick up where you left off. </p>
-
-        </div>
-        <Link to={"/courses"}>
-          <Button btnType='primary'>Browse courses</Button>
-        </Link>
-
-      </div>
+      <DashboardSectionHeader
+        title={`Welcome back, ${user.name}`}
+        subtitle="Pick up where you left off."
+        action={
+          <Link to='/courses'>
+            <Button btnType='primary'>Browse courses</Button>
+          </Link>
+        }
+      />
 
       <div className='grid grid-cols-4 gap-6 py-6'>
         {
-          learnerStats.map(({ id, label, value, icon: Icon }) => {
-            return (
-              <div className='card h-40'>
-                <div className='flex justify-between items-center'>
-                  <span className='text-[15px] text-gray-500 font-semibold'>
-                    {label}
-                  </span>
-                  <div className=' h-[34px] w-[34px] flex justify-center items-center rounded-lg  bg-primary/10 text-primary'>
-                    <Icon size={20} />
-                  </div>
-                </div>
-                <div className='mt-5'>
-                  <p className='text-3xl font-semibold'>
-                    {value}
-                  </p>
-                </div>
-              </div>
-            )
-          })
+          learnerStats.map(({ id, label, value, icon }) => (
+            <StatsCard key={id} label={label} value={value} icon={icon} />
+          ))
         }
       </div>
 
