@@ -38,7 +38,11 @@ const ProfilePage = () => {
               <div className="card flex flex-col items-center justify-center gap-2 w-[24rem] ">
                 <div className="h-20 w-20 text-2xl">
                   {/* <Avatar name={info.name} /> */}
-                  <img src={info.avatar} alt="photo" className="w-20 h-20 rounded-full" />
+                  <img
+                    src={info.avatar}
+                    alt="photo"
+                    className="w-20 h-20 rounded-full"
+                  />
                 </div>
                 <div className="flex flex-col justify-center items-center">
                   <p className="font-bold text-2xl truncate max-w-[10ch]">
@@ -105,6 +109,8 @@ const ProfilePage = () => {
                   </div>
                   <div>
                     <Input
+                      id="bio"
+                      name="bio"
                       label={"Bio"}
                       placeholder="Computer science student learning web development."
                     />
