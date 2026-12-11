@@ -2,16 +2,16 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa6'
 
-const DashboardSectionHeader = ({ title, subtitle, to, linkLabel, action, size = 'lg', className = '' }) => {
+const DashboardSectionHeader = ({ title, subtitle, to, linkLabel, action, className = '' }) => {
   return (
     <div className={`flex items-center justify-between gap-4 ${className}`}>
       <div>
         {title && (
-          <h2 className={`${size === 'sm' ? 'text-[16px]' : 'text-[22px]'} font-bold tracking-wide`}>
+          <h2 className={`text-[22px] font-bold tracking-wide`}>
             {title}
           </h2>
         )}
-        {subtitle && <p className="text-[14px] text-gray-500">{subtitle}</p>}
+        <p className="text-[14px] text-gray-500">{subtitle}</p>
       </div>
       {action ? (
         action
