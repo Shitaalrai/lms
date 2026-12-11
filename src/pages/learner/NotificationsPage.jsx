@@ -110,6 +110,7 @@ const NotificationsPage = () => {
     <div>
       <DashboardSectionHeader
         title="Notification"
+        subtitle="Updates about your courses, orders and payments."
         className="mb-4"
         action={<Button btnType='secondary'>Mark all as read</Button>}
       />

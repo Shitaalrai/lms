@@ -1,8 +1,14 @@
 import React from 'react'
+import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
 
 const CourseBuilderPage = () => {
   return (
-    <div>CourseBuilderPage</div>
+    <>
+      <DashboardSectionHeader
+        title="Create a course"
+        subtitle="Start with a title and a category. You can change everything later."
+      />
+    </>
   )
 }
 

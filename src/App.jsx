@@ -27,8 +27,14 @@ import NotificationsPage from './pages/learner/NotificationsPage'
 import ProfilePage from './pages/learner/ProfilePage'
 import TrainerLayout from './layouts/TrainerLayout'
 import TrainerDashboardPage from './pages/trainer/TrainerDashboardPage'
-import OnlineClassesPage from './pages/trainer/OnlineClassesPage'
+import TrainerCoursesPage from './pages/trainer/TrainerCoursesPage'
+import CourseBuilderPage from './pages/trainer/CourseBuilderPage'
+import CourseEditPage from './pages/trainer/CourseEditPage'
+import TrainerClassesPage from './pages/trainer/TrainerClassesPage'
+import TrainerStudentsPage from './pages/trainer/TrainerStudentsPage'
 import EarningsPage from './pages/trainer/EarningsPage'
+import PayoutMethodsPage from './pages/trainer/PayoutMethodsPage'
+import TrainerProfileEditPage from './pages/trainer/TrainerProfileEditPage'
 import RequireAuth from './components/ui/auth/RequireAuth'
 import AskQuestionModal from './pages/public/AskQuestionModal'
 
@@ -39,7 +45,7 @@ const router = createBrowserRouter([
     path: '/',
     element: <PublicLayout />,
     children: [
-      { path: '', element: <HomePage /> },
+      { index:true, element: <HomePage /> },
       { path: '/help', element: <Help /> },
 
       { path: 'courses', element: <CourseCatalogPage /> },
@@ -62,7 +68,7 @@ const router = createBrowserRouter([
       {
         element: <LearnerLayout />,
         children: [
-          { path: '', element: <DashboardPage /> },
+          { index:true, element: <DashboardPage /> },
           { path: 'courses', element: <MyCoursesPage /> },
           {
             path: 'courses/:courseId/lessons/:lessonId',
@@ -83,11 +89,16 @@ const router = createBrowserRouter([
       {
         element: <TrainerLayout />,
         children: [
-          { path: '', element: <TrainerDashboardPage /> },
-          { path: 'online-classes', element: <OnlineClassesPage /> },
+          { index: true, element: <TrainerDashboardPage /> },
+          { path: 'courses', element: <TrainerCoursesPage /> },
+          { path: 'courses/new', element: <CourseBuilderPage /> },
+          { path: 'courses/:courseSlug', element: <CourseEditPage /> },
+          { path: 'classes', element: <TrainerClassesPage /> },
+          { path: 'students', element: <TrainerStudentsPage /> },
           { path: 'earnings', element: <EarningsPage /> },
+          { path: 'payout-methods', element: <PayoutMethodsPage /> },
           { path: 'notifications', element: <NotificationsPage /> },
-          { path: 'profile', element: <ProfilePage /> },
+          { path: 'profile', element: <TrainerProfileEditPage /> },
         ],
       },
     ],
