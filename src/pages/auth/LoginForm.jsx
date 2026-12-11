@@ -3,9 +3,12 @@ import Input from '../../components/ui/Input'
 import { HiOutlineMail } from 'react-icons/hi'
 import { MdLockOutline } from 'react-icons/md'
 import Button from '../../components/ui/Button'
-import { Link } from 'react-router-dom'
-
+import { Link, useNavigate } from 'react-router-dom'
 const LoginForm = () => {
+    const navigate = useNavigate()
+    const handleLogin = ()=>{
+       navigate("/verify-email")
+    }
     return (
         <div className='flex  flex-col items-center'>
             <div className='text-center'>
@@ -18,7 +21,7 @@ const LoginForm = () => {
                 <Input type="password" id={"password"} name="password" label={"Password"} className='border-2' placeholder="•••••••••••" icon={<MdLockOutline size={19} />
                 } />
             </div>
-            <Button className='w-full mt-5'>
+            <Button className='w-full mt-5' onClick={handleLogin}>
                 Log in
             </Button>
             <Link to={"/reset-password"} className='text-primary-dark hover:underline cursor-pointer font-semibold mt-2.5 ml-auto'>
