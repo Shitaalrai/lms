@@ -39,7 +39,6 @@ import RequireAuth from './components/ui/auth/RequireAuth'
 import AskQuestionModal from './pages/public/AskQuestionModal'
 import AdminLayout from './layouts/AdminLayout'
 import AdminOverviewPage from './pages/admin/AdminOverviewPage'
-import AdminPlatformAnalyticsPage from './pages/admin/AdminPlatformAnalyticsPage'
 import AdminUsersPage from './pages/admin/AdminUsersPage'
 import AdminTrainersPage from './pages/admin/AdminTrainersPage'
 import AdminCourseModerationPage from './pages/admin/AdminCourseModerationPage'
@@ -123,7 +122,6 @@ const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { index: true, element: <AdminOverviewPage /> },
-          { path: 'platform', element: <AdminPlatformAnalyticsPage /> },
           { path: 'users', element: <AdminUsersPage /> },
           { path: 'trainers', element: <AdminTrainersPage /> },
           { path: 'courses', element: <AdminCourseModerationPage /> },

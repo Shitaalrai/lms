@@ -4,19 +4,10 @@ import { SlCamrecorder } from "react-icons/sl";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
+import { format, parseISO } from "date-fns";
 
-export const formatDateTime = (date) =>
-  `${new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "Asia/Kathmandu",
-  })} · ${new Date(date).toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: "Asia/Kathmandu",
-  })}`;
+export const formatDateTime = (date) => ( format(parseISO(date), "MMM d, yyyy '·' h:mm a"))
+
 
 const TrainerClassesPage = () => {
   const onlineClasses = [
@@ -100,10 +91,10 @@ const TrainerClassesPage = () => {
                     <td className="py-4.5 px-5 font-semibold">
                       <div>
                         <span className="flex items-center gap-2">
-                          <SlCamrecorder
-                            size={30}
-                            className="bg-purple-200 rounded-lg p-1.5"
-                          />{" "}
+                          <div className='h-[34px] w-[34px] flex justify-center items-center rounded-lg bg-primary/10 text-primary'>
+                            <SlCamrecorder size={20} />
+                          </div>
+
                           {info.title}
                         </span>
                       </div>
@@ -111,8 +102,8 @@ const TrainerClassesPage = () => {
                     <td className=" py-4.5 px-5  text-gray-500">
                       {formatDateTime(info.created_at)}
                     </td>
-                    <td className=" py-4.5 px-5 capitalize font-semibold">
-                      {info.platform}
+                    <td className=" py-4.5 px-5 capitalize font-semibold text-nowrap">
+                      {info.platform.replace("_"," ")}
                     </td>
                     <td className=" py-4.5 px-5 capitalize  text-gray-500">
                       <Badge badgeType={statusBadge[info.status]}>

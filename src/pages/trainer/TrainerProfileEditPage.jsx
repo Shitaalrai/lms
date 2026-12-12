@@ -207,13 +207,13 @@ const TrainerProfileEditPage = () => {
               </p>
             </div>
           </div>
-          <div className=" card flex flex-col gap-2 bg-purple-200! w-full">
+          <div className=" card flex flex-col gap-2  w-full">
             <h1 className="font-bold text-md">See your public page</h1>
             <p className="text-[12px] font-semibold text-gray-600">
               This is how learners see you.
             </p>
             <Link to={`/trainers/${trainerMe.user.username}`}>
-              <Button btnType="secondary">View your profile</Button>
+              <Button >View your profile</Button>
             </Link>
           </div>
         </div>

@@ -5,15 +5,15 @@ import { LuDollarSign } from "react-icons/lu";
 import { HiOutlineTrendingUp } from "react-icons/hi";
 import { MdDone } from "react-icons/md";
 import { LuTag } from "react-icons/lu";
-import { formattedDate, monthFormattedDate } from "../help/helper";
+import { formatMoney, formattedDate, monthFormattedDate } from "../help/helper";
 import Badge from "../../components/ui/Badge";
 import { tr } from "date-fns/locale";
 
 const EarningsPage = () => {
   const cards = [
-    { label: "Available balance", value: "Rs 34,600", icon: LuDollarSign },
-    { label: "Total earned", value: "Rs 184,500", icon: HiOutlineTrendingUp },
-    { label: "Paid out", value: " Rs 149,900", icon: MdDone },
+    { label: "Available balance", value: formatMoney("34600"), icon: LuDollarSign },
+    { label: "Total earned", value: formatMoney("184500"), icon: HiOutlineTrendingUp },
+    { label: "Paid out", value:formatMoney("149900"), icon: MdDone },
     { label: "This month", value: "15%", icon: LuTag },
   ];
   const payouts = {
@@ -197,7 +197,7 @@ const EarningsPage = () => {
                   </span>
                 </div>
                 <div className="font-bold flex gap-2">
-                  {payout.amount} <Badge badgeType="published">paid</Badge>
+                  {formatMoney(payout.amount)} <Badge badgeType="published">paid</Badge>
                 </div>
               </div>
             );

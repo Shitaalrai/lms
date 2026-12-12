@@ -133,7 +133,7 @@ const NotificationsPage = () => {
             >
 
               {notifications.map((n, i) => {
-                const { icon:Icon,color } = typeStyle[n.notification_type];
+                const { icon: Icon, color } = typeStyle[n.notification_type] ?? typeStyle.ORDER;
 
                 return (
                   <div

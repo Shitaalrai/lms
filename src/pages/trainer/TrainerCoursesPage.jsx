@@ -246,7 +246,7 @@ const TrainerCoursesPage = () => {
                   <td className=" py-4.5 px-5 ">
                     {info.price_detail.length == 0
                       ? "Free"
-                      : `${info.price_detail[0].currency}. ${info.price_detail[0]?.amount}`}
+                      : `Rs. ${info.price_detail[0]?.amount}`}
                   </td>
                   <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold">
                     <Link to={`/courses/:courseSlug`}>

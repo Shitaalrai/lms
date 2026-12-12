@@ -1,6 +1,5 @@
 import React from 'react'
 import {
-  FiBarChart2,
   FiBell,
   FiBookOpen,
   FiGrid,
@@ -20,11 +19,6 @@ const navGroups = [
     label: 'Overview',
     links: [
       { title: 'Overview', to: '/admin', icon: FiGrid, end: true },
-      {
-        title: 'Platform Analytics',
-        to: '/admin/platform',
-        icon: FiBarChart2,
-      },
     ],
   },
   {

@@ -7,6 +7,8 @@ import { HiMiniArrowTrendingUp } from "react-icons/hi2";
 import { topCourses } from './TrainerDashboardPage';
 import { IoIosStar } from "react-icons/io";
 import RatingCard from '../../components/ui/RatingCard';
+import { formatMoney, formatNum } from '../help/helper';
+import StatsCard from '../../components/ui/StatsCard';
 
 
 
@@ -18,84 +20,59 @@ const TrainerStudentsPage = () => {
 
   // overview bata studenst stats aauxa
   // topCourses bata students by list
+  const cards = [
+    { label: " Unique Students", value: formatNum(studentData.total_unique_students), icon: LuUsers },
+    { label: " Total enrollments", value: formatNum(studentData.total_enrollments), icon: LuBook },
+    { label: " New this month", value: formatNum(studentData.new_enrollments_this_month), icon: HiMiniArrowTrendingUp },
+  ];
   return (
     <>
       <DashboardSectionHeader
         title="Students"
         subtitle="How many learners are taking your courses."
       />
-      <div className="grid grid-cols-1 gap-y-4 md:grid-cols-3 mt-4 gap-x-4">
-        <div className="card flex flex-col">
-          <div className="flex justify-between items-center">
-            <span className="text-[15px] text-gray-500 font-semibold">
-              Unique Students
-            </span>
-            <div className="h-[34px] w-[34px] flex justify-center items-center rounded-lg bg-primary/10 text-primary">
-              <LuUsers size={20} />
-            </div>
-          </div>
-          <div className="text-3xl font-semibold mb-5">
-            {studentData.total_unique_students}
-          </div>
-        </div>
+      <div className="grid grid-cols-1 gap-y-4 md:grid-cols-3 mt-4 gap-x-4 ">
+        {cards.map(({ id, label, value, icon }) => (
+          <StatsCard key={id} label={label} value={value} icon={icon} />
+        ))}
 
-        <div className="card flex flex-col">
-          <div className="flex justify-between items-center">
-            <span className="text-[15px] text-gray-500 font-semibold">
-              Total enrollments
-            </span>
-            <div className="h-[34px] w-[34px] flex justify-center items-center rounded-lg bg-primary/10 text-primary">
-              <LuBook size={20} />
-            </div>
-          </div>
-          <div className="text-3xl font-semibold mb-5">
-            {studentData.total_enrollments}
-          </div>
-        </div>
-
-        <div className="card flex flex-col">
-          <div className="flex justify-between items-center">
-            <span className="text-[15px] text-gray-500 font-semibold">
-              New this month
-            </span>
-            <div className="h-[34px] w-[34px] flex justify-center items-center rounded-lg bg-primary/10 text-primary">
-              <HiMiniArrowTrendingUp size={20} />
-            </div>
-          </div>
-          <div className="text-3xl font-semibold mb-5">
-            {studentData.new_enrollments_this_month}
-          </div>
-        </div>
       </div>
 
       <div className="card mt-4 flex flex-col">
         <div className="flex justify-between">
-          <span className="font-bold text-[16px]">Student by course</span>
-          <span className="text-[12px] text-gray-500">Average progress</span>
+          <span className="font-bold text-[15px] text-gray-800">
+            Student by course
+          </span>
         </div>
-        <table className=" overflow-hidden w-full text-left">
+
+        <table className="overflow-hidden w-full text-left">
           <thead className="border-b border-gray-200">
-            <tr className="text-[14px] uppercase tracking-wider  text-gray-500">
-              <th className="py-2  font-semibold">Course</th>
-              <th className="py-2  font-semibold">Enrolled</th>
-              <th className="py-2 font-semibold flex justify-center">AVG.Rating</th>
+            <tr className="text-[11px] uppercase tracking-wider text-gray-400">
+              <th className="py-3 font-semibold">Course</th>
+              <th className="py-3 font-semibold">Enrolled</th>
+              <th className="py-3 font-semibold text-center">Avg. Rating</th>
             </tr>
           </thead>
+
           <tbody className="bg-white">
             {courseData.results.map((courseData) => {
               return (
-                <tr key={courseData.id} className="border-b border-b-gray-300 font-bold">
-                  <td className=" py-4.5 ">
+                <tr key={courseData.id} className="border-b border-gray-100">
+                  <td className="py-4.5 text-[13px] font-semibold text-gray-800">
                     {courseData.title}
                   </td>
-                  <td className=" py-4.5 px-5 ">
+
+                  <td className="py-4.5 px-5 text-[13px] font-medium text-gray-600">
                     {courseData.total_students}
                   </td>
-                  <td className=" py-4.5 px-5  text-gray-500 flex justify-center items-center gap-1">
-                    <RatingCard rating={courseData.average_rating} />
-                    {courseData.average_rating}
-                  
-                    
+
+                  <td className="py-4.5 px-5 text-gray-600 text-[13px]">
+                    <div className="flex justify-center items-center gap-1.5">
+                      <RatingCard rating={courseData.average_rating} />
+                      <span className="font-semibold text-gray-700">
+                        ({courseData.average_rating})
+                      </span>
+                    </div>
                   </td>
                 </tr>
               );
