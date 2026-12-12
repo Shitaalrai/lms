@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
 import Avatar from '../../components/ui/Avatar'
 import Badge from '../../components/ui/Badge'
@@ -97,6 +97,13 @@ export const Modal = ({ title, subtitle, onClose, children }) => {
 }
 
 const AdminTrainersPage = () => {
+  const [search, setSearch] = useState('')
+
+  const filteredTrainers = adminTrainers.filter((trainer) => {
+    const term = search.trim().toLowerCase()
+    return !term || trainer.user.name.toLowerCase().includes(term)
+  })
+
   return (
     <>
       <DashboardSectionHeader
@@ -108,7 +115,9 @@ const AdminTrainersPage = () => {
         <div className='w-full min-w-0 sm:w-[360px]'>
           <Input
             id='trainer-search'
-            placeholder='Search trainers...'
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder='Search by name...'
             icon={<FiSearch size={18} />}
             iconPlacement='left'
           />
@@ -130,7 +139,7 @@ const AdminTrainersPage = () => {
             </thead>
 
             <tbody className='bg-white'>
-              {adminTrainers.map((trainer) => {
+              {filteredTrainers.map((trainer) => {
                 const review =
                   reviewStatusStyles[trainer.review_status] ?? {
                     label: trainer.review_status,
@@ -221,6 +230,17 @@ const AdminTrainersPage = () => {
                   </tr>
                 )
               })}
+
+              {filteredTrainers.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={6}
+                    className='px-5 py-10 text-center text-[13px] text-gray-500'
+                  >
+                    No trainers match these filters.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

@@ -67,7 +67,7 @@ const AdminOverviewPage = () => {
     { label: "Trainers", value: "142", icon: FaChalkboardTeacher },
     { label: "Orders under review", value: "7", icon: FaClipboardList },
     { label: "Avg. course rating", value: "4.7", icon: FaStar },
-    { label: "Platform commission", value: "Rs. 723k", icon: FaPercent },
+    { label: "Platform commission", value: formatMoney(String(Number(adminOverview.revenue.total_platform_revenue)*0.15)), icon: FaPercent },
   ];
 
   const revenueSplit = [
@@ -84,7 +84,7 @@ const AdminOverviewPage = () => {
     {
       label: "Total revenue",
       color: "",
-      value: formatMoney(adminOverview.revenue.total_platform_revenue),
+      value: formatMoney(String(Number(adminOverview.revenue.total_platform_revenue)*0.15)),
 
     },
   ]
@@ -161,21 +161,21 @@ const AdminOverviewPage = () => {
         title="Platform Overview"
         subtitle={`Welcome back, admin. Here is how Lunar LMS is doing.`}
       />
-      <div className='grid grid-cols-4 gap-6 py-6'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 py-6'>
         {
           cards.map(({ label, value, icon }) => (
             <StatsCard key={label} label={label} value={value} icon={icon} />
           ))
         }
       </div>
-      <div className='grid grid-cols-3 grid-rows-2 gap-x-3 gap-y-2 '>
+      <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 grid-rows-2 gap-x-3 gap-y-2 '>
         {/* revenue split */}
         <OverviewHelper title={"Revenue split"} subtitle={"all time"}>
           <div className='mt-4 flex flex-wrap gap-4'>
 
             {
               revenueSplit.map(({label,color,value}) => (
-                <div key={label} className='bg-blue-50/80 rounded-lg p-3'>
+                <div key={label} className='bg-blue-50/80 grow rounded-lg p-3'>
                   <span className='text-gray-600'>
                     {label}
                   </span>
