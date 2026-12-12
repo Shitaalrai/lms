@@ -6,7 +6,7 @@ const TEST_USER = {
   name: 'Trainer',
   email: 'trainer@gmail.com',
   phone_number: '+9779800000000',
-  roles: ['TRAINER'],
+  roles: ['ADMIN'],
   has_trainer_profile: true,
   avatar: null,
 }
