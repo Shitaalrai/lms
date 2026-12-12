@@ -7,11 +7,28 @@ import Tag from "../../components/ui/Tag.jsx";
 import Badge from "../../components/ui/Badge.jsx";
 import Section from "../../components/ui/Section.jsx";
 import Avatar from "../../components/ui/Avatar.jsx";
+import {
+  formattedDate,
+  monthFormattedDate,
+  formatMoney,
+  formatNum,
+} from "./helper";
 
 const codeClass =
   "mt-4 overflow-x-auto rounded-xl bg-[#14142B] p-4 text-[13px] text-[#E6E8F0]";
 
+const sampleDate = "2026-12-05T10:15:00Z";
+
 const Help = () => {
+  const helpers = [
+    { name: "formattedDate", call: `formattedDate("${sampleDate}")`, value: formattedDate(sampleDate) },
+    { name: "monthFormattedDate", call: `monthFormattedDate("${sampleDate}")`, value: monthFormattedDate(sampleDate) },
+    { name: "formatMoney", call: "formatMoney(4820000)", value: formatMoney(4820000) },
+    { name: "formatMoney", call: "formatMoney(723000)", value: formatMoney(723000) },
+    { name: "formatMoney", call: "formatMoney(999)", value: formatMoney(999) },
+    { name: "formatNum", call: "formatNum(25412)", value: formatNum(25412) },
+  ];
+
   return (
     <div className="w-full">
       <Section title="Browse" linkLabel="Browse all" linkTo="/browse">
@@ -140,6 +157,43 @@ const Help = () => {
 <div className="h-16 w-16">
   <Avatar name="Rohan Thapa" />
 </div>`}
+        </pre>
+      </Section>
+      <Section
+        title="Helpers"
+        subtitle="Formatting helpers used across the dashboard pages."
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
+          {helpers.map(({ name, call, value }) => (
+            <div key={call} className="card flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[14px] font-semibold">{name}</p>
+                <p className="text-[12px] text-gray-500">{call}</p>
+              </div>
+              <p className="text-[14px] font-semibold text-primary">{value}</p>
+            </div>
+          ))}
+        </div>
+
+        <pre className={codeClass}>
+          {`import {
+  formattedDate,
+  monthFormattedDate,
+  formatMoney,
+  formatNum,
+} from "../help/helper";
+
+{/* "5 days ago", "3 hours ago" — relative, with suffix */}
+{formattedDate(post.created_at)}
+
+{/* "Dec 5" — short month + day */}
+{monthFormattedDate(order.created_at)}
+
+{/* "Rs. 4.82M", "Rs. 723K", "Rs. 999" — compact */}
+{formatMoney(adminOverview.revenue.total_platform_revenue)}
+
+{/* "25,412" — en-IN grouping */}
+{formatNum(adminOverview.users.total_users)}`}
         </pre>
       </Section>
     </div>
