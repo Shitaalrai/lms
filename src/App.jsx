@@ -43,11 +43,9 @@ import AdminUsersPage from './pages/admin/AdminUsersPage'
 import AdminTrainersPage from './pages/admin/AdminTrainersPage'
 import AdminCourseModerationPage from './pages/admin/AdminCourseModerationPage'
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
-import AdminYoutubeChannelsPage from './pages/admin/AdminYoutubeChannelsPage'
 import AdminOrdersPage from './pages/admin/AdminOrdersPage'
 import AdminFinancePage from './pages/admin/AdminFinancePage'
 import AdminPaymentSettingsPage from './pages/admin/AdminPaymentSettingsPage'
-import AdminSearchAnalyticsPage from './pages/admin/AdminSearchAnalyticsPage'
 
 
 
@@ -126,11 +124,9 @@ const router = createBrowserRouter([
           { path: 'trainers', element: <AdminTrainersPage /> },
           { path: 'courses', element: <AdminCourseModerationPage /> },
           { path: 'categories', element: <AdminCategoriesPage /> },
-          { path: 'channels', element: <AdminYoutubeChannelsPage /> },
           { path: 'orders', element: <AdminOrdersPage /> },
           { path: 'finance', element: <AdminFinancePage /> },
           { path: 'payment-settings', element: <AdminPaymentSettingsPage /> },
-          { path: 'search-analytics', element: <AdminSearchAnalyticsPage /> },
           { path: 'notifications', element: <NotificationsPage /> },
         ],
       },

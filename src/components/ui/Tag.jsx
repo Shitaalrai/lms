@@ -9,11 +9,14 @@ const Tag = ({
   type = 'button',
   className = '',
   children,
+  onClick,
   ...props
+
 }) => {
   return (
     <button
       type={type}
+      onClick={onClick}
       className={`tag tag-${tagType} ${className}`}
       {...props}
     >

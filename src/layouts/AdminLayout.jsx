@@ -4,13 +4,11 @@ import {
   FiBookOpen,
   FiGrid,
   FiPieChart,
-  FiSearch,
   FiSettings,
   FiShoppingBag,
   FiTag,
   FiUserCheck,
   FiUsers,
-  FiYoutube,
 } from 'react-icons/fi'
 import DashboardLayout from '../components/layout/DashboardLayout.jsx'
 
@@ -38,7 +36,6 @@ const navGroups = [
     links: [
       { title: 'Courses', to: '/admin/courses', icon: FiBookOpen },
       { title: 'Categories', to: '/admin/categories', icon: FiTag },
-      { title: 'Youtube Channels', to: '/admin/channels', icon: FiYoutube },
     ],
   },
   {
@@ -54,13 +51,8 @@ const navGroups = [
     ],
   },
   {
-    label: 'Insights',
+    label: 'Notifications',
     links: [
-      {
-        title: 'Search Analytics',
-        to: '/admin/search-analytics',
-        icon: FiSearch,
-      },
       {
         title: 'Notifications',
         to: '/admin/notifications',
