@@ -1,8 +1,9 @@
 import React from "react";
 import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
-import { FiCreditCard } from "react-icons/fi";
+import { FiCreditCard, FiUploadCloud } from "react-icons/fi";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
 
 export const paymentMethods = [
   {
@@ -46,37 +47,96 @@ const PayoutMethodsPage = () => {
         title="Payout Methods"
         subtitle="Where admin sends your earnings."
       />
-      <div className="grid grid-cols-3 mt-4">
-        <div className="col-span-2 flex flex-col gap-3">
+      <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-3 mt-4 gap-x-4">
+        <div className="lg:col-span-2 flex flex-col gap-3">
           {paymentMethods.map((paymentdata) => {
             return (
-              <div className="card flex gap-2 justify-between">
-                <div className="flex gap-2">
+              <div className="card flex flex-col md:flex-row gap-2 justify-between">
+                <div className="flex gap-3">
                   <div className="h-[3rem] w-[3rem] bg-violet-200 rounded-2xl flex justify-center items-center text-violet-600">
                     <FiCreditCard size={20} />
                   </div>
                   <div>
-                    <div className="flex gap-1.5">
+                    <div className="flex gap-1.5 font-bold">
                       {paymentdata.provider}
-                      <span>
-                        <Badge badgeType="published">default</Badge>
+                      <span className="font-bold">
+                        {
+                        paymentdata.is_default &&
+                        <Badge badgeType="published" >Default</Badge>
+                        }
                       </span>
                     </div>
-                    <div>
+                    <div className="text-gray-500 text-[12px]">
                       {paymentdata.account_name} . {paymentdata.account_number}
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex gap-2">
-                    <Button btnType="secondary">Secondary</Button>
-                    <Button btnType="reject">Reject</Button>
+                  <div className="flex gap-2 font-bold pl-[3.5rem] md:pl-0">
+                    {
+                      !paymentdata.is_default &&
+                     <Button btnType="secondary">Make default</Button> 
+                    }
+                    <Button btnType="secondary">Edit</Button>
+                    <Button btnType="reject">Remove</Button>
                   </div>
                 </div>
               </div>
             );
           })}
+        </div>
+        <div className="card flex gap-1 flex-col">
+          <span className="font-bold text-[16px]">Add payment Method</span>
+          <div>
+            <Input 
+            label="Provider" 
+            name= "provider"
+            placeholder="eSewa"
+            value={paymentMethods.provider}
+              />
+          </div>
+          <div>
+            <Input 
+            label="Account name" 
+            name= "account_name"
+            placeholder="Sita Gurung"
+            value={paymentMethods.account_name}
+              />
+          </div>
+          <div>
+            <Input 
+            label="Account number / ID" 
+            name= "account_number"
+            placeholder="98XXXXXXXXXX"
+            value={paymentMethods.account_number}
+              />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="qr_image" className="font-semibold">QR image (optional)</label>
+            <label className="h-[8rem] w-ful border border-dashed border-gray-300 rounded-2xl flex flex-col justify-center items-center gap-2 hover:cursor-pointer">
+            <input type="file" name="qr_image" value={paymentMethods.qr_image} id="" className="hidden" />
+            <div className="flex gap-1 text-gray-500">
+               <FiUploadCloud size={24} />
+               <span>{paymentMethods.qr_image? paymentMethods.qr_image : "Upload Qr code"}</span>
+            </div>
+
+            </label>
+          </div>
+          <div>
+            <Input 
+            label="Note" 
+            name= "note"
+            placeholder="optional"
+            value={paymentMethods.note}
+              />
+          </div>
+          <div className="mt-2">
+
+          <Button btnType="primary" className="w-full">Save method</Button>
+          </div>
+
+
         </div>
       </div>
     </>
