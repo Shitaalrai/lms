@@ -509,7 +509,6 @@ const CourseDetailPage = () => {
                       · {feature.description}
                     </p>
                   </div>
-                  <div className="w-full border h-0.1 text-gray-300"></div>
                 </div>
               );
             })}
