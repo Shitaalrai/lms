@@ -13,13 +13,15 @@ const Button = ({
   type = 'button',
   className = '',
   children,
-  onClick
+  onClick,
+  ...props
 }) => {
   return (
     <button
       onClick={onClick}
       type={type}
       className={`btn btn-${btnType} ${className}`}
+      {...props}
     >
       {children}
     </button>

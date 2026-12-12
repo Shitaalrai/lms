@@ -8,6 +8,7 @@ import { SiDatabricks } from "react-icons/si";
 import { FaRegStar, FaStar } from "react-icons/fa6";
 import StatsCard from "../../components/ui/StatsCard";
 import Badge from "../../components/ui/Badge";
+import { formatMoney, formatNum } from "../help/helper";
 
 export const overview = {
   courses: {
@@ -155,8 +156,8 @@ export const topCourses = {
 };
 const TrainerDashboardPage = () => {  
   const cards = [
-    { label: "Total earnings", value: "Rs. 180,500", icon: LuDollarSign },
-    { label: "Students", value: "3,420", icon: FiUsers },
+    { label: "Total earnings", value: formatMoney("180500"), icon: LuDollarSign },
+    { label: "Students", value:formatNum(3420), icon: FiUsers },
     { label: "Published courses", value: "7", icon: SiDatabricks },
     { label: "Avg. rating", value: "4.8", icon: FaRegStar },
   ];
@@ -225,7 +226,7 @@ const TrainerDashboardPage = () => {
                     <td className=" py-4.5 px-5 ">
                       {info.price_detail.length == 0
                         ? "Free"
-                        : `${info.price_detail[0].currency}. ${info.price_detail[0]?.amount}`}
+                        : formatMoney(info.price_detail[0]?.amount)}
                     </td>
                   </tr>
                 );
