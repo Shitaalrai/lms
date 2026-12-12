@@ -120,7 +120,7 @@ export const topCourses = {
       ],
       average_rating: "0.00",
       total_reviews: 0,
-      total_students: 0,
+      total_students: 20,
       total_lessons: 19,
       total_duration_seconds: 27000,
       created_at: "2026-10-20T06:45:00Z",
