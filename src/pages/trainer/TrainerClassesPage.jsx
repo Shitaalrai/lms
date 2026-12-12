@@ -3,6 +3,7 @@ import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import { SlCamrecorder } from "react-icons/sl";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
 
 export const formatDateTime = (date) =>
   `${new Date(date).toLocaleDateString("en-US", {
@@ -80,43 +81,95 @@ const TrainerClassesPage = () => {
         title="Online Classes"
         subtitle="Schedule and track your live sessions."
       />
-      <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">
-        <table className="card overflow-hidden w-full text-left">
-          <thead className="border-b border-gray-200">
-            <tr className="text-[14px] uppercase tracking-wider  text-gray-500">
-              <th className=" py-4.5 px-5 font-semibold">CLASS</th>
-              <th className=" py-4.5 px-5 font-semibold">WHEN</th>
-              <th className=" py-4.5 px-5 font-semibold">PLATFORM</th>
-              <th className=" py-4.5 px-5 font-semibold">STATUS</th>
-              <th className=" py-4.5 px-5 font-semibold"></th>
-            </tr>
-          </thead>
-          {onlineClasses.map((info) => {
-            return (
-              <tbody className="bg-white">
-                <tr>
-                  <td className="py-4.5 px-5 font-semibold">
-                    <div>
-                      <span className="flex items-center gap-2">
-                        <SlCamrecorder
-                          size={30}
-                          className="bg-purple-200 rounded-lg p-1.5"
-                        />{" "}
-                        {info.title}
-                      </span>
-                    </div>
-                  </td>
-                  <td className=" py-4.5 px-5  text-gray-500">{formatDateTime(info.created_at)}</td>
-                  <td className=" py-4.5 px-5 capitalize font-semibold">
-                    {info.platform}
-                  </td>
-                  <td className=" py-4.5 px-5 capitalize  text-gray-500"><Badge badgeType={statusBadge[info.status]}>{info.status}</Badge></td>
-                  <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold"><Button btnType="secondary">Edit</Button></td>
-                </tr>
-              </tbody>
-            );
-          })}
-        </table>
+      <div className="flex mt-6 flex-col md:flex-row gap-6">
+        <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">
+          <table className="card overflow-hidden w-full text-left">
+            <thead className="border-b border-gray-200">
+              <tr className="text-[14px] uppercase tracking-wider  text-gray-500">
+                <th className=" py-4.5 px-5 font-semibold">CLASS</th>
+                <th className=" py-4.5 px-5 font-semibold">WHEN</th>
+                <th className=" py-4.5 px-5 font-semibold">PLATFORM</th>
+                <th className=" py-4.5 px-5 font-semibold">STATUS</th>
+                <th className=" py-4.5 px-5 font-semibold"></th>
+              </tr>
+            </thead>
+            {onlineClasses.map((info) => {
+              return (
+                <tbody className="bg-white">
+                  <tr>
+                    <td className="py-4.5 px-5 font-semibold">
+                      <div>
+                        <span className="flex items-center gap-2">
+                          <SlCamrecorder
+                            size={30}
+                            className="bg-purple-200 rounded-lg p-1.5"
+                          />{" "}
+                          {info.title}
+                        </span>
+                      </div>
+                    </td>
+                    <td className=" py-4.5 px-5  text-gray-500">
+                      {formatDateTime(info.created_at)}
+                    </td>
+                    <td className=" py-4.5 px-5 capitalize font-semibold">
+                      {info.platform}
+                    </td>
+                    <td className=" py-4.5 px-5 capitalize  text-gray-500">
+                      <Badge badgeType={statusBadge[info.status]}>
+                        {info.status}
+                      </Badge>
+                    </td>
+                    <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold">
+                      <Button btnType="secondary">Edit</Button>
+                    </td>
+                  </tr>
+                </tbody>
+              );
+            })}
+          </table>
+        </div>
+        <div className="card flex flex-col gap-4 w-full md:w-[35rem]">
+          <h2 className="text-[16px] font-bold tracking-wide">
+            Schedule a class
+          </h2>
+          <div className="flex flex-col gap-2">
+            <Input
+              type="text"
+              id={"title"}
+              name="title"
+              label={"Title"}
+              className="border-2"
+              placeholder="Live Q&A session"
+            />
+            <Input
+              type="text"
+              id={"time"}
+              name="time"
+              label={"Time"}
+              className="border-2"
+              placeholder="Dec 26, 2026 7:00 PM"
+            />
+            <Input
+              type="text"
+              id={"link"}
+              name="link"
+              label={"Meeting link"}
+              className="border-2"
+              placeholder="https://meet.google.com/...."
+            />
+            <Input
+              type="text"
+              id={"course"}
+              name="course"
+              label={"Course"}
+              className="border-2"
+              placeholder="React & Node.js Bootcamp"
+            />
+          </div>
+          <div className="w-full">
+            <Button btnType="primary" className="w-full">Schedule class</Button>
+          </div>
+        </div>
       </div>
     </>
   );

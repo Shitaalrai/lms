@@ -9,6 +9,7 @@ const CourseEditPage = () => {
         title="Course"
         subtitle="Manage curriculum, pricing and settings."
       />
+      
     </>
   )
 }

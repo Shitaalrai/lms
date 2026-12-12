@@ -140,7 +140,7 @@ const TrainerProfileEditPage = () => {
               </div>
             </form>
           </div>
-          <div className="card flex flex-col gap-2.5 mb-6 ">
+          <div className="card flex flex-col gap-2.5 ">
             <h2 className="text-[20px] font-bold tracking-wide">
               Social links
             </h2>

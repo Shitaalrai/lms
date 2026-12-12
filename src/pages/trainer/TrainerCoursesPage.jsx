@@ -8,7 +8,6 @@ import { Link } from "react-router-dom";
 import { FiPlus } from "react-icons/fi";
 
 const TrainerCoursesPage = () => {
-
   const myCoursesPage = {
     count: 6,
     next: null,
@@ -215,17 +214,19 @@ const TrainerCoursesPage = () => {
               <th className=" py-4.5 px-5 font-semibold"></th>
             </tr>
           </thead>
-          <tbody className="bg-white">
+          <tbody className="bg-white  ">
             {myCoursesPage.results.map((info) => {
               return (
-                <tr>
+                <tr >
                   <td className=" py-4.5 px-5 font-semibold">
-                    <div className="flex gap-4">
-                      <img
-                        src={info.thumbnail}
-                        alt="picture"
-                        className="w-18 h-12 rounded-lg"
-                      />
+                    <div className="flex flex-col lg:flex-row gap-4">
+                      <div>
+                        <img
+                          src={info.thumbnail}
+                          alt="picture"
+                          className="w-18 h-12 rounded-lg"
+                        />
+                      </div>
                       <div>
                         <p className="text-[16px] font-bold">{info.title}</p>
                         <p className="text-[12px] text-gray-400">
@@ -240,27 +241,26 @@ const TrainerCoursesPage = () => {
                     </Badge>
                   </td>
                   <td className=" py-4.5 px-5 font-semibold">
-                    {(info.total_students == 0)
-                      ? "_"
-                      : info.total_students}
+                    {info.total_students == 0 ? "_" : info.total_students}
                   </td>
                   <td className=" py-4.5 px-5 ">
-                    {info.price_detail.length == 0?
-                      "Free"
+                    {info.price_detail.length == 0
+                      ? "Free"
                       : `${info.price_detail[0].currency}. ${info.price_detail[0]?.amount}`}
-
                   </td>
                   <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold">
-                    {info.status === "published" ? (
-                      <Button btnType="secondary">Manage</Button>
-                    ) : info.status === "in_review" ? (
-                      <>
+                    <Link to={`/courses/:courseSlug`}>
+                      {info.status === "published" ? (
+                        <Button btnType="secondary">Manage</Button>
+                      ) : info.status === "in_review" ? (
+                        <div className="flex flex-col lg:flex-row gap-2">
+                          <Button btnType="secondary">Edit</Button>
+                          <Button btnType="primary">Submit for review</Button>
+                        </div>
+                      ) : (
                         <Button btnType="secondary">Edit</Button>
-                        <Button btnType="primary">Submit for review</Button>
-                      </>
-                    ) : (
-                      <Button btnType="secondary">Edit</Button>
-                    )}
+                      )}
+                    </Link>
                   </td>
                 </tr>
               );
