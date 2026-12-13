@@ -248,19 +248,18 @@ const TrainerCoursesPage = () => {
                       ? "Free"
                       : `Rs. ${info.price_detail[0]?.amount}`}
                   </td>
-                  <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold">
-                    <Link to={`/courses/:courseSlug`}>
-                      {info.status === "published" ? (
-                        <Button btnType="secondary">Manage</Button>
-                      ) : info.status === "in_review" ? (
-                        <div className="flex flex-col lg:flex-row gap-2">
+                  <td className="py-4 px-5 font-semibold">
+                    <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
+                      {info.status !== "rejected" && (
+                        <Link to={`/trainer/courses/${info.slug}`} >
                           <Button btnType="secondary">Edit</Button>
-                          <Button btnType="primary">Submit for review</Button>
-                        </div>
-                      ) : (
-                        <Button btnType="secondary">Edit</Button>
+                        </Link>
                       )}
-                    </Link>
+
+                      {info.status === "draft" && (
+                        <Button btnType="primary">Submit for review</Button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               );
