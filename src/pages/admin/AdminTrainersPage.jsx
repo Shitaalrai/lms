@@ -5,7 +5,7 @@ import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
 import { formatNum, monthFormattedDate } from '../help/helper'
-import { FiSearch, FiX } from 'react-icons/fi'
+import { FiSearch } from 'react-icons/fi'
 
 const reviewStatusStyles = {
   approved: { label: 'Approved', badge: 'published' },
@@ -66,35 +66,6 @@ const adminTrainers = [
     created_at: "2026-07-19T13:20:00Z",
   },
 ]
-
-export const Modal = ({ title, subtitle, onClose, children }) => {
-  return (
-    <div
-      onClick={onClose}
-      className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4'
-    >
-      <div
-        onClick={(event) => event.stopPropagation()}
-        className='w-full max-w-md rounded-2xl bg-white p-6'
-      >
-        <div className='flex items-start justify-between gap-3'>
-          <div>
-            <h2 className='text-[20px] font-bold tracking-tight'>{title}</h2>
-            {subtitle && <p className='mt-1 text-[13px] text-gray-500'>{subtitle}</p>}
-          </div>
-          <button
-            type='button'
-            onClick={onClose}
-            className='flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-gray-500 hover:bg-slate-100 hover:text-slate-900'
-          >
-            <FiX size={18} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  )
-}
 
 const AdminTrainersPage = () => {
   const [search, setSearch] = useState('')
