@@ -16,7 +16,7 @@ const CourseEditPage = () => {
   const badge = STATUS_BADGE[course.status] ?? STATUS_BADGE.draft;
   return (
     <>
-      {/* design shows the course title here — swap in course.title once the page loads it */}
+   
       <DashboardSectionHeader
         title="React & Next.js Bootcamp"
         action={
