@@ -1,5 +1,5 @@
 import React from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import HomePage from './pages/public/HomePage'
 import PublicLayout from './layouts/PublicLayout'
 import ForumListPage from './pages/public/ForumListPage'
@@ -30,6 +30,11 @@ import TrainerDashboardPage from './pages/trainer/TrainerDashboardPage'
 import TrainerCoursesPage from './pages/trainer/TrainerCoursesPage'
 import CourseBuilderPage from './pages/trainer/CourseBuilderPage'
 import CourseEditPage from './pages/trainer/CourseEditPage'
+import CourseBasicPage from './pages/trainer/CourseBasicPage'
+import CourseCurriculumPage from './pages/trainer/CourseCurriculumPage'
+import CoursePricingPage from './pages/trainer/CoursePricingPage'
+import CourseClassesPage from './pages/trainer/CourseClassesPage'
+import CourseSettingsPage from './pages/trainer/CourseSettingsPage'
 import TrainerClassesPage from './pages/trainer/TrainerClassesPage'
 import TrainerStudentsPage from './pages/trainer/TrainerStudentsPage'
 import EarningsPage from './pages/trainer/EarningsPage'
@@ -101,7 +106,18 @@ const router = createBrowserRouter([
           { index: true, element: <TrainerDashboardPage /> },
           { path: 'courses', element: <TrainerCoursesPage /> },
           { path: 'courses/new', element: <CourseBuilderPage /> },
-          { path: 'courses/:courseSlug', element: <CourseEditPage /> },
+          {
+            path: 'courses/:courseSlug',
+            element: <CourseEditPage />,
+            children: [
+              { index: true, element: <Navigate to='basic' replace /> },
+              { path: 'basic', element: <CourseBasicPage /> },
+              { path: 'curriculum', element: <CourseCurriculumPage /> },
+              { path: 'pricing', element: <CoursePricingPage /> },
+              { path: 'online-classes', element: <CourseClassesPage /> },
+              { path: 'settings', element: <CourseSettingsPage /> },
+            ],
+          },
           { path: 'classes', element: <TrainerClassesPage /> },
           { path: 'students', element: <TrainerStudentsPage /> },
           { path: 'earnings', element: <EarningsPage /> },
