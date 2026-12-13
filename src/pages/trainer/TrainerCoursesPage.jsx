@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import { CiFlag1 } from "react-icons/ci";
 import Button from "../../components/ui/Button";
@@ -6,6 +6,7 @@ import { FaPlus } from "react-icons/fa6";
 import Badge from "../../components/ui/Badge";
 import { Link } from "react-router-dom";
 import { FiPlus } from "react-icons/fi";
+import Tag from "../../components/ui/Tag";
 
 const TrainerCoursesPage = () => {
   const myCoursesPage = {
@@ -171,6 +172,7 @@ const TrainerCoursesPage = () => {
     rejected: "rejected",
     draft: "draft",
   };
+
   // GET /api/courses/me/
   return (
     <div className="flex flex-col gap-4">
@@ -217,7 +219,7 @@ const TrainerCoursesPage = () => {
           <tbody className="bg-white  ">
             {myCoursesPage.results.map((info) => {
               return (
-                <tr >
+                <tr>
                   <td className=" py-4.5 px-5 font-semibold">
                     <div className="flex flex-col lg:flex-row gap-4">
                       <div>
@@ -251,7 +253,7 @@ const TrainerCoursesPage = () => {
                   <td className="py-4 px-5 font-semibold">
                     <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
                       {info.status !== "rejected" && (
-                        <Link to={`/trainer/courses/${info.slug}`} >
+                        <Link to={`/trainer/courses/${info.slug}`}>
                           <Button btnType="secondary">Edit</Button>
                         </Link>
                       )}
