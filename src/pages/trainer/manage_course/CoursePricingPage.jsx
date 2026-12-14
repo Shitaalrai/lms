@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import Input from "../../components/ui/Input";
-import { formatMoney, formatNum } from "../help/helper";
 import { IoToggle } from "react-icons/io5";
 import { PiToggleLeftFill } from "react-icons/pi";
+import Input from "../../../components/ui/Input";
 
 const CoursePricingPage = () => {
   const [price,setPrice] = useState({

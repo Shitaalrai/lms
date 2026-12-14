@@ -1,5 +1,5 @@
 import React from "react";
-import TrainerClassesPage from "./TrainerClassesPage";
+import TrainerClassesPage from "../TrainerClassesPage";
 
 const CourseClassesPage = () => (
  <TrainerClassesPage />
