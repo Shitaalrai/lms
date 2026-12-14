@@ -19,11 +19,11 @@ const AuthContext = createContext()
 
 const AuthContextProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    return JSON.parse(localStorage.getItem('user')) 
+    return JSON.parse(localStorage.getItem('user')) ?? TEST_USER
   })
 
   const [token, setToken] = useState(() => {
-    return localStorage.getItem('access_token') 
+    return localStorage.getItem('access_token') ?? TEST_TOKEN
   })
 
   const login = (user, tokens) => {

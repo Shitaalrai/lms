@@ -6,8 +6,8 @@ import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import { format, parseISO } from "date-fns";
 
-export const formatDateTime = (date) => ( format(parseISO(date), "MMM d, yyyy '·' h:mm a"))
-
+export const formatDateTime = (date) =>
+  format(parseISO(date), "MMM d, yyyy '·' h:mm a");
 
 const TrainerClassesPage = () => {
   const onlineClasses = [
@@ -91,7 +91,7 @@ const TrainerClassesPage = () => {
                     <td className="py-4.5 px-5 font-semibold">
                       <div>
                         <span className="flex items-center gap-2">
-                          <div className='h-[34px] w-[34px] flex justify-center items-center rounded-lg bg-primary/10 text-primary'>
+                          <div className="h-[34px] w-[34px] flex justify-center items-center rounded-lg bg-primary/10 text-primary">
                             <SlCamrecorder size={20} />
                           </div>
 
@@ -103,7 +103,7 @@ const TrainerClassesPage = () => {
                       {formatDateTime(info.created_at)}
                     </td>
                     <td className=" py-4.5 px-5 capitalize font-semibold text-nowrap">
-                      {info.platform.replace("_"," ")}
+                      {info.platform.replace("_", " ")}
                     </td>
                     <td className=" py-4.5 px-5 capitalize  text-gray-500">
                       <Badge badgeType={statusBadge[info.status]}>
@@ -123,43 +123,47 @@ const TrainerClassesPage = () => {
           <h2 className="text-[16px] font-bold tracking-wide">
             Schedule a class
           </h2>
-          <div className="flex flex-col gap-2">
-            <Input
-              type="text"
-              id={"title"}
-              name="title"
-              label={"Title"}
-              className="border-2"
-              placeholder="Live Q&A session"
-            />
-            <Input
-              type="text"
-              id={"time"}
-              name="time"
-              label={"Time"}
-              className="border-2"
-              placeholder="Dec 26, 2026 7:00 PM"
-            />
-            <Input
-              type="text"
-              id={"link"}
-              name="link"
-              label={"Meeting link"}
-              className="border-2"
-              placeholder="https://meet.google.com/...."
-            />
-            <Input
-              type="text"
-              id={"course"}
-              name="course"
-              label={"Course"}
-              className="border-2"
-              placeholder="React & Node.js Bootcamp"
-            />
-          </div>
-          <div className="w-full">
-            <Button btnType="primary" className="w-full">Schedule class</Button>
-          </div>
+          <form action="" className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
+              <Input
+                type="text"
+                id={"title"}
+                name="title"
+                label={"Title"}
+                className="border-2"
+                placeholder="Live Q&A session"
+              />
+              <Input
+                type="text"
+                id={"time"}
+                name="time"
+                label={"Time"}
+                className="border-2"
+                placeholder="Dec 26, 2026 7:00 PM"
+              />
+              <Input
+                type="text"
+                id={"link"}
+                name="link"
+                label={"Meeting link"}
+                className="border-2"
+                placeholder="https://meet.google.com/...."
+              />
+              <Input
+                type="text"
+                id={"course"}
+                name="course"
+                label={"Course"}
+                className="border-2"
+                placeholder="React & Node.js Bootcamp"
+              />
+            </div>
+            <div className="w-full">
+              <Button btnType="primary" className="w-full">
+                Schedule class
+              </Button>
+            </div>
+          </form>
         </div>
       </div>
     </>
