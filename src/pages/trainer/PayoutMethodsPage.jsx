@@ -88,53 +88,53 @@ const PayoutMethodsPage = () => {
         </div>
         <div className="card flex gap-1 flex-col">
           <span className="font-bold text-[16px]">Add payment Method</span>
-          <div>
-            <Input 
-            label="Provider" 
-            name= "provider"
-            placeholder="eSewa"
-            value={paymentMethods.provider}
-              />
-          </div>
-          <div>
-            <Input 
-            label="Account name" 
-            name= "account_name"
-            placeholder="Sita Gurung"
-            value={paymentMethods.account_name}
-              />
-          </div>
-          <div>
-            <Input 
-            label="Account number / ID" 
-            name= "account_number"
-            placeholder="98XXXXXXXXXX"
-            value={paymentMethods.account_number}
-              />
-          </div>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="qr_image" className="font-semibold">QR image (optional)</label>
-            <label className="h-[8rem] w-ful border border-dashed border-gray-300 rounded-2xl flex flex-col justify-center items-center gap-2 hover:cursor-pointer">
-            <input type="file" name="qr_image" value={paymentMethods.qr_image} id="" className="hidden" />
-            <div className="flex gap-1 text-gray-500">
-               <FiUploadCloud size={24} />
-               <span>{paymentMethods.qr_image? paymentMethods.qr_image : "Upload Qr code"}</span>
+          <form action="">
+            <div>
+              <Input
+              label="Provider"
+              name= "provider"
+              placeholder="eSewa"
+              value={paymentMethods.provider}
+                />
             </div>
-
-            </label>
-          </div>
-          <div>
-            <Input 
-            label="Note" 
-            name= "note"
-            placeholder="optional"
-            value={paymentMethods.note}
-              />
-          </div>
-          <div className="mt-2">
-
-          <Button btnType="primary" className="w-full">Save method</Button>
-          </div>
+            <div>
+              <Input
+              label="Account name"
+              name= "account_name"
+              placeholder="Sita Gurung"
+              value={paymentMethods.account_name}
+                />
+            </div>
+            <div>
+              <Input
+              label="Account number / ID"
+              name= "account_number"
+              placeholder="98XXXXXXXXXX"
+              value={paymentMethods.account_number}
+                />
+            </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="qr_image" className="font-semibold">QR image (optional)</label>
+              <label className="h-[8rem] w-ful border border-dashed border-gray-300 rounded-2xl flex flex-col justify-center items-center gap-2 hover:cursor-pointer">
+              <input type="file" name="qr_image" value={paymentMethods.qr_image} id="" className="hidden" />
+              <div className="flex gap-1 text-gray-500">
+                 <FiUploadCloud size={24} />
+                 <span>{paymentMethods.qr_image? paymentMethods.qr_image : "Upload Qr code"}</span>
+              </div>
+              </label>
+            </div>
+            <div>
+              <Input
+              label="Note"
+              name= "note"
+              placeholder="optional"
+              value={paymentMethods.note}
+                />
+            </div>
+            <div className="mt-2">
+            <Button btnType="primary" className="w-full">Save method</Button>
+            </div>
+          </form>
 
 
         </div>
