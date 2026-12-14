@@ -119,21 +119,9 @@ const EarningsPage = () => {
       </div>
       <div className="grid grid-cols-1 gap-y-4 lg:grid-cols-3 gap-x-2 ">
         <div className="col-span-2 card">
-          <div className="flex justify-between">
+          <div className="px-5">
             <span className="font-bold text-[16px]">Transactions</span>
-            <div className="px-1.5 py-1.5 border bg-white rounded-2xl font-bold border-gray-300 text-[12px]">
-              <label htmlFor="sortValue">Sort:</label>
-              <select
-                name="sortValue"
-                id="sortValue"
-                className=" outline-none px-0.5"
-              >
-                <option value=""></option>
-                <option value="best">best</option>
-                <option value="better">better</option>
-                <option value="better">good</option>
-              </select>
-            </div>
+          
           </div>
 
           <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">

@@ -166,6 +166,14 @@ const TrainerCoursesPage = () => {
     ],
   };
 
+  const statusStyles = {
+  published: { label: 'Published', badge: 'published' },
+  in_review: { label: 'In review', badge: 'review' },
+  draft: { label: 'Draft', badge: 'draft' },
+  rejected: { label: 'Rejected', badge: 'rejected' },
+  archived: { label: 'Archived', badge: 'draft' },
+}
+
   const statusBadge = {
     in_review: "review",
     published: "published",
@@ -173,6 +181,14 @@ const TrainerCoursesPage = () => {
     draft: "draft",
   };
 
+  const filters = ['All', 'in_review', 'published', 'rejected', 'draft', 'archived']
+
+   const [selectedFilter, setSelectedFilter] = useState('All')
+  
+    const getFilteredCourses = myCoursesPage.results.filter((course) => {
+      if (selectedFilter === 'All') return true
+      return course.status === selectedFilter
+    })
   // GET /api/courses/me/
   return (
     <div className="flex flex-col gap-4">
@@ -204,6 +220,18 @@ const TrainerCoursesPage = () => {
         </div>
       </div>
 
+      <div className=' flex flex-wrap items-center gap-2'>
+        {filters.map((filter) => (
+          <Tag
+            key={filter}
+            onClick={() => setSelectedFilter(filter)}
+            tagType={selectedFilter === filter ? 'selected' : 'chip'}
+          >
+            {statusStyles[filter]?.label ?? filter}
+          </Tag>
+        ))}
+      </div>
+
       {/* Table  */}
       <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">
         <table className="card overflow-hidden w-full text-left">
@@ -217,7 +245,7 @@ const TrainerCoursesPage = () => {
             </tr>
           </thead>
           <tbody className="bg-white  ">
-            {myCoursesPage.results.map((info) => {
+            {getFilteredCourses.map((info) => {
               return (
                 <tr>
                   <td className=" py-4.5 px-5 font-semibold">
