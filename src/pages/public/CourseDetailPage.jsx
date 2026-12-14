@@ -16,8 +16,7 @@ import Loader from "../../components/ui/Loader";
 import { formattedDate } from "../help/helper";
 
 const CourseDetailPage = () => {
-  const course =
-  {
+  const course = {
     id: "course_001",
     title: "React & Next.js Bootcamp",
     subtitle:
@@ -225,113 +224,108 @@ const CourseDetailPage = () => {
 
     created_at: "2026-10-01T10:00:00Z",
     updated_at: "2026-11-20T10:00:00Z",
-  }
+  };
+
+  const switchBar = [
+    { title: "Basic", value: "basic" },
+    { title: "Curriculum", value: "curriculum" },
+    { title: "Pricing", value: "pricing" },
+    { title: "Online classes", value: "online-classes" },
+    { title: "Settings", value: "settings" },
+  ];
 
   // /api/courses/{course_slug}/ get course , gives course id , trainer details , video , category,thumbnail, description blaa blaa
   // use the id from that to fetch /api/courses/${course.id}/reviews/ and  /api/courses/${course.id}/curriculums/
 
   return (
     <>
-
-            <Section className="bg-black  flex flex-col gap-2">
-              <div className="py-10">
-                <div className="flex gap-2">
-                  <p className="text-sm text-gray-300">{course.category.id}</p>
-                  <p className="text-sm text-gray-300">
-                    / {course.category.name}
-                  </p>
-                  <p className="text-sm text-gray-300">
-                    / {course.category.subcategory}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-4">
-                  <h1 className="text-2xl md:text-4xl text-white font-bold">
-                    {course.title}
-                  </h1>
-                  <p className="text-sm text-gray-300">
-                    {course.subtitle}
-                  </p>
-                  <div className="flex gap-4 items-center">
-                    <div className="flex gap-1">
-                      <span className="flex items-center gap-1 font-semibold text-white">
-                        <FaStar color="yellow" /> {course.rating}
-                      </span>
-                      <span className="text-sm text-gray-300">
-                        ({course.total_reviews}) reviews
-                      </span>
-                    </div>
-                    <div>
-                      <span className="flex items-center gap-1 text-white">
-                        {course.total_students} Students
-                      </span>
-                    </div>
-                    <div>
-                      <Badge
-                        badgeType="review"
-                        className="text-purple-700! cursor-pointer"
-                      >
-                        {course.level}
-                      </Badge>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="h-8 w-8">
-                      <Avatar name={course.instructor.name} />
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-300">
-                        Created by{" "}
-                        <span className="text-orange-400 font-semibold">
-                          {" "}
-                          {course.instructor.name}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
+      <Section className="bg-black  flex flex-col gap-2">
+        <div className="py-10">
+          <div className="flex gap-2">
+            <p className="text-sm text-gray-300">{course.category.id}</p>
+            <p className="text-sm text-gray-300">/ {course.category.name}</p>
+            <p className="text-sm text-gray-300">
+              / {course.category.subcategory}
+            </p>
+          </div>
+          <div className="flex flex-col gap-4">
+            <h1 className="text-2xl md:text-4xl text-white font-bold">
+              {course.title}
+            </h1>
+            <p className="text-sm text-gray-300">{course.subtitle}</p>
+            <div className="flex gap-4 items-center">
+              <div className="flex gap-1">
+                <span className="flex items-center gap-1 font-semibold text-white">
+                  <FaStar color="yellow" /> {course.rating}
+                </span>
+                <span className="text-sm text-gray-300">
+                  ({course.total_reviews}) reviews
+                </span>
               </div>
-            </Section>
+              <div>
+                <span className="flex items-center gap-1 text-white">
+                  {course.total_students} Students
+                </span>
+              </div>
+              <div>
+                <Badge
+                  badgeType="review"
+                  className="text-purple-700! cursor-pointer"
+                >
+                  {course.level}
+                </Badge>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8">
+                <Avatar name={course.instructor.name} />
+              </div>
+              <div>
+                <p className="text-sm text-gray-300">
+                  Created by{" "}
+                  <span className="text-orange-400 font-semibold">
+                    {" "}
+                    {course.instructor.name}
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
 
-            {/* middle-left part */}
-            <Section className="flex  flex-col md:flex-row gap-8 mt-6">
-              <div className="flex flex-col gap-4 w-full md:w-[75%]">
-                <div className="flex gap-2.5 md:flex-row items-center md:gap-6">
-                  <span className="text-sm text-gray-800 hover:text-purple-700 font-semibold cursor-pointer">
-                    Overview
-                  </span>
-                  <span className="text-sm text-gray-800 hover:text-purple-700 font-semibold cursor-pointer">
-                    Curriculum
-                  </span>
-                  <span className="text-sm text-gray-800 hover:text-purple-700 font-semibold cursor-pointer">
-                    Reviews({course.total_reviews})
-                  </span>
-                  <span className="text-sm text-gray-800 hover:text-purple-700 font-semibold cursor-pointer">
-                    Q&A Discussions
-                  </span>
-                  {/* <span className="text-sm text-gray-800 hover:text-purple-700 font-semibold cursor-pointer">
-                    Live classes
-                  </span> */}
+      {/* middle-left part */}
+      <Section className="flex  flex-col md:flex-row gap-8 mt-6">
+        <div className="flex flex-col gap-4 w-full md:w-[75%]">
+          <div className="flex gap-2.5 border-b border-gray-300 md:flex-row items-center md:gap-6">
+            {switchBar.map((items) => {
+              return (
+                <span className="text-sm text-gray-800 courseBefore pb-3! transition-colors duration-200  hover:text-purple-700 before:opacity-0 hover:before:opacity-100 font-semibold cursor-pointer">
+                  {items.title}
+                </span>
+              );
+            })}
+          </div>
+          {/* long line  */}
+        
+          {/* what you learn part */}
+          <div className="card flex flex-col gap-2">
+            <div>
+              <h1 className="text-lg font-bold">What you'll learn</h1>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {course.learning_outcomes.map((outcome) => (
+                <div key={outcome} className="flex items-start gap-2">
+                  <FaCheck
+                    color="emerald"
+                    className="text-green-500 mt-1 shrink-0"
+                  />
+                  <p className="text-gray-700 text-sm">{outcome}</p>
                 </div>
-                  {/* long line  */}
-                  <div className="w-full border h-0.1 text-gray-300"></div>
-                  {/* what you learn part */}
-                  <div className="card flex flex-col gap-2">
-                    <div>
-                      <h1 className="text-lg font-bold">What you'll learn</h1>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {course.learning_outcomes.map((outcome) => (
-                        <div key={outcome} className="flex items-start gap-2">
-                          <FaCheck
-                            color="emerald"
-                            className="text-green-500 mt-1 shrink-0"
-                          />
-                          <p className="text-gray-700 text-sm">{outcome}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-            {/* Curriculum  part */}
+              ))}
+            </div>
+          </div>
+          {/* Curriculum  part */}
           <div className="flex flex-col gap-4">
             <div className="flex justify-between items-center">
               <div>
@@ -377,16 +371,13 @@ const CourseDetailPage = () => {
                           </span>
                           <div className="flex items-center gap-2">
                             {list.is_free && (
-                              <Badge badgeType="published">
-                                Free preview
-                              </Badge>
+                              <Badge badgeType="published">Free preview</Badge>
                             )}
                             <span className="text-[14px] text-gray-500 p-2">
                               {list.duration}
                             </span>
                           </div>
                         </div>
-
                       </div>
                     );
                   })}
@@ -394,7 +385,6 @@ const CourseDetailPage = () => {
               );
             })}
           </div>{" "}
-
           {/* student review part */}
           <div className="flex flex-col gap-4">
             <div>
@@ -422,8 +412,7 @@ const CourseDetailPage = () => {
                     </div>
                     <div>
                       <p className="text-sm text-gray-500">
-                        {formattedDate(review.created_at)
-                        }
+                        {formattedDate(review.created_at)}
                       </p>
                     </div>
                   </div>
@@ -438,21 +427,18 @@ const CourseDetailPage = () => {
                 <Avatar name={course.instructor.name} />
               </div>
               <div className="flex flex-col gap-1">
-                <h1 className="text-lg font-bold">
-                  {course.instructor.name}
-                </h1>
+                <h1 className="text-lg font-bold">{course.instructor.name}</h1>
                 <span className="text-sm text-gray-600">
                   {course.instructor.designation} ·{" "}
                   {course.instructor.experience}
                 </span>
                 <div className="flex gap-2.5 text-[12px] md:text-[14px] md:flex-row md:gap-4">
                   <span className="flex gap-2 items-center">
-                    <FaRegStar size={16} /> {course.instructor.rating}{" "}
-                    rating
+                    <FaRegStar size={16} /> {course.instructor.rating} rating
                   </span>
                   <span className="flex gap-2 items-center">
-                    <FiUsers size={16} />{" "}
-                    {course.instructor.total_students} students
+                    <FiUsers size={16} /> {course.instructor.total_students}{" "}
+                    students
                   </span>
                   <span className="flex gap-2 items-center">
                     <TbBrandDatabricks size={16} />{" "}
@@ -502,9 +488,7 @@ const CourseDetailPage = () => {
                     <span>{<feature.Icon size={24} />}</span>
                   </div>
                   <div className="flex gap-1">
-                    <p className="text-md text-gray-800">
-                      {feature.title}
-                    </p>
+                    <p className="text-md text-gray-800">{feature.title}</p>
                     <p className="text-md text-gray-800">
                       · {feature.description}
                     </p>
