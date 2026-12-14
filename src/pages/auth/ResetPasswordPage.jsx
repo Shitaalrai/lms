@@ -10,7 +10,8 @@ const ResetPasswordPage = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        navigate('/reset-password/confirm', { state: { email } })
+
+        // navigate('/reset-password/confirm', { state: { email } })
     }
 
     return (

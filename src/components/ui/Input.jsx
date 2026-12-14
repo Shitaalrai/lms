@@ -1,4 +1,4 @@
-const Input = ({ label, icon, onChange, iconPlacement = "left", id, className = '', ...props }) => {
+const Input = ({ label, icon, iconRight, onChange, iconPlacement = "left", id, className = '', ...props }) => {
   const isLeft = iconPlacement === "left"
 
   const iconPosition = isLeft ? "left-3" : "right-3"
@@ -18,6 +18,11 @@ const Input = ({ label, icon, onChange, iconPlacement = "left", id, className = 
             {icon}
           </span>
         )}
+        {
+          iconRight && (<span className={`absolute right-3 top-1/2 -translate-y-1/2 text-slate-500`}>
+            {iconRight}
+          </span>)
+        }
         <input
           onChange={onChange}
           id={id}

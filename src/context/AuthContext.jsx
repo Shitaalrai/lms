@@ -19,22 +19,22 @@ const AuthContext = createContext()
 
 const AuthContextProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    return JSON.parse(localStorage.getItem('user')) 
+    return JSON.parse(localStorage.getItem('user')) || null
   })
 
   const [token, setToken] = useState(() => {
-    return localStorage.getItem('access_token') 
+    return localStorage.getItem('access_token') || ''
   })
 
-  const login = (user, tokens) => {
-    if (!user || !tokens?.access_token || !tokens?.refresh_token) return
+  const login = (user, token) => {
+    if (!user || !token?.access_token || !token?.refresh_token) return
 
-    localStorage.setItem('access_token', tokens.access_token)
-    localStorage.setItem('refresh_token', tokens.refresh_token)
+    localStorage.setItem('access_token', token.access_token)
+    localStorage.setItem('refresh_token', token.refresh_token)
     localStorage.setItem('user', JSON.stringify(user))
 
     setUser(user)
-    setToken(tokens.access_token)
+    setToken(token.access_token)
   }
 
   const logout = () => {
