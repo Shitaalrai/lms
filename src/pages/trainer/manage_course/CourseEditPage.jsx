@@ -1,8 +1,8 @@
 ﻿import React from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
-import Badge from "../../components/ui/Badge";
-import Button from "../../components/ui/Button";
+import DashboardSectionHeader from "../../../components/ui/DashboardSectionHeader";
+import Badge from "../../../components/ui/Badge";
+import Button from "../../../components/ui/Button";
 import { FiEye, FiSave } from "react-icons/fi";
 
 const switchBar = [

@@ -1,7 +1,7 @@
 import React from "react";
-import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
-import Input from "../../components/ui/Input";
-import Button from "../../components/ui/Button";
+import DashboardSectionHeader from "../../../components/ui/DashboardSectionHeader";
+import Input from "../../../components/ui/Input";
+import Button from "../../../components/ui/Button";
 import { FaArrowRight } from "react-icons/fa6";
 
 const CourseBuilderPage = ({

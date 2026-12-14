@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import Badge from "../../components/ui/Badge";
-import Button from "../../components/ui/Button";
-import Input from "../../components/ui/Input";
-import CourseAddModal from "../../components/modals/CourseAddModal";
+import Badge from "../../../components/ui/Badge";
+import Button from "../../../components/ui/Button";
+import Input from "../../../components/ui/Input";
+import CourseAddModal from "../../../components/modals/CourseAddModal";
 import { FaPlus } from "react-icons/fa6";
 import { BsPlayBtn, BsThreeDots } from "react-icons/bs";
 import { FiUploadCloud, FiVideo } from "react-icons/fi";
