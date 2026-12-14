@@ -3,12 +3,14 @@ import DashboardSectionHeader from "../../../components/ui/DashboardSectionHeade
 import Input from "../../../components/ui/Input";
 import Button from "../../../components/ui/Button";
 import { FaArrowRight } from "react-icons/fa6";
+import { Navigate, useNavigate } from "react-router-dom";
 
 const CourseBuilderPage = ({
   title = "Create a course",
   subtitle = "Start with a title and a category. You can change everything later.",
   submitLabel = "Create and continue",
 }) => {
+  const navigate = useNavigate();
   const courseCategories = [
     {
       id: "cat-01",
@@ -195,7 +197,8 @@ const CourseBuilderPage = ({
           </p>
         </div>
         <div className="flex justify-between items-center">
-          <Button btnType="secondary">Cancel</Button>
+          <Button btnType="secondary" onClick={()=>{navigate(-1)}
+          }>Cancel</Button>
           <Button btnType="primary">{submitLabel} <FaArrowRight /></Button>
         </div>
       </div>

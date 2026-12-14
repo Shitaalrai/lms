@@ -54,36 +54,37 @@ const TrainerProfileEditPage = () => {
         className="mb-4"
       />
       <div className="flex gap-6">
-        <div className="flex flex-col gap-4 w-full">
-          <div className="w-full flex flex-col justify-center gap-3 card">
-            <h1 className="font-bold text-lg">Public profile</h1>
-            <div className="flex items-center gap-2 ">
-              <div className="h-20 w-20 text-2xl">
-                {trainerMe.user.avatar ? (
-                  <img
-                    src={"avatar"}
-                    alt="photo"
-                    className="w-20 h-20 rounded-full"
-                  />
-                ) : (
-                  <div className="h-16 w-16">
-                    <Avatar name={trainerMe.user.name} />
-                  </div>
-                )}
-              </div>
-              <div className="flex gap-2.5">
-                <div className="flex flex-col items-center gap-1">
-                  <Button btnType="secondary">
-                    <IoCloudUploadOutline size={18} /> Change photo
-                  </Button>
-                  <p className="text-gray-400 text-[12px]">
-                    JPG or PNG, up to 2 MB.
-                  </p>
+        <form action="" className="w-full">
+          <div className="flex flex-col gap-4">
+            <div className="w-full flex flex-col justify-center gap-3 card">
+              <h1 className="font-bold text-lg">Public profile</h1>
+              <div className="flex items-center gap-2 ">
+                <div className="h-20 w-20 text-2xl">
+                  {trainerMe.user.avatar ? (
+                    <img
+                      src={"avatar"}
+                      alt="photo"
+                      className="w-20 h-20 rounded-full"
+                    />
+                  ) : (
+                    <div className="h-16 w-16">
+                      <Avatar name={trainerMe.user.name} />
+                    </div>
+                  )}
                 </div>
-                <Button btnType="secondary">Remove</Button>
+                <div className="flex gap-2.5">
+                  <div className="flex flex-col items-center gap-1">
+                    <Button btnType="secondary">
+                      <IoCloudUploadOutline size={18} /> Change photo
+                    </Button>
+                    <p className="text-gray-400 text-[12px]">
+                      JPG or PNG, up to 2 MB.
+                    </p>
+                  </div>
+                  <Button btnType="secondary">Remove</Button>
+                </div>
               </div>
-            </div>
-            <form>
+
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-2 gap-2">
                   <Input
@@ -138,65 +139,65 @@ const TrainerProfileEditPage = () => {
                   </div>
                 </div>
               </div>
-            </form>
-          </div>
-          <div className="card flex flex-col gap-2.5 ">
-            <h2 className="text-[20px] font-bold tracking-wide">
-              Social links
-            </h2>
-            <div className="grid grid-cols-2 gap-2.5">
-              <div>
-                <Input
-                  type="text"
-                  id={"website"}
-                  name="website"
-                  label={"Website"}
-                  className="border-2"
-                  placeholder="https://sita.dev"
-                  value={trainerMe.social_links.facebook}
-                />
+            </div>
+            <div className="card flex flex-col gap-2.5 ">
+              <h2 className="text-[20px] font-bold tracking-wide">
+                Social links
+              </h2>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <Input
+                    type="text"
+                    id={"website"}
+                    name="website"
+                    label={"Website"}
+                    className="border-2"
+                    placeholder="https://sita.dev"
+                    value={trainerMe.social_links.facebook}
+                  />
+                </div>
+                <div>
+                  <Input
+                    type="text"
+                    id={"linkedin"}
+                    name="linkedin"
+                    label={"Linkedin"}
+                    className="border-2"
+                    placeholder="linkedin.com/in/sitagurung"
+                    value={trainerMe.social_links.linkedin}
+                  />
+                </div>
               </div>
-              <div>
-                <Input
-                  type="text"
-                  id={"linkedin"}
-                  name="linkedin"
-                  label={"Linkedin"}
-                  className="border-2"
-                  placeholder="linkedin.com/in/sitagurung"
-                  value={trainerMe.social_links.linkedin}
-                />
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <Input
+                    type="text"
+                    id={"github"}
+                    name="github"
+                    label={"Github"}
+                    className="border-2"
+                    placeholder="github.com/sita.dev"
+                    value={trainerMe.social_links.github}
+                  />
+                </div>
+                <div>
+                  <Input
+                    type="text"
+                    id={"youtube"}
+                    name="youtube"
+                    label={"Youtube"}
+                    className="border-2"
+                    placeholder="Add link"
+                    value={trainerMe.social_links.youtube}
+                  />
+                </div>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <div>
-                <Input
-                  type="text"
-                  id={"github"}
-                  name="github"
-                  label={"Github"}
-                  className="border-2"
-                  placeholder="github.com/sita.dev"
-                  value={trainerMe.social_links.github}
-                />
-              </div>
-              <div>
-                <Input
-                  type="text"
-                  id={"youtube"}
-                  name="youtube"
-                  label={"Youtube"}
-                  className="border-2"
-                  placeholder="Add link"
-                  value={trainerMe.social_links.youtube}
-                />
-              </div>
+            <div>
+              <Button btnType="primary">Save changes</Button>
             </div>
           </div>
-          <div>
-            <Button btnType="primary">Save changes</Button>
-          </div>
-        </div>
+        </form>
         <div className="h-fit flex flex-col gap-4 w-[28rem]">
           <div className=" card flex flex-col gap-2 w-full">
             <h1 className="font-bold text-md">Trainer status</h1>
@@ -213,7 +214,7 @@ const TrainerProfileEditPage = () => {
               This is how learners see you.
             </p>
             <Link to={`/trainers/${trainerMe.user.username}`}>
-              <Button >View your profile</Button>
+              <Button>View your profile</Button>
             </Link>
           </div>
         </div>
