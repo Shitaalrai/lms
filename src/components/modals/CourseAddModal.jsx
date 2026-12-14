@@ -3,7 +3,7 @@ import Button from '../ui/Button'
 import Input from '../ui/Input'
 
 const CourseAddModal = ({ section, cancel }) => (
-  <div className='mt-3 rounded-xl border border-gray-200 p-4'>
+  <div className='mt-3 ring-primary ring-2 ring-offset-1 rounded-xl border border-gray-200 p-4'>
     <p className='text-[14px] font-semibold'>Add lesson</p>
     <p className='text-[12px] text-gray-400'>
       Section {section.order} · {section.title}
