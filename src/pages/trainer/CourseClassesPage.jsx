@@ -1,12 +1,8 @@
 import React from "react";
+import TrainerClassesPage from "./TrainerClassesPage";
 
 const CourseClassesPage = () => (
-  <div className="card">
-    <p className="text-md font-bold">Online classes</p>
-    <p className="text-sm text-gray-500">
-      Live class schedules and links will live here.
-    </p>
-  </div>
+ <TrainerClassesPage />
 );
 
 export default CourseClassesPage;
