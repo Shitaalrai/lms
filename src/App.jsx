@@ -143,7 +143,7 @@ const router = createBrowserRouter([
           { path: 'orders', element: <AdminOrdersPage /> },
           { path: 'finance', element: <AdminFinancePage /> },
           { path: 'payment-settings', element: <AdminPaymentSettingsPage /> },
-          { path: 'notifications', element: <NotificationsPage /> },
+          { path: 'notifications', element: <NotificationsPage type={"admin"}/> },
         ],
       },
     ],

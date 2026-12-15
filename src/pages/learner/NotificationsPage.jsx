@@ -4,100 +4,12 @@ import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
 import { FiAward, FiBell, FiBook, FiBriefcase, FiCheckCircle, FiCreditCard, FiDollarSign, FiLock, FiPlay, FiShield, FiXCircle } from 'react-icons/fi';
 import { formattedDate } from '../help/helper';
 import { IoNotificationsOffSharp } from 'react-icons/io5';
+import { useQuery } from '@tanstack/react-query';
+import { adminNotificationQuery } from '../../lib/mutationQueries/Admin';
 
-const NotificationsPage = () => {
-  const notifications = [
-    {
-      id: "d1000000-0000-4000-8000-000000000001",
-      title: "Payment approved",
-      msg: "Your order LMS-10431 was approved. You can start learning now.",
-      notification_type: "ORDER",
-      audience: "USER",
-      reference_id: "e1000000-0000-4000-8000-000000000001", // order id
-      is_read: false,
-      created_at: "2026-12-09T06:00:00.000Z",
-    },
-    {
-      id: "d1000000-0000-4000-8000-000000000002",
-      title: "Enrolled successfully",
-      msg: "You are now enrolled in React & Next.js Bootcamp.",
-      notification_type: "ENROLLMENT",
-      audience: "USER",
-      reference_id: "c1000000-0000-4000-8000-000000000001", // course id
-      is_read: false,
-      created_at: "2026-12-09T06:01:00.000Z",
-    },
-    {
-      id: "d1000000-0000-4000-8000-000000000003",
-      title: "Payment under review",
-      msg: "We received your proof for order LMS-10482. We will verify it within 24 hours.",
-      notification_type: "ORDER",
-      audience: "USER",
-      reference_id: "e1000000-0000-4000-8000-000000000002",
-      is_read: false,
-      created_at: "2026-12-08T11:30:00.000Z",
-    },
-    {
-      id: "d1000000-0000-4000-8000-000000000004",
-      title: "Payment rejected",
-      msg: "Order LMS-10290: the receipt was unclear. Please upload a new proof.",
-      notification_type: "ORDER",
-      audience: "USER",
-      reference_id: "e1000000-0000-4000-8000-000000000003",
-      is_read: true,
-      created_at: "2026-12-08T09:15:00.000Z",
-    },
-    {
-      id: "d1000000-0000-4000-8000-000000000005",
-      title: "New lesson published",
-      msg: "“Fetching data from an API” was added to React & Next.js Bootcamp.",
-      notification_type: "COURSE",
-      audience: "USER",
-      reference_id: "c1000000-0000-4000-8000-000000000001",
-      is_read: true,
-      created_at: "2026-12-07T14:00:00.000Z",
-    },
-    {
-      id: "d1000000-0000-4000-8000-000000000006",
-      title: "Live class tomorrow",
-      msg: "Live Q&A: Next.js routing starts tomorrow at 7:00 PM.",
-      notification_type: "COURSE",
-      audience: "USER",
-      reference_id: "c1000000-0000-4000-8000-000000000001",
-      is_read: true,
-      created_at: "2026-12-06T08:00:00.000Z",
-    },
-    {
-      id: "d1000000-0000-4000-8000-000000000007",
-      title: "Password changed",
-      msg: "Your password was changed. If this wasn't you, reset it now.",
-      notification_type: "AUTH",
-      audience: "USER",
-      reference_id: null,
-      is_read: true,
-      created_at: "2026-12-04T17:45:00.000Z",
-    },
-    {
-      id: "d1000000-0000-4000-8000-000000000008",
-      title: "Trainer application approved",
-      msg: "Congratulations! You can now create and publish courses.",
-      notification_type: "TRAINER",
-      audience: "USER",
-      reference_id: "f1000000-0000-4000-8000-000000000001", // trainer profile id
-      is_read: true,
-      created_at: "2026-12-03T10:00:00.000Z",
-    },
-    {
-      id: "d1000000-0000-4000-8000-000000000009",
-      title: "Payout sent",
-      msg: "Rs. 28,000 was sent to your eSewa account.",
-      notification_type: "PAYOUT",
-      audience: "USER",
-      reference_id: "a1000000-0000-4000-8000-000000000001", // payout id
-      is_read: true,
-      created_at: "2026-12-01T12:00:00.000Z",
-    }
-  ];
+const NotificationsPage = ({type="trainer"}) => {
+  const {data} = useQuery( adminNotificationQuery())
+  const notifications = data?.results ?? []
   const typeStyle = {
   ORDER:      { icon: FiCreditCard, color: "bg-[#FEF1DB] text-[#B54708]" },
   ENROLLMENT: { icon: FiBook,       color: "bg-[#E3F8EE] text-[#067647]" },

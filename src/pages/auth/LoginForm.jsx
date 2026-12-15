@@ -3,57 +3,37 @@ import Input from '../../components/ui/Input'
 import { HiOutlineMail } from 'react-icons/hi'
 import { MdLockOutline } from 'react-icons/md'
 import Button from '../../components/ui/Button'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import api from '../../api/api'
 import Loader from '../../components/ui/Loader'
 import { FaEye, FaEyeSlash } from 'react-icons/fa6'
 import toast from 'react-hot-toast'
-import { RoleDashboard } from '../../routes/RoleRoute'
 import { AuthContext } from '../../context/AuthContext'
+import { useMutation } from '@tanstack/react-query'
+import { loginMutation } from '../../lib/mutationQueries/auth'
 
 const LoginForm = () => {
     const { login } = useContext(AuthContext)
-
     const [formData, setFormData] = useState({
         email: "",
         password: ""
     })
-    const [loading, setIsLoading] = useState(false)
     const [showPassword, setIsPassword] = useState(false)
 
     const handleChange = (e) => {
         const { name, value } = e.target
-
         setFormData((prev) => ({
             ...prev,
             [name]: value
         }))
     }
 
-    const handleSubmit = async (e) => {
-        e.preventDefault()
-        setIsLoading(true)
-        try {
-            const loginRes = await api.post("/api/auth/login/", formData)
-            console.log(loginRes.data);
-            const getUser = loginRes.data.user
-            const getToken = loginRes.data.token
-            login(getUser, getToken)
-            toast.success("Login successful")
-        } catch (err) {
-            console.log(err);
-            const errResponse = err?.response?.data?.error?.message || "Something went wrong!"
-            toast.error(errResponse)
-
-        } finally {
-            setIsLoading(false)
-        }
-
-
-    }
-
+    const handleLogin = useMutation(loginMutation(login))
     return (
-        <form onSubmit={handleSubmit} className='flex flex-col items-center w-full'>
+        <form onSubmit={(e) => {
+            e.preventDefault()
+            handleLogin.mutate(formData)
+        }} className='flex flex-col items-center w-full'>
             <div className='text-center'>
                 <h2 className='text-[22px] font-bold tracking-tight'>
                     Welcome back
@@ -88,7 +68,7 @@ const LoginForm = () => {
                     icon={<MdLockOutline size={19} />}
                     iconRight={
                         <button className='flex items-center cursor-pointer' type='button' onClick={(e) => {
-                            e.stopPropagation()
+
                             setIsPassword(prev => !prev)
                         }}>
                             {
@@ -99,9 +79,9 @@ const LoginForm = () => {
                 />
             </div>
 
-            <Button type="submit" className='w-full mt-5 ' disabled={loading}>
+            <Button type="submit" className='w-full mt-5 ' disabled={handleLogin.isPending}>
                 {
-                    loading ? <Loader label='' /> : "Log in"
+                    handleLogin.isPending ? <Loader label='' /> : "Log in"
                 }
             </Button>
 
