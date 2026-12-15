@@ -10,7 +10,7 @@ const Loader = ({ label = 'Loading…', fullPage = false }) => {
 
   if (fullPage) {
     return (
-      <div className='flex flex-1 items-center justify-center'>
+      <div className='flex  flex-1    items-center justify-center'>
         {spinner}
       </div>
     )

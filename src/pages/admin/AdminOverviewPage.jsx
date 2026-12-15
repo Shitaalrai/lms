@@ -6,6 +6,10 @@ import { FaBookOpen, FaClipboardList, FaGraduationCap, FaPercent, FaStar, FaUser
 import { FaChalkboardTeacher } from 'react-icons/fa'
 import { FiAward, FiBook, FiCreditCard, FiDollarSign, FiLock, FiPlay } from 'react-icons/fi'
 import { formatMoney, formatNum, formattedDate } from '../help/helper'
+import { useQueries, useQuery } from '@tanstack/react-query'
+import api from '../../api/api'
+import Loader from '../../components/ui/Loader'
+import { adminNotificationQuery, adminOverviewQuery } from '../../lib/mutationQueries/Admin'
 
 const OverviewHelper = ({ title, subtitle, children }) => {
   return (
@@ -21,53 +25,30 @@ const OverviewHelper = ({ title, subtitle, children }) => {
   )
 }
 const AdminOverviewPage = () => {
-  const adminOverview = {
-    users: { total_users: 12480, new_users_this_month: 342 },
-    trainers: { total_trainers: 148, active_trainers: 146, suspended_trainers: 2 },
-    courses: { total_courses: 236, published: 172, in_review: 4, draft: 41, rejected: 12, archived: 7 },
-    categories: [
-      { category_id: 1, category_name: "Web Development", category_slug: "web-development", course_count: 54 },
-      { category_id: 2, category_name: "Design", category_slug: "design", course_count: 38 },
-      { category_id: 3, category_name: "Data", category_slug: "data", course_count: 31 },
-      { category_id: 4, category_name: "Languages", category_slug: "languages", course_count: 27 },
-      { category_id: 5, category_name: "Mobile", category_slug: "mobile", course_count: 22 },
+
+  const [{ data: overviewQuery, isPending: overViewPending }, { data: notificationsQuery, isPending: notificationPending }] = useQueries({
+    queries: [
+      adminOverviewQuery(),
+      adminNotificationQuery(),
     ],
-    enrollments: { total_enrollments: 18902, active_enrollments: 16240, new_enrollments_this_month: 1204 },
-    revenue: {
-      total_platform_revenue: "4820000.00",
-      total_trainer_earnings: "27300000.00",
-      revenue_this_month: "612000.00",
-    },
-    reviews: { total_reviews: 5120, average_platform_rating: "4.70" },
-    orders: {
-      total_orders: 1718,
-      pending_payment_orders: 21,
-      payment_under_review_orders: 7,
-      pending_payment_submissions: 7,
-      completed_orders: 1602,
-      cancelled_orders: 88,
-    },
-  };
-  const latestActivity = {
-    count: 12,
-    next: "https://lms.lunar.sanamtamang.com.np/api/admin/notifications/?page=2&page_size=4",
-    previous: null,
-    results: [
-      { id: "an1", title: "Payment proof submitted", msg: "Order LMS-10431 needs review.", notification_type: "ORDER", audience: "ADMIN", reference_id: "o-0001", is_read: false, created_at: "2026-12-12T07:55:00Z" },
-      { id: "an2", title: "Course submitted", msg: "Data Analysis with Excel & SQL.", notification_type: "COURSE", audience: "ADMIN", reference_id: "d3a1c1f0-5b7e-4a52-9c11-0a1b2c3d4e03", is_read: false, created_at: "2026-12-12T05:40:00Z" },
-      { id: "an3", title: "New trainer application", msg: "Rohan Thapa.", notification_type: "TRAINER", audience: "ADMIN", reference_id: "9c2f6a40-7d1e-4b8a-a1d2-0a1b2c3d4e02", is_read: true, created_at: "2026-12-10T10:00:00Z" },
-      { id: "an4", title: "Payout recorded", msg: "Rs. 28,000 to Sita Gurung.", notification_type: "PAYOUT", audience: "ADMIN", reference_id: "PAY-101", is_read: true, created_at: "2026-12-01T09:00:00Z" },
-    ],
-  };
+  });
+  if (overViewPending || notificationPending) return <Loader fullPage={true} label='' />
+  const adminOverview = overviewQuery;
+
+  const latestActivity = notificationsQuery.results ?? [];
+
+  console.log(latestActivity, notificationsQuery);
+
+
   const cards = [
     { label: "Total revenue", value: formatMoney(adminOverview.revenue.total_platform_revenue), icon: FaWallet },
     { label: "Total users", value: formatNum(adminOverview.users.total_users), icon: FaUsers },
     { label: "Published courses", value: formatNum(adminOverview.courses.published), icon: FaBookOpen },
     { label: "Enrollments", value: formatNum(adminOverview.enrollments.total_enrollments), icon: FaGraduationCap },
-    { label: "Trainers", value: "142", icon: FaChalkboardTeacher },
-    { label: "Orders under review", value: "7", icon: FaClipboardList },
-    { label: "Avg. course rating", value: "4.7", icon: FaStar },
-    { label: "Platform commission", value: formatMoney(String(Number(adminOverview.revenue.total_platform_revenue)*0.15)), icon: FaPercent },
+    { label: "Trainers", value: formatNum(adminOverview.trainers.total_trainers), icon: FaChalkboardTeacher },
+    { label: "Orders under review", value: formatNum(adminOverview.orders.payment_under_review_orders), icon: FaClipboardList },
+    { label: "Avg. course rating", value: Number(adminOverview.reviews.average_platform_rating).toFixed(1), icon: FaStar },
+    { label: "Platform commission", value: formatMoney(String(Number(adminOverview.revenue.total_platform_revenue) * 0.15)), icon: FaPercent },
   ];
 
   const revenueSplit = [
@@ -84,7 +65,7 @@ const AdminOverviewPage = () => {
     {
       label: "Total revenue",
       color: "",
-      value: formatMoney(String(Number(adminOverview.revenue.total_platform_revenue)*0.15)),
+      value: formatMoney(String(Number(adminOverview.revenue.total_platform_revenue) * 0.15)),
 
     },
   ]
@@ -155,6 +136,8 @@ const AdminOverviewPage = () => {
     TRAINER: { icon: FiAward, color: "bg-[#EEEBFF] text-[#4637B8]" },
     PAYOUT: { icon: FiDollarSign, color: "bg-[#E3F8EE] text-[#067647]" },
   };
+
+
   return (
     <>
       <DashboardSectionHeader
@@ -174,7 +157,7 @@ const AdminOverviewPage = () => {
           <div className='mt-4 flex flex-wrap gap-4'>
 
             {
-              revenueSplit.map(({label,color,value}) => (
+              revenueSplit.map(({ label, color, value }) => (
                 <div key={label} className='bg-blue-50/80 grow rounded-lg p-3'>
                   <span className='text-gray-600'>
                     {label}
@@ -263,8 +246,12 @@ const AdminOverviewPage = () => {
         {/* latest activity */}
         <OverviewHelper title={"Latest activity"} subtitle='notifications'>
           <div className='mt-3 divide-y divide-slate-100'>
+            {latestActivity.length === 0 && (
+              <p className="py-8 text-center text-[13px] text-gray-400">No recent activity</p>
+            )
+          }
             {
-              latestActivity.results.map(({ id, title, msg, notification_type, created_at }) => {
+              latestActivity.map(({ id, title, msg, notification_type, created_at }) => {
                 const { icon: Icon, color } = typeStyle[notification_type] ?? typeStyle.ORDER;
                 return (
                   <div key={id} className='flex items-start justify-between gap-3 py-3'>
