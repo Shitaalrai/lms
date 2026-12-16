@@ -33,6 +33,7 @@ const AdminOverviewPage = () => {
     ],
   });
   if (overViewPending || notificationPending) return <Loader fullPage={true} label='' />
+  
   const adminOverview = overviewQuery;
 
   const latestActivity = notificationsQuery.results ?? [];

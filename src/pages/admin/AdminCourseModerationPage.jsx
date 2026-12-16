@@ -5,10 +5,12 @@ import Button from '../../components/ui/Button'
 import Tag from '../../components/ui/Tag'
 import { FiStar } from 'react-icons/fi'
 import Loader from '../../components/ui/Loader'
-import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { adminCoursesQuery } from '../../lib/mutationQueries/Admin'
 import api from '../../api/api'
 import toast from 'react-hot-toast'
+import { useNavigate } from 'react-router-dom'
+import { confirmModal } from '../../components/helpers/confirmModal'
 
 const statusStyles = {
   published: { label: 'Published', badge: 'published' },
@@ -24,6 +26,8 @@ const filters = ['All', 'in_review', 'published', 'rejected', 'draft', 'archived
 
 const AdminCourseModerationPage = () => {
   const [selectedFilter, setSelectedFilter] = useState('All')
+  const navigate = useNavigate()
+
   const queryClient = useQueryClient();
   const { data, isPending } = useQuery(adminCoursesQuery())
   const adminCourses = data?.results ?? []
@@ -47,6 +51,21 @@ const AdminCourseModerationPage = () => {
     if (selectedFilter === 'All') return true
     return course.status === selectedFilter
   })
+
+  const askToggleFeatured = (course) => {
+    const unfeature = course.is_featured
+    const ask = unfeature ? confirmModal.negative : confirmModal.positive
+
+    ask(
+      `${unfeature ? 'Unfeature' : 'Feature'} course?`,
+      `${course.title} will ${unfeature ? 'be unfeatured' : 'be featured'}.`,
+      () =>
+        toggleFeatured.mutate({
+          id: course.id,
+          is_featured: !unfeature,
+        }),
+    )
+  }
 
 
   return (
@@ -144,6 +163,7 @@ const AdminCourseModerationPage = () => {
                         <Button
                           btnType='secondary'
                           className='h-8 px-3 text-[12px]'
+                          onClick={() => navigate(`/courses/${course.slug}`)}
                         >
                           View
                         </Button>
@@ -168,7 +188,7 @@ const AdminCourseModerationPage = () => {
                             btnType='secondary'
                             className='h-8 px-3 text-[12px]'
                             isLoading={toggleFeatured.isPending}
-                            onClick={() => toggleFeatured.mutate({ id: course.id, is_featured: !course.is_featured })}
+                            onClick={() => askToggleFeatured(course)}
                           >
                             {course.is_featured ? 'Unfeature' : 'Feature'}
                           </Button>

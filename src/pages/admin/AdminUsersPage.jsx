@@ -10,7 +10,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { adminUsersQuery } from '../../lib/mutationQueries/Admin'
 import Loader from '../../components/ui/Loader'
 import UserModal from '../../components/modals/UserModal'
-import ConfirmModal from '../../components/modals/ConfirmModal'
+import { confirmModal } from '../../components/helpers/confirmModal'
 import api from '../../api/api'
 import toast from 'react-hot-toast'
 
@@ -31,7 +31,6 @@ const getUserRole = (roles = []) => {
 const AdminUsersPage = () => {
   const [search, setSearch] = useState('')
   const [selectedUser, setSelectedUser] = useState(null)
-  const [pendingUser, setPendingUser] = useState(null)
   const queryClient = useQueryClient()
   const { data, isPending } = useQuery(adminUsersQuery())
   const adminUsers = data?.results ?? []
@@ -55,6 +54,25 @@ const AdminUsersPage = () => {
     const term = search.trim().toLowerCase()
     return !term || (user.name.toLowerCase().includes(term) || user.email.toLowerCase().includes(term))
   })
+
+  const toggleUserActive = (user) => {
+    const deactivate = user.is_active
+    const ask = deactivate ? confirmModal.negative : confirmModal.positive
+
+    ask(
+      `${deactivate ? 'Deactivate' : 'Activate'} user?`,
+      `${user.name} will ${
+        deactivate
+          ? 'lose access until reactivated'
+          : 'regain access to their account'
+      }.`,
+      () =>
+        handleUserActive.mutate({
+          userId: user.id,
+          activate: !deactivate,
+        }),
+    )
+  }
 
   return (
     <>
@@ -147,7 +165,7 @@ const AdminUsersPage = () => {
                         </Button>
 
                         <Button
-                          onClick={() => setPendingUser(user)}
+                          onClick={() => toggleUserActive(user)}
                           isLoading={
                             handleUserActive.isPending &&
                             handleUserActive.variables?.userId === user.id
@@ -181,28 +199,6 @@ const AdminUsersPage = () => {
       {selectedUser && (
         <UserModal user={selectedUser} onClose={() => setSelectedUser(null)} />
       )}
-
-      <ConfirmModal
-        show={Boolean(pendingUser)}
-        close={() => setPendingUser(null)}
-        title={pendingUser?.is_active ? 'Deactivate user?' : 'Activate user?'}
-        message={
-          pendingUser
-            ? pendingUser.is_active
-              ? `${pendingUser.name} will lose access until reactivated.`
-              : `${pendingUser.name} will regain access to their account.`
-            : ''
-        }
-        variant={pendingUser?.is_active ? 'reject' : 'confirm'}
-        acceptLabel={pendingUser?.is_active ? 'Deactivate' : 'Activate'}
-        onAccept={() => {
-          handleUserActive.mutate({
-            userId: pendingUser.id,
-            activate: !pendingUser.is_active,
-          })
-          setPendingUser(null)
-        }}
-      />
     </>
   )
 }
