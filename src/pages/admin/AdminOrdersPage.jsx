@@ -5,6 +5,9 @@ import Button from '../../components/ui/Button'
 import Avatar from '../../components/ui/Avatar'
 import Tag from '../../components/ui/Tag'
 import { formatNum, monthFormattedDate } from '../help/helper'
+import { useQuery } from '@tanstack/react-query'
+import { adminOrdersQuery } from '../../lib/mutationQueries/Admin'
+import Loader from '../../components/ui/Loader'
 
 const statusStyles = {
   PAYMENT_UNDER_REVIEW: { label: 'Under review', badge: 'review' },
@@ -70,7 +73,12 @@ const filters = [
 
 const AdminOrdersPage = () => {
   const [selectedFilter, setSelectedFilter] = useState('All')
+  const { data, isPending } = useQuery(adminOrdersQuery())
+  const orders  = data?.results ?? []
 
+  if (isPending) {
+    return <Loader label='' fullPage={true} />
+  }
   const getFilteredOrders = orders.filter((order) => {
     if (selectedFilter === 'All') return true
     return order.status === selectedFilter

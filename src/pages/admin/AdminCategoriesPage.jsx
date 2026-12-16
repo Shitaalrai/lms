@@ -3,6 +3,9 @@ import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
 import Button from '../../components/ui/Button'
 import { FiChevronDown, FiChevronLeft, FiChevronRight, FiChevronUp } from 'react-icons/fi'
 import { formatNum } from '../help/helper'
+import { useQuery } from '@tanstack/react-query'
+import { adminCategoryQuery } from '../../lib/mutationQueries/Admin'
+import Loader from '../../components/ui/Loader'
 
  const adminCategoryTree = [
   {
@@ -247,6 +250,12 @@ const Tree = ({ category, depth }) => {
 }
 
 const AdminCategoriesPage = () => {
+    const { data, isPending } = useQuery(adminCategoryQuery())
+  const adminCategoryTree  = data ?? []
+
+  if (isPending) {
+    return <Loader label='' fullPage={true} />
+  }
   return (
     <>
       <DashboardSectionHeader

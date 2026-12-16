@@ -6,7 +6,6 @@ import Button from '../../components/ui/Button'
 import { Link, useNavigate } from 'react-router-dom'
 import { useMutation } from '@tanstack/react-query'
 import { registerMutation } from '../../lib/mutationQueries/auth'
-import Loader from '../../components/ui/Loader'
 import { FaEye, FaEyeSlash } from 'react-icons/fa6'
 
 
@@ -56,10 +55,8 @@ const SignUpForm = () => {
                 <Input type="text" id={"phone"} name="phone" label={"Phone"} className='border-2' value={form.phone} onChange={handleChange} placeholder="e.g. +977-9844546644" icon={<MdLockOutline size={19} />
                 } />
             </div>
-            <Button className='w-full mt-5' type='submit' disabled={handleRegister.isPending}>
-                {
-                    handleRegister.isPending ? <Loader label='' /> : "Register"
-                }
+            <Button className='w-full mt-5' type='submit' isLoading={handleRegister.isPending}>
+                Register
             </Button>
 
         </form>

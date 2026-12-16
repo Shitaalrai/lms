@@ -6,6 +6,9 @@ import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
 import { formatNum, monthFormattedDate } from '../help/helper'
 import { FiSearch } from 'react-icons/fi'
+import { useQuery } from '@tanstack/react-query'
+import { adminTrainersQuery } from '../../lib/mutationQueries/Admin'
+import Loader from '../../components/ui/Loader'
 
 const reviewStatusStyles = {
   approved: { label: 'Approved', badge: 'published' },
@@ -14,62 +17,15 @@ const reviewStatusStyles = {
   rejected: { label: 'Rejected', badge: 'rejected' },
 }
 
-const adminTrainers = [
-  {
-    id: "7b1c2d3e-0001-4a10-9c11-aaaaaaaa0001",
-    user: { id: "u-101", name: "Sita Sharma" },
-    email: "sita@example.com",
-    review_status: "approved",
-    is_suspended: false,
-    commission_percentage: "15.00",
-    pending_payout: "12500.00",
-    created_at: "2026-08-14T09:30:00Z",
-  },
-  {
-    id: "7b1c2d3e-0002-4a10-9c11-aaaaaaaa0002",
-    user: { id: "u-102", name: "Ram Thapa" },
-    email: "ram@example.com",
-    review_status: "approved",
-    is_suspended: false,
-    commission_percentage: null, // null = platform default
-    pending_payout: "0.00",
-    created_at: "2026-09-02T11:10:00Z",
-  },
-  {
-    id: "7b1c2d3e-0003-4a10-9c11-aaaaaaaa0003",
-    user: { id: "u-103", name: "Anita Gurung" },
-    email: "anita@example.com",
-    review_status: "pending",
-    is_suspended: false,
-    commission_percentage: null,
-    pending_payout: "0.00",
-    created_at: "2026-11-28T07:45:00Z",
-  },
-  {
-    id: "7b1c2d3e-0004-4a10-9c11-aaaaaaaa0004",
-    user: { id: "u-104", name: "Bikash Rai" },
-    email: "bikash@example.com",
-    review_status: "rejected",
-    is_suspended: false,
-    commission_percentage: null,
-    pending_payout: "0.00",
-    created_at: "2026-10-05T15:00:00Z",
-  },
-  {
-    id: "7b1c2d3e-0005-4a10-9c11-aaaaaaaa0005",
-    user: { id: "u-105", name: "Mina Lama" },
-    email: "mina@example.com",
-    review_status: "approved",
-    is_suspended: true,
-    commission_percentage: "20.00",
-    pending_payout: "3400.00",
-    created_at: "2026-07-19T13:20:00Z",
-  },
-]
+
 
 const AdminTrainersPage = () => {
   const [search, setSearch] = useState('')
-
+  const { data, isPending } = useQuery(adminTrainersQuery())
+  const adminTrainers = data?.results ?? []
+  if (isPending) {
+    return <Loader label='' fullPage={true} />
+  }
   const filteredTrainers = adminTrainers.filter((trainer) => {
     const term = search.trim().toLowerCase()
     return !term || trainer.user.name.toLowerCase().includes(term)

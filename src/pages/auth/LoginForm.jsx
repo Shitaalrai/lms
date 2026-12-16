@@ -5,7 +5,6 @@ import { MdLockOutline } from 'react-icons/md'
 import Button from '../../components/ui/Button'
 import { Link } from 'react-router-dom'
 import api from '../../api/api'
-import Loader from '../../components/ui/Loader'
 import { FaEye, FaEyeSlash } from 'react-icons/fa6'
 import toast from 'react-hot-toast'
 import { AuthContext } from '../../context/AuthContext'
@@ -79,10 +78,8 @@ const LoginForm = () => {
                 />
             </div>
 
-            <Button type="submit" className='w-full mt-5 ' disabled={handleLogin.isPending}>
-                {
-                    handleLogin.isPending ? <Loader label='' /> : "Log in"
-                }
+            <Button type="submit" className='w-full mt-5' isLoading={handleLogin.isPending}>
+                Log in
             </Button>
 
             <Link
