@@ -1,9 +1,9 @@
 import React from 'react'
-import { format } from 'date-fns'
 import Modal from '../ui/Modal'
 import Avatar from '../ui/Avatar'
 import Badge from '../ui/Badge'
 import Button from '../ui/Button'
+import { formattedDate, monthFormattedDate } from '../../pages/help/helper'
 
 const roleStyles = {
   ADMIN: { label: 'Admin', badge: 'pending' },
@@ -17,7 +17,7 @@ const getRole = (roles = []) => {
   return 'STUDENT'
 }
 
-const Detail = ({ label, children }) => (
+export const Detail = ({ label, children }) => (
   <div>
     <p className='text-[11px] font-semibold tracking-wider text-gray-400 uppercase'>
       {label}
@@ -34,7 +34,7 @@ const UserModal = ({ user, onClose }) => {
   const roles = user.roles
 
   const roleInfo = roleStyles[getRole(roles)]
-  const joined = format(new Date(user.created_at), 'MMM d, yyyy')
+  const joined = monthFormattedDate(user.created_at)
     
 
   return (

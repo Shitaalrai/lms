@@ -7,6 +7,9 @@ import Badge from "../../components/ui/Badge";
 import { Link } from "react-router-dom";
 import { FiPlus } from "react-icons/fi";
 import Tag from "../../components/ui/Tag";
+import { useQuery } from "@tanstack/react-query";
+import api from "../../api/api";
+import Loader from "../../components/ui/Loader";
 
 const TrainerCoursesPage = () => {
   const myCoursesPage = {
@@ -167,12 +170,12 @@ const TrainerCoursesPage = () => {
   };
 
   const statusStyles = {
-  published: { label: 'Published', badge: 'published' },
-  in_review: { label: 'In review', badge: 'review' },
-  draft: { label: 'Draft', badge: 'draft' },
-  rejected: { label: 'Rejected', badge: 'rejected' },
-  archived: { label: 'Archived', badge: 'draft' },
-}
+    published: { label: "Published", badge: "published" },
+    in_review: { label: "In review", badge: "review" },
+    draft: { label: "Draft", badge: "draft" },
+    rejected: { label: "Rejected", badge: "rejected" },
+    archived: { label: "Archived", badge: "draft" },
+  };
 
   const statusBadge = {
     in_review: "review",
@@ -180,15 +183,32 @@ const TrainerCoursesPage = () => {
     rejected: "rejected",
     draft: "draft",
   };
+  const { data, isPending } = useQuery({
+    queryKey: ["trainer-courses"],
+    queryFn: () => trainerCourses(),
+  });
 
-  const filters = ['All', 'in_review', 'published', 'rejected', 'draft', 'archived']
-
-   const [selectedFilter, setSelectedFilter] = useState('All')
+  const trainerCourses = async () => {
+    const res = await api.get("/api/courses/me/");
+    return res.data;
+  };
   
-    const getFilteredCourses = myCoursesPage.results.filter((course) => {
-      if (selectedFilter === 'All') return true
-      return course.status === selectedFilter
-    })
+  const filters = [
+    "All",
+    "in_review",
+    "published",
+    "rejected",
+    "draft",
+    "archived",
+  ];
+
+  const [selectedFilter, setSelectedFilter] = useState("All");
+  if (isPending) return <Loader fullPage={true} label=""/>;
+
+  const getFilteredCourses = data.results.filter((course) => {
+    if (selectedFilter === "All") return true;
+    return course.status === selectedFilter;
+  });
   // GET /api/courses/me/
   return (
     <div className="flex flex-col gap-4">
@@ -220,12 +240,12 @@ const TrainerCoursesPage = () => {
         </div>
       </div>
 
-      <div className=' flex flex-wrap items-center gap-2'>
+      <div className=" flex flex-wrap items-center gap-2">
         {filters.map((filter) => (
           <Tag
             key={filter}
             onClick={() => setSelectedFilter(filter)}
-            tagType={selectedFilter === filter ? 'selected' : 'chip'}
+            tagType={selectedFilter === filter ? "selected" : "chip"}
           >
             {statusStyles[filter]?.label ?? filter}
           </Tag>
@@ -245,6 +265,7 @@ const TrainerCoursesPage = () => {
             </tr>
           </thead>
           <tbody className="bg-white  ">
+            {getFilteredCourses.length == 0 && <tr><td colSpan={5} className="px-5 py-10 text-center text-[13px] text-gray-500"> No Courses found.</td></tr>}
             {getFilteredCourses.map((info) => {
               return (
                 <tr>
@@ -274,9 +295,7 @@ const TrainerCoursesPage = () => {
                     {info.total_students == 0 ? "_" : info.total_students}
                   </td>
                   <td className=" py-4.5 px-5 ">
-                    {info.price_detail.length == 0
-                      ? "Free"
-                      : `Rs. ${info.price_detail[0]?.amount}`}
+                    {`Rs. ${info.price_detail?.amount}`}
                   </td>
                   <td className="py-4 px-5 font-semibold">
                     <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
