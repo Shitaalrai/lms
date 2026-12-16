@@ -6,84 +6,54 @@ import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
 import { FiSearch } from 'react-icons/fi'
 import { monthFormattedDate } from '../help/helper'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { adminUsersQuery } from '../../lib/mutationQueries/Admin'
+import Loader from '../../components/ui/Loader'
+import UserModal from '../../components/modals/UserModal'
+import ConfirmModal from '../../components/modals/ConfirmModal'
+import api from '../../api/api'
+import toast from 'react-hot-toast'
 
 const roleStyles = {
   ADMIN: { label: 'Admin', badge: 'pending' },
   TRAINER: { label: 'Trainer', badge: 'featured' },
-  LEARNER: { label: 'Learner', badge: 'draft' },
+  STUDENT: { label: 'Student', badge: 'review' },
 }
 
 const getUserRole = (roles = []) => {
   if (roles.includes('ADMIN')) return 'ADMIN'
   if (roles.includes('TRAINER')) return 'TRAINER'
-  return 'LEARNER'
+  return 'STUDENT'
 }
 
-const adminUsers = [
-  {
-    id: "b7e1a9c0-2d4f-4a6b-8c10-1f2e3d4c5b02",
-    email: "pooja@example.com",
-    username: "pooja.khadka",
-    name: "Pooja Khadka",
-    phone_number: "+9779801234567",
-    avatar: null,
-    is_active: true,
-    is_staff: false,
-    email_verified: true,
-    roles: ["USER"],
-    trainer_profile_id: null,
-    created_at: "2026-03-12T08:20:00Z",
-  },
-  {
-    id: "b7e1a9c0-2d4f-4a6b-8c10-1f2e3d4c5b00",
-    email: "sita@example.com",
-    username: "sita.gurung",
-    name: "Sita Gurung",
-    phone_number: "+9779841234567",
-    avatar: null,
-    is_active: true,
-    is_staff: false,
-    email_verified: true,
-    roles: ["USER", "TRAINER"],
-    trainer_profile_id: "9c2f6a40-7d1e-4b8a-a1d2-0a1b2c3d4e01",
-    created_at: "2026-02-01T06:00:00Z",
-  },
-  {
-    id: "b7e1a9c0-2d4f-4a6b-8c10-1f2e3d4c5b09",
-    email: "sanam@example.com",
-    username: "sanam.tamang",
-    name: "Sanam Tamang",
-    phone_number: null,
-    avatar: null,
-    is_active: true,
-    is_staff: true,
-    email_verified: true,
-    roles: ["USER", "ADMIN"],
-    trainer_profile_id: null,
-    created_at: "2026-01-05T05:00:00Z",
-  },
-  {
-    id: "b7e1a9c0-2d4f-4a6b-8c10-1f2e3d4c5b11",
-    email: "spam@example.com",
-    username: "spam.user",
-    name: "Spam User",
-    phone_number: null,
-    avatar: null,
-    is_active: false,
-    is_staff: false,
-    email_verified: false,
-    roles: ["USER"],
-    trainer_profile_id: null,
-    created_at: "2026-11-30T14:10:00Z",
-  },
-]
+
 
 const AdminUsersPage = () => {
   const [search, setSearch] = useState('')
+  const [selectedUser, setSelectedUser] = useState(null)
+  const [pendingUser, setPendingUser] = useState(null)
+  const queryClient = useQueryClient()
+  const { data, isPending } = useQuery(adminUsersQuery())
+  const adminUsers = data?.results ?? []
+  const handleUserActive = useMutation({
+    mutationFn: ({ userId, activate }) => api.patch(`/api/admin/users/${userId}/`, { is_active: activate }),
+    onSuccess: (data, variables) => {
+      toast.success(
+        variables.activate ? "User activated." : "User deactivated."
+      ) 
+      queryClient.invalidateQueries({queryKey:["admin-users"]})
 
+    },
+    onError:()=>{
+      toast.error("Something went wrong.")
+    }
+  })
+  if (isPending) {
+    return <Loader label='' fullPage={true} />
+  }
   const filteredUsers = adminUsers.filter((user) => {
     const term = search.trim().toLowerCase()
-    return !term || user.name.toLowerCase().includes(term)
+    return !term || (user.name.toLowerCase().includes(term) || user.email.toLowerCase().includes(term))
   })
 
   return (
@@ -149,7 +119,7 @@ const AdminUsersPage = () => {
                     </td>
 
                     <td className='px-5 py-4'>
-                      <Badge badgeType={user.is_active ? 'published' : 'draft'}>
+                      <Badge badgeType={user.is_active ? 'published' : 'rejected'}>
                         {user.is_active ? 'Active' : 'Inactive'}
                       </Badge>
                     </td>
@@ -171,30 +141,22 @@ const AdminUsersPage = () => {
                         <Button
                           btnType='secondary'
                           className='h-8 px-3 text-[12px]'
+                          onClick={() => setSelectedUser(user)}
                         >
                           View
                         </Button>
+
                         <Button
-                          btnType='secondary'
-                          className='h-8 px-3 text-[12px]'
+                          onClick={() => setPendingUser(user)}
+                          isLoading={
+                            handleUserActive.isPending &&
+                            handleUserActive.variables?.userId === user.id
+                          }
+                          btnType={user.is_active ? 'reject' : 'primary'}
+                          className='h-8 px-3 text-[12px] w-30'
                         >
-                          Roles
+                          {user.is_active ? 'Deactivate' : 'Activate'}
                         </Button>
-                        {user.is_active ? (
-                          <Button
-                            btnType='reject'
-                            className='h-8 px-3 text-[12px]'
-                          >
-                            Deactivate
-                          </Button>
-                        ) : (
-                          <Button
-                            btnType='approve'
-                            className='h-8 px-3 text-[12px]'
-                          >
-                            Activate
-                          </Button>
-                        )}
                       </div>
                     </td>
                   </tr>
@@ -215,6 +177,32 @@ const AdminUsersPage = () => {
           </table>
         </div>
       </div>
+
+      {selectedUser && (
+        <UserModal user={selectedUser} onClose={() => setSelectedUser(null)} />
+      )}
+
+      <ConfirmModal
+        show={Boolean(pendingUser)}
+        close={() => setPendingUser(null)}
+        title={pendingUser?.is_active ? 'Deactivate user?' : 'Activate user?'}
+        message={
+          pendingUser
+            ? pendingUser.is_active
+              ? `${pendingUser.name} will lose access until reactivated.`
+              : `${pendingUser.name} will regain access to their account.`
+            : ''
+        }
+        variant={pendingUser?.is_active ? 'reject' : 'confirm'}
+        acceptLabel={pendingUser?.is_active ? 'Deactivate' : 'Activate'}
+        onAccept={() => {
+          handleUserActive.mutate({
+            userId: pendingUser.id,
+            activate: !pendingUser.is_active,
+          })
+          setPendingUser(null)
+        }}
+      />
     </>
   )
 }

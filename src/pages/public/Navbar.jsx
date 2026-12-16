@@ -19,7 +19,7 @@ const navLinks = [
 const redirectProfile = {
   LEARNER: "/learner/profile",
   TRAINER: "/trainer/profile",
-  ADMIN: "/admin/profile",
+  ADMIN: "/admin",
 };
 
 const LoginBtns = () => (

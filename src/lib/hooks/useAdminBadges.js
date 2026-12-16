@@ -23,7 +23,7 @@ export default function useAdminBadges() {
                 refetchInterval: 60_000,
             },
             {
-                queryKey: ["admin-badges", "notifications"],
+                queryKey: ["admin-badges", "unread-count"],
                 queryFn: () => countOf("/api/admin/notifications/", { is_read: false }),
                 refetchInterval: 60_000,
             },
