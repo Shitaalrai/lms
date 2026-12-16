@@ -17,7 +17,7 @@ const getRole = (roles = []) => {
   return 'STUDENT'
 }
 
-const Detail = ({ label, children }) => (
+export const Detail = ({ label, children }) => (
   <div>
     <p className='text-[11px] font-semibold tracking-wider text-gray-400 uppercase'>
       {label}

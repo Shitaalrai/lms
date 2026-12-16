@@ -9,6 +9,7 @@ import { FiSearch } from 'react-icons/fi'
 import { useQuery } from '@tanstack/react-query'
 import { adminTrainersQuery } from '../../lib/mutationQueries/Admin'
 import Loader from '../../components/ui/Loader'
+import TrainerModal from '../../components/modals/TrainerModal'
 
 const reviewStatusStyles = {
   approved: { label: 'Approved', badge: 'published' },
@@ -22,6 +23,8 @@ const reviewStatusStyles = {
 const AdminTrainersPage = () => {
   const [search, setSearch] = useState('')
   const { data, isPending } = useQuery(adminTrainersQuery())
+  const [selectedTrainer, setSelectedTrainer] = useState(null)
+
   const adminTrainers = data?.results ?? []
   if (isPending) {
     return <Loader label='' fullPage={true} />
@@ -122,6 +125,7 @@ const AdminTrainersPage = () => {
                     <td className='px-5 py-4'>
                       <div className='flex items-center justify-end gap-2'>
                         <Button
+                          onClick={() => setSelectedTrainer(trainer)}
                           btnType='secondary'
                           className='h-8 px-3 text-[12px]'
                         >
@@ -172,6 +176,9 @@ const AdminTrainersPage = () => {
           </table>
         </div>
       </div>
+      {selectedTrainer && (
+        <TrainerModal trainer={selectedTrainer} onClose={() => setSelectedTrainer(null)} />
+      )}
     </>
   )
 }
