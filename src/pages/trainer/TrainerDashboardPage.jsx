@@ -9,6 +9,10 @@ import { FaRegStar, FaStar } from "react-icons/fa6";
 import StatsCard from "../../components/ui/StatsCard";
 import Badge from "../../components/ui/Badge";
 import { formatMoney, formatNum } from "../help/helper";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import api from "../../api/api";
+import Loader from "../../components/ui/Loader";
+import { trainerOverview } from "../../lib/mutationQueries/trainer";
 
 export const overview = {
   courses: {
@@ -154,12 +158,49 @@ export const topCourses = {
     },
   ],
 };
-const TrainerDashboardPage = () => {  
+const TrainerDashboardPage = () => {
+  const [{ data: overView, isPending: overViewPending }, { data: topCourse }] =
+    useQueries({
+      queries: [
+        trainerOverview(),
+        {
+          queryKey: ["overView_topCourses"],
+          queryFn: async () => {
+            const res = await api.get("/api/courses/me/", {
+              params: {
+                status: "published",
+                ordering: "-total_students",
+                page_size: 6,
+              },
+            });
+            return res.data;
+          },
+        },
+      ],
+    });
+  if (overViewPending) return <Loader fullPage={true} label="" />;
+
   const cards = [
-    { label: "Total earnings", value: formatMoney("180500"), icon: LuDollarSign },
-    { label: "Students", value:formatNum(3420), icon: FiUsers },
-    { label: "Published courses", value: "7", icon: SiDatabricks },
-    { label: "Avg. rating", value: "4.8", icon: FaRegStar },
+    {
+      label: "Total earnings",
+      value: formatMoney(overView.earnings.total_lifetime_earnings),
+      icon: LuDollarSign,
+    },
+    {
+      label: "Students",
+      value: formatNum(overView.students_and_enrollments.total_enrollments),
+      icon: FiUsers,
+    },
+    {
+      label: "Published courses",
+      value: overView.courses.published,
+      icon: SiDatabricks,
+    },
+    {
+      label: "Avg. rating",
+      value: overView.reviews.average_rating,
+      icon: FaRegStar,
+    },
   ];
   // /api/trainer/analytics/overview/
 
@@ -197,7 +238,7 @@ const TrainerDashboardPage = () => {
               </tr>
             </thead>
             <tbody className="bg-white">
-              {topCourses.results.map((info) => {
+              {topCourse.results.map((info) => {
                 return (
                   <tr>
                     <td className="py-4.5 px-5 font-semibold">
@@ -224,9 +265,7 @@ const TrainerDashboardPage = () => {
                       </span>
                     </td>
                     <td className=" py-4.5 px-5 ">
-                      {info.price_detail.length == 0
-                        ? "Free"
-                        : formatMoney(info.price_detail[0]?.amount)}
+                      {formatMoney(info.price_detail?.amount)}
                     </td>
                   </tr>
                 );

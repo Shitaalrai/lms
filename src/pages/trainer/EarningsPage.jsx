@@ -8,104 +8,39 @@ import { LuTag } from "react-icons/lu";
 import { formatMoney, formattedDate, monthFormattedDate } from "../help/helper";
 import Badge from "../../components/ui/Badge";
 import { tr } from "date-fns/locale";
+import { useQueries } from "@tanstack/react-query";
+import api from "../../api/api";
+import { trainerOverview, trainerPayouts, trainerTransactions } from "../../lib/mutationQueries/trainer";
+import Loader from "../../components/ui/Loader";
 
 const EarningsPage = () => {
-  const cards = [
-    { label: "Available balance", value: formatMoney("34600"), icon: LuDollarSign },
-    { label: "Total earned", value: formatMoney("184500"), icon: HiOutlineTrendingUp },
-    { label: "Paid out", value:formatMoney("149900"), icon: MdDone },
-    { label: "This month", value: "15%", icon: LuTag },
-  ];
-  const payouts = {
-    count: 3,
-    next: null,
-    previous: null,
-    results: [
-      {
-        id: "p1",
-        amount: "28000.00",
-        reference_id: "PAY-101",
-        remarks: "December payout via eSewa",
-        receipt: "",
-        trainer_name: "Sita Gurung",
-        trainer_email: "sita@example.com",
-        created_at: "2026-12-01T09:00:00Z",
-      },
-      {
-        id: "p2",
-        amount: "21500.00",
-        reference_id: "PAY-087",
-        remarks: "November payout, Nabil Bank",
-        receipt: "",
-        trainer_name: "Sita Gurung",
-        trainer_email: "sita@example.com",
-        created_at: "2026-11-01T09:00:00Z",
-      },
-      {
-        id: "p3",
-        amount: "17200.00",
-        reference_id: "PAY-064",
-        remarks: "October payout via eSewa",
-        receipt: "",
-        trainer_name: "Sita Gurung",
-        trainer_email: "sita@example.com",
-        created_at: "2026-10-01T09:00:00Z",
-      },
-    ],
-  };
-  const transactions = {
-    count: 48,
-    next: "https://lms.lunar.sanamtamang.com.np/api/trainer/transactions/?page=2",
-    previous: null,
-    results: [
-      {
-        id: "t1",
-        amount: "4249.00",
-        transaction_type: "TRAINER_EARNING",
-        reference_id: "ORD-1042",
-        description: "Aarav Sharma enrolled in React & Next.js Bootcamp",
-        created_at: "2026-12-05T10:15:00Z",
-      },
-      {
-        id: "t2",
-        amount: "-750.00",
-        transaction_type: "PLATFORM_COMMISSION",
-        reference_id: "ORD-1042",
-        description: "Platform commission (15%)",
-        created_at: "2026-12-05T10:15:00Z",
-      },
-      {
-        id: "t3",
-        amount: "-28000.00",
-        transaction_type: "TRAINER_PAYOUT",
-        reference_id: "PAY-101",
-        description: "Payout to eSewa",
-        created_at: "2026-12-01T09:00:00Z",
-      },
-      {
-        id: "t4",
-        amount: "1000",
-        transaction_type: "TRAINER_EARNING",
-        reference_id: "ORD-1031",
-        description: "Pooja Khadka enrolled in UI/UX Design Fundamentals",
-        created_at: "2026-11-28T14:40:00Z",
-      },
-      {
-        id: "t5",
-        amount: "-2974.00",
-        transaction_type: "REFUND",
-        reference_id: "ORD-1019",
-        description: "Refund for cancelled order",
-        created_at: "2026-11-20T11:05:00Z",
-      },
-    ],
-  };
   const T_Badge = {
     TRAINER_EARNING: { label: "Earning", badge: "published" },
     PLATFORM_COMMISSION: { label: "Commission", badge: "draft" },
     TRAINER_PAYOUT: { label: "Payout", badge: "review" },
     REFUND: { label: "Refund", badge: "rejected" },
   };
+
+  const [{ data: trainerEarning },{data:transactionsData,isPending},{data:payoutsData}] = useQueries({
+    queries: [trainerOverview(),trainerTransactions(),trainerPayouts()]
+  });
+
+  const cards = [
+    {
+      label: "Available balance",
+      value: formatMoney(trainerEarning?.earnings?.available_balance),
+      icon: LuDollarSign,
+    },
+    {
+      label: "Total earned",
+      value: formatMoney(trainerEarning?.earnings?.total_lifetime_earnings),
+      icon: HiOutlineTrendingUp,
+    },
+    { label: "Paid out", value: formatMoney(trainerEarning?.earnings?.withdrawn_amount), icon: MdDone },
+    { label: "This month", value:formatMoney(trainerEarning?.earnings?.earnings_this_month), icon: LuTag },
+  ];
+
+  if(isPending) return <Loader fullPage={true} />
   return (
     <>
       <DashboardSectionHeader
@@ -121,7 +56,6 @@ const EarningsPage = () => {
         <div className="col-span-2 card">
           <div className="px-5">
             <span className="font-bold text-[16px]">Transactions</span>
-          
           </div>
 
           <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">
@@ -135,7 +69,7 @@ const EarningsPage = () => {
                 </tr>
               </thead>
               <tbody className="bg-white">
-                {transactions.results.map((transaction) => {
+                {transactionsData?.results?.map((transaction) => {
                   const isPositive = Number(transaction.amount) > 0;
                   return (
                     <tr
@@ -172,7 +106,7 @@ const EarningsPage = () => {
 
         <div className="card h-[13rem]">
           <span className="font-bold text-[16px]">Payout History</span>
-          {payouts.results.map((payout) => {
+          {payoutsData?.results?.map((payout) => {
             return (
               <div
                 key={payout.id}
@@ -185,7 +119,8 @@ const EarningsPage = () => {
                   </span>
                 </div>
                 <div className="font-bold flex gap-2">
-                  {formatMoney(payout.amount)} <Badge badgeType="published">paid</Badge>
+                  {formatMoney(payout.amount)}{" "}
+                  <Badge badgeType="published">paid</Badge>
                 </div>
               </div>
             );
