@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
@@ -46,6 +46,23 @@ const TrainerProfileEditPage = () => {
     },
     payment_account: "eSewa · 9841234567",
   };
+
+  const [inputData, setInputData] = useState({
+    name: trainerMe.user.name,
+    username: trainerMe.user.username,
+    experience: trainerMe.experience,
+    phone: trainerMe.user.phone_number,
+    expertise: trainerMe.expertise,
+    bio: trainerMe.bio,
+    website: trainerMe.social_links.website,
+    linkedin: trainerMe.social_links.linkedin,
+    github: trainerMe.social_links.github,
+    youtube: trainerMe.social_links.youtube,
+  });
+  const handleChange = (e) => {
+    setInputData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
   return (
     <>
       <DashboardSectionHeader
@@ -68,7 +85,7 @@ const TrainerProfileEditPage = () => {
                     />
                   ) : (
                     <div className="h-16 w-16">
-                      <Avatar name={trainerMe.user.name} />
+                      <Avatar name={inputData.name} />
                     </div>
                   )}
                 </div>
@@ -88,53 +105,59 @@ const TrainerProfileEditPage = () => {
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-2 gap-2">
                   <Input
+                    onChange={handleChange}
                     id="name"
                     name="name"
                     label={"Full name"}
                     placeholder="John"
-                    value={trainerMe.user.name}
+                    value={inputData.name}
                   />
                   <Input
+                    onChange={handleChange}
                     id="username"
                     name="username"
                     label={"Username"}
                     placeholder="Willson@hero"
-                    value={trainerMe.user.username}
+                    value={inputData.username}
                   />
                 </div>
                 <div className="flex flex-col gap-4">
                   <div className="grid grid-cols-2 gap-2">
                     <Input
+                      onChange={handleChange}
                       id="phone"
                       name="phone"
                       label={"Phone"}
                       placeholder="+977 98XXXXXXX"
-                      value={trainerMe.user.phone_number}
+                      value={inputData.phone}
                     />
                     <Input
+                      onChange={handleChange}
                       id="experience"
                       name="experience"
                       label={"Experience(years)"}
                       placeholder="8"
-                      value={trainerMe.experience_years}
+                      value={inputData.experience}
                     />
                   </div>
                   <div className="">
                     <Input
+                      onChange={handleChange}
                       id="expertise"
                       name="expertise"
                       label={"Expertise"}
                       placeholder="React,Next.js,Javascript"
-                      value={trainerMe.expertise}
+                      value={inputData.expertise}
                     />
                   </div>
                   <div>
                     <Input
+                      onChange={handleChange}
                       id="bio"
                       name="bio"
                       label={"Bio"}
                       placeholder="Computer science student learning web development."
-                      value={trainerMe.bio}
+                      value={inputData.bio}
                     />
                   </div>
                 </div>
@@ -147,24 +170,26 @@ const TrainerProfileEditPage = () => {
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <Input
+                    onChange={handleChange}
                     type="text"
                     id={"website"}
                     name="website"
                     label={"Website"}
                     className="border-2"
                     placeholder="https://sita.dev"
-                    value={trainerMe.social_links.facebook}
+                    value={inputData.website}
                   />
                 </div>
                 <div>
                   <Input
+                    onChange={handleChange}
                     type="text"
                     id={"linkedin"}
                     name="linkedin"
                     label={"Linkedin"}
                     className="border-2"
                     placeholder="linkedin.com/in/sitagurung"
-                    value={trainerMe.social_links.linkedin}
+                    value={inputData.linkedin}
                   />
                 </div>
               </div>
@@ -172,23 +197,25 @@ const TrainerProfileEditPage = () => {
                 <div>
                   <Input
                     type="text"
+                    onChange={handleChange}
                     id={"github"}
                     name="github"
                     label={"Github"}
                     className="border-2"
                     placeholder="github.com/sita.dev"
-                    value={trainerMe.social_links.github}
+                    value={inputData.github}
                   />
                 </div>
                 <div>
                   <Input
+                    onChange={handleChange}
                     type="text"
                     id={"youtube"}
                     name="youtube"
                     label={"Youtube"}
                     className="border-2"
                     placeholder="Add link"
-                    value={trainerMe.social_links.youtube}
+                    value={inputData.youtube}
                   />
                 </div>
               </div>
