@@ -1,38 +1,52 @@
-import React, { useState } from 'react'
-import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
-import Avatar from '../../components/ui/Avatar'
-import Badge from '../../components/ui/Badge'
-import Button from '../../components/ui/Button'
-import Input from '../../components/ui/Input'
-import { formatNum, monthFormattedDate } from '../help/helper'
-import { FiSearch } from 'react-icons/fi'
-import { useQuery } from '@tanstack/react-query'
-import { adminTrainersQuery } from '../../lib/mutationQueries/Admin'
-import Loader from '../../components/ui/Loader'
-import TrainerModal from '../../components/modals/TrainerModal'
+import React, { useState } from "react";
+import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
+import Avatar from "../../components/ui/Avatar";
+import Badge from "../../components/ui/Badge";
+import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
+import { formatNum, monthFormattedDate } from "../help/helper";
+import { FiSearch } from "react-icons/fi";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { adminTrainersQuery } from "../../lib/mutationQueries/Admin";
+import Loader from "../../components/ui/Loader";
+import TrainerModal from "../../components/modals/TrainerModal";
+import api from "../../api/api";
+import toast from "react-hot-toast";
 
 const reviewStatusStyles = {
-  approved: { label: 'Approved', badge: 'published' },
-  pending: { label: 'Pending', badge: 'pending' },
-  in_review: { label: 'In review', badge: 'review' },
-  rejected: { label: 'Rejected', badge: 'rejected' },
-}
-
-
+  approved: { label: "Approved", badge: "published" },
+  pending: { label: "Pending", badge: "pending" },
+  in_review: { label: "In review", badge: "review" },
+  rejected: { label: "Rejected", badge: "rejected" },
+};
 
 const AdminTrainersPage = () => {
-  const [search, setSearch] = useState('')
-  const { data, isPending } = useQuery(adminTrainersQuery())
-  const [selectedTrainer, setSelectedTrainer] = useState(null)
+  const [search, setSearch] = useState("");
+  const { data, isPending } = useQuery(adminTrainersQuery());
+  const [selectedTrainer, setSelectedTrainer] = useState(null);
 
-  const adminTrainers = data?.results ?? []
+  const adminTrainers = data?.results ?? [];
+  const queryClient = useQueryClient();
+  const toggleSuspend = useMutation({
+    mutationFn: ({ id, is_suspended }) => {
+      const apiUrl = is_suspended
+        ? `/api/admin/trainers/profiles/${id}/unsuspend/`
+        : `/api/admin/trainers/profiles/${id}/suspend/`;
+
+      return api.post(apiUrl, { reason: "idk" });
+    },
+    onSuccess: (data, variables) => {
+      toast.success(variables.is_suspended ? "Unsuspended" : "Suspended");
+      queryClient.invalidateQueries({ queryKey: ["admin-trainers"] });
+    },
+  });
   if (isPending) {
-    return <Loader label='' fullPage={true} />
+    return <Loader label="" fullPage={true} />;
   }
   const filteredTrainers = adminTrainers.filter((trainer) => {
-    const term = search.trim().toLowerCase()
-    return !term || trainer.user.name.toLowerCase().includes(term)
-  })
+    const term = search.trim().toLowerCase();
+    return !term || trainer.user.name.toLowerCase().includes(term);
+  });
 
   return (
     <>
@@ -41,132 +55,133 @@ const AdminTrainersPage = () => {
         subtitle="Review applications, set commissions, suspend accounts."
       />
 
-      <div className='mt-6 flex flex-wrap items-center gap-3'>
-        <div className='w-full min-w-0 sm:w-[360px]'>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="w-full min-w-0 sm:w-[360px]">
           <Input
-            id='trainer-search'
+            id="trainer-search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder='Search by name...'
+            placeholder="Search by name..."
             icon={<FiSearch size={18} />}
-            iconPlacement='left'
+            iconPlacement="left"
           />
         </div>
       </div>
 
-      <div className='card mt-6 overflow-hidden p-0'>
-        <div className='w-full overflow-x-auto'>
-          <table className='w-full min-w-[900px] text-left'>
-            <thead className='border-b border-slate-200 bg-white'>
-              <tr className='text-[11px] tracking-wider text-gray-400 uppercase'>
-                <th className='px-5 py-4 font-semibold'>Trainer</th>
-                <th className='px-5 py-4 font-semibold'>Status</th>
-                <th className='px-5 py-4 font-semibold'>Commission</th>
-                <th className='px-5 py-4 font-semibold'>Pending payout</th>
-                <th className='px-5 py-4 font-semibold'>Joined</th>
-                <th className='px-5 py-4' />
+      <div className="card mt-6 overflow-hidden p-0">
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-[900px] text-left">
+            <thead className="border-b border-slate-200 bg-white">
+              <tr className="text-[11px] tracking-wider text-gray-400 uppercase">
+                <th className="px-5 py-4 font-semibold">Trainer</th>
+                <th className="px-5 py-4 font-semibold">Status</th>
+                <th className="px-5 py-4 font-semibold">Commission</th>
+                <th className="px-5 py-4 font-semibold">Pending payout</th>
+                <th className="px-5 py-4 font-semibold">Joined</th>
+                <th className="px-5 py-4" />
               </tr>
             </thead>
 
-            <tbody className='bg-white'>
+            <tbody className="bg-white">
               {filteredTrainers.map((trainer) => {
-                const review =
-                  reviewStatusStyles[trainer.review_status] ?? {
-                    label: trainer.review_status,
-                    badge: 'draft',
-                  }
-                const canManage = !['pending', 'in_review', 'rejected'].includes(
-                  trainer.review_status
-                )
+                const review = reviewStatusStyles[trainer.review_status] ?? {
+                  label: trainer.review_status,
+                  badge: "draft",
+                };
+                const canManage = ![
+                  "pending",
+                  "in_review",
+                  "rejected",
+                ].includes(trainer.review_status);
                 return (
                   <tr
                     key={trainer.id}
-                    className='border-b border-slate-100 last:border-0 hover:bg-slate-50/60'
+                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60"
                   >
-                    <td className='px-5 py-4 whitespace-nowrap'>
-                      <div className='flex items-center gap-3'>
-                        <div className='size-9 shrink-0'>
+                    <td className="px-5 py-4 whitespace-nowrap">
+                      <div className="flex items-center gap-3">
+                        <div className="size-9 shrink-0">
                           <Avatar name={trainer.user.name} />
                         </div>
-                        <div className='leading-tight'>
-                          <p className='text-[14px] font-semibold text-slate-900'>
+                        <div className="leading-tight">
+                          <p className="text-[14px] font-semibold text-slate-900">
                             {trainer.user.name}
                           </p>
-                          <p className='text-[12px] text-gray-400'>
+                          <p className="text-[12px] text-gray-400">
                             {trainer.email}
                           </p>
                         </div>
                       </div>
                     </td>
 
-                    <td className='px-5 py-4'>
-                      <div className='flex items-center gap-2'>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-2">
                         <Badge badgeType={review.badge}>{review.label}</Badge>
                         {trainer.is_suspended && (
-                          <Badge badgeType='rejected'>Suspended</Badge>
+                          <Badge badgeType="rejected">Suspended</Badge>
                         )}
                       </div>
                     </td>
 
-                    <td className='px-5 py-4 text-[13px] whitespace-nowrap text-gray-600'>
+                    <td className="px-5 py-4 text-[13px] whitespace-nowrap text-gray-600">
                       {trainer.commission_percentage === null
-                        ? 'Default'
+                        ? "Default"
                         : `${Number(trainer.commission_percentage)}%`}
                     </td>
 
-                    <td className='px-5 py-4 text-[13px] whitespace-nowrap text-gray-600'>
+                    <td className="px-5 py-4 text-[13px] whitespace-nowrap text-gray-600">
                       Rs. {formatNum(Number(trainer.pending_payout))}
                     </td>
 
-                    <td className='px-5 py-4 text-[13px] whitespace-nowrap text-gray-500'>
+                    <td className="px-5 py-4 text-[13px] whitespace-nowrap text-gray-500">
                       {monthFormattedDate(trainer.created_at)}
                     </td>
 
-                    <td className='px-5 py-4'>
-                      <div className='flex items-center justify-end gap-2'>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center justify-end gap-2">
                         <Button
                           onClick={() => setSelectedTrainer(trainer)}
-                          btnType='secondary'
-                          className='h-8 px-3 text-[12px]'
+                          btnType="secondary"
+                          className="h-8 px-3 text-[12px]"
                         >
                           View
                         </Button>
                         {canManage && (
                           <>
                             <Button
-                              btnType='secondary'
-                              className='h-8 px-3 text-[12px]'
+                              btnType="secondary"
+                              className="h-8 px-3 text-[12px]"
                             >
                               Commission
                             </Button>
-                            {trainer.is_suspended ? (
-                              <Button
-                                btnType='approve'
-                                className='h-8 px-3 text-[12px]'
-                              >
-                                Unsuspend
-                              </Button>
-                            ) : (
-                              <Button
-                                btnType='reject'
-                                className='h-8 px-3 text-[12px]'
-                              >
-                                Suspend
-                              </Button>
-                            )}
+                            <Button
+                              onClick={() =>
+                                toggleSuspend.mutate({
+                                  id: trainer.id,
+                                  is_suspended: trainer.is_suspended,
+                                })
+                              }
+                              isLoading={toggleSuspend.isPending}
+                              btnType={
+                                trainer.is_suspended ? "primary" : "reject"
+                              }
+                              className="h-8 px-3 text-[12px] w-30"
+                            >
+                              {trainer.is_suspended ? "Unsuspend" : "Suspend"}
+                            </Button>
                           </>
                         )}
                       </div>
                     </td>
                   </tr>
-                )
+                );
               })}
 
               {filteredTrainers.length === 0 && (
                 <tr>
                   <td
                     colSpan={6}
-                    className='px-5 py-10 text-center text-[13px] text-gray-500'
+                    className="px-5 py-10 text-center text-[13px] text-gray-500"
                   >
                     No trainers match these filters.
                   </td>
@@ -177,10 +192,13 @@ const AdminTrainersPage = () => {
         </div>
       </div>
       {selectedTrainer && (
-        <TrainerModal trainer={selectedTrainer} onClose={() => setSelectedTrainer(null)} />
+        <TrainerModal
+          trainer={selectedTrainer}
+          onClose={() => setSelectedTrainer(null)}
+        />
       )}
     </>
-  )
-}
+  );
+};
 
-export default AdminTrainersPage
+export default AdminTrainersPage;
