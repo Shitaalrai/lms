@@ -7,6 +7,7 @@ import Tag from "../../components/ui/Tag.jsx";
 import Badge from "../../components/ui/Badge.jsx";
 import Section from "../../components/ui/Section.jsx";
 import Avatar from "../../components/ui/Avatar.jsx";
+import { confirmModal } from "../../components/helpers/confirmModal.js";
 import {
   formattedDate,
   monthFormattedDate,
@@ -159,6 +160,69 @@ const Help = () => {
 </div>`}
         </pre>
       </Section>
+      <Section
+        title="Confirm Modal"
+        subtitle="Ask before running an action. Positive uses the primary button, negative uses the danger button."
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            btnType="approve"
+            onClick={() =>
+              confirmModal.positive(
+                "Activate course?",
+                "Learners will be able to enroll.",
+                () => {},
+              )
+            }
+          >
+            Positive
+          </Button>
+          <Button
+            btnType="reject"
+            onClick={() =>
+              confirmModal.negative(
+                "Delete course?",
+                "This cannot be undone.",
+                () => {},
+              )
+            }
+          >
+            Negative
+          </Button>
+        </div>
+
+        <pre className={codeClass}>
+          {`import { confirmModal } from "../../components/helpers/confirmModal";
+
+// primary button — use for normal / positive actions
+confirmModal.positive(
+  "Activate course?",
+  "Learners will be able to enroll.",
+  () => activateCourse(id), // runs only if the user confirms
+);
+
+// danger button — use for destructive actions
+confirmModal.negative(
+  "Delete course?",
+  "This cannot be undone.",
+  () => deleteCourse(id),
+);
+
+// returns true (confirmed) or false (cancelled)
+const ok = await confirmModal.negative("Delete course?", "Cannot be undone.", deleteCourse);
+
+// pick the tone from state
+const removing = course.is_featured;
+const ask = removing ? confirmModal.negative : confirmModal.positive;
+
+ask(
+  \`\${removing ? "Unfeature" : "Feature"} course?\`,
+  \`\${course.title} will \${removing ? "be unfeatured" : "be featured"}.\`,
+  () => toggleFeatured.mutate({ id: course.id, is_featured: !removing }),
+);`}
+        </pre>
+      </Section>
+
       <Section
         title="Helpers"
         subtitle="Formatting helpers used across the dashboard pages."
