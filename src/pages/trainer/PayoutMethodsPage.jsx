@@ -7,6 +7,8 @@ import Input from "../../components/ui/Input";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import api from "../../api/api";
 import Loader from "../../components/ui/Loader";
+import { confirmModal } from "../../components/helpers/confirmModal";
+import toast from "react-hot-toast";
 
 export const paymentMethods = [
   {
@@ -67,6 +69,7 @@ const PayoutMethodsPage = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trainer-payment-methods"] });
+      toast.success("Payment method added.")
       setFormData(Pinit);
     },
   });
@@ -80,18 +83,44 @@ const PayoutMethodsPage = () => {
       queryClient.invalidateQueries({
         queryKey: ["trainer-payment-methods"],
       });
+      toast.success("Payment method deleted")
     },
 
     onError: (error) => {
       console.log("Failed to delete payment method:", error);
     },
   });
+  const makeDefault = useMutation({
+    mutationFn: async ({ id, is_default }) => {
+      const res = await api.patch(`/api/trainer/payment-methods/${id}/`, { is_default: true })
+      return res.data
+    },
+    onSuccess: (data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["trainer-payment-methods"] });
 
+      toast.success(`Payment was ${variables.is_default ? "removed from" : "made"} deafult`)
+    },
+    onError: (err) => {
+      console.log(err);
+
+      const errResponse = err?.response?.data?.error?.message || "Something went wrong!"
+      toast.error(errResponse)
+    }
+  })
   if (isPending) return <Loader fullPage={true} label="" />;
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
+  const confirmDelete = (pDetails) => {
+    console.log(pDetails);
+    const providerName = pDetails.provider
+    const providerId = pDetails.id
+    confirmModal.negative("Delete payment method?", `Are you sure you want to delete this "${providerName}" payout method`, () => {
+      deletePayouts.mutate(providerId)
+    })
+  }
+
   return (
     <>
       <DashboardSectionHeader
@@ -125,12 +154,13 @@ const PayoutMethodsPage = () => {
                 <div>
                   <div className="flex gap-2 font-bold pl-[3.5rem] md:pl-0">
                     {!paymentdata.is_default && (
-                      <Button btnType="secondary">Make default</Button>
+                      <Button btnType="secondary" onClick={() => makeDefault.mutate({ id: paymentdata.id, is_default: paymentdata.is_default })}>Make default</Button>
                     )}
                     <Button btnType="secondary">Edit</Button>
                     <Button
-                      isLoading={deletePayouts.isPending}
-                      onClick={() => deletePayouts.mutate(paymentdata.id)}
+                      isLoading={deletePayouts.isPending && paymentdata.id === deletePayouts.variables}
+                      onClick={() => confirmDelete(paymentdata)}
+
                       btnType="reject"
                     >
                       Remove
@@ -144,7 +174,6 @@ const PayoutMethodsPage = () => {
         <div className="card flex gap-1 flex-col">
           <span className="font-bold text-[16px]">Add payment Method</span>
           <form
-            action=""
             onSubmit={(e) => {
               e.preventDefault();
               handleSubmit.mutate({ paymentData: formData });
