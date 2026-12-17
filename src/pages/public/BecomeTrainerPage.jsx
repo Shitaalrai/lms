@@ -1,14 +1,20 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import Section from "../../components/ui/Section";
 import Badge from "../../components/ui/Badge";
-import { FiDollarSign, FiPlus, FiUsers } from "react-icons/fi";
+import { FiDollarSign, FiPlus, FiUsers, FiX } from "react-icons/fi";
 import { BsPlayBtn } from "react-icons/bs";
 import { MdOutlineShield } from "react-icons/md";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { useMutation } from "@tanstack/react-query";
+import api from "../../api/api";
+import { AuthContext } from "../../context/AuthContext";
 
 const BecomeTrainerPage = () => {
+  const { user } = useContext(AuthContext);
+  const [tags, setTags] = useState([]);
+  const [tagInput, setTagInput] = useState();
   const list = [
     {
       Icon: FiDollarSign,
@@ -31,6 +37,56 @@ const BecomeTrainerPage = () => {
       description: "Set your own price. Admin commission is shown upfront.",
     },
   ];
+
+  const formInit = {
+    phone_number: "",
+    bio: "",
+    expertise: "",
+    experience_years: 0,
+    social_links: {
+      github: "",
+      linkedin: "",
+      website: "",
+      youtube: "",
+      facebook: "",
+      instagram: "",
+      x: "",
+    },
+  };
+
+  const [formData, setFormData] = useState(formInit);
+
+  const handleSubmit = useMutation({
+    mutationFn: async (data) => {
+      console.log(data);
+
+      // const res = await api.post("/api/trainer/apply/",data);
+      // return res.data;
+    },
+    onSuccess: () => {
+      toast.success("Your request have been sent.");
+    },
+  });
+
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const addTag = (tagText) => {
+    const t = tagText.trim().replace(/^#/, "").toLowerCase();
+    if (!t || tags.includes(t) || tags.length >= 3) return;
+    setTags([...tags, t]);
+    setTagInput("");
+  };
+  const removeTag = (t) => {
+    setTags(tags.filter((x) => x !== t));
+  };
+  const handleEnter = (e) => {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      addTag(tagInput);
+    }
+  };
   return (
     <Section className="flex flex-col md:flex-row md:items-start md:justify-center gap-8">
       <div className="flex flex-col gap-4 w-full md:w-[100rem]">
@@ -75,59 +131,152 @@ const BecomeTrainerPage = () => {
         <div>
           <h1 className="text-2xl font-bold">Trainer application</h1>
         </div>
-        <div className="flex gap-2 cursor-pointer">
-          <Badge badgeType="draft">1.Profile</Badge>
-          <Badge badgeType="draft">2.Expertise</Badge>
-          <Badge badgeType="draft">3.Payout</Badge>
-        </div>
-        <form action="" className="cursor-pointer">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSubmit.mutate(formData);
+          }}
+          className="cursor-pointer"
+        >
           <div className="flex flex-col gap-4">
-            <Input
-              type="text"
-              id=""
-              label="Professional headline"
-              placeholder="e.g. Senior Frontend Engineer"
-            />
             <label
-              htmlFor="text"
+              htmlFor="bio"
               className="mb-1.5 block text-[13px] font-semibold text-slate-900"
             >
               {" "}
               Short bio
             </label>
             <textarea
+              onChange={handleChange}
+              name="bio"
+              id="bio"
               className="rounded-[10px] border border-slate-200 p-2 bg-white w-full outline-none text-sm text-slate-900 transition-[border-color,box-shadow] placeholder:text-slate-500 focus:border-slate-400 focus:ring-4 focus:ring-slate-200/60 focus:shadow-[0_0_12px_rgba(148,163,184,0.35)]"
               placeholder="Tell learners about your experience..."
             ></textarea>
             <div className="grid grid-cols-2 gap-4">
-              <Input label="Year of experience" placeholder="8" />
-              <Input label="Phone" placeholder="+977 98XXXXXXX" />
+              <Input
+                name="experience_years"
+                id="experience_years"
+                onChange={handleChange}
+                label="Year of experience"
+                placeholder="8"
+              />
+              <Input
+                name="phone_number"
+                id="phone_number"
+                onChange={handleChange}
+                label="Phone"
+                placeholder="+977 98XXXXXXX"
+              />
             </div>
-            <div>
+            <label
+              htmlFor="expertise"
+              className=" block text-[13px] font-semibold text-slate-900"
+            >
+              Expertise (upto 3)
+            </label>
+            <div
+              className={`h-[42px] flex items-center overflow-hidden  w-full rounded-[10px] border border-slate-200 bg-white text-sm text-slate-900 outline-none transition-[border-color,box-shadow] placeholder:text-slate-500 focus:border-slate-400 focus:ring-4 focus:ring-slate-200/60 focus:shadow-[0_0_12px_rgba(148,163,184,0.35)] `}
+            >
+              {tags.map((t) => (
+                <Badge
+                  key={t}
+                  badgeType="draft"
+                  className="ml-1.5 text-primary-dark! font-bold!"
+                >
+                  #{t}
+                  <button
+                    type="button"
+                    className="cursor-pointer"
+                    onClick={() => removeTag(t)}
+                  >
+                    <FiX size={12} />
+                  </button>
+                </Badge>
+              ))}
+              <div className="w-full">
+                <Input
+                  value={tagInput}
+                  name="expertise"
+                  id="expertise"
+                  onKeyDown={handleEnter}
+                  onChange={(e) => setTagInput(e.target.value)}
+                  disabled={tags.length >= 3}
+                  placeholder={
+                    tags.length >= 3
+                      ? ""
+                      : "Tags (comma separated): nextjs, react"
+                  }
+                  className="focus:shadow-none focus:ring-0! border-0"
+                />
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
               <label
-                htmlFor="text"
+                htmlFor="social_links"
                 className="mb-1.5 block text-[13px] font-semibold text-slate-900"
               >
-                {" "}
-                Area of expertise
+                Social_Links
               </label>
-              <Badge badgeType="draft">
-                <FiPlus />
-                Add
-              </Badge>
-              {/* Tag here */}
-            </div>
-            <div>
-              <Input
-                type="url"
-                label="Portfolio/LinkedIn"
-                placeholder="https://"
-              />
+              <div className="grid grid-cols-2 gap-4">
+                <Input
+                  onChange={handleChange}
+                  id="github"
+                  name="github"
+                  type="url"
+                  label="Github"
+                  placeholder="https://"
+                />
+                <Input
+                  onChange={handleChange}
+                  id="linkedin"
+                  name="linkedin"
+                  type="url"
+                  label="LinkedIn"
+                  placeholder="https://"
+                />
+                <Input
+                  onChange={handleChange}
+                  id="website"
+                  name="website"
+                  type="url"
+                  label="Website"
+                  placeholder="https://"
+                />
+                <Input
+                  onChange={handleChange}
+                  id="youtube"
+                  name="youtube"
+                  type="url"
+                  label="Youtube"
+                  placeholder="https://"
+                />
+                <Input
+                  onChange={handleChange}
+                  id="facebook"
+                  name="facebook"
+                  type="url"
+                  label="Facebook"
+                  placeholder="https://"
+                />
+                <Input
+                  onChange={handleChange}
+                  id="x"
+                  name="x"
+                  type="url"
+                  label="X"
+                  placeholder="https://"
+                />
+              </div>
             </div>
             <div className="flex justify-between items-center">
               <Button btnType="secondary">Back</Button>
-              <Button btnType="primary">
-                Continue <FaArrowRightLong />
+              <Button
+                type="submit"
+                onClick={handleSubmit.isPending}
+                btnType="primary"
+              >
+                Submit <FaArrowRightLong />
               </Button>
             </div>
           </div>
