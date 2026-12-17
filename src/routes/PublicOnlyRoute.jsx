@@ -1,14 +1,14 @@
 import React, { useContext } from 'react'
 import { Navigate, Outlet } from 'react-router-dom'
 import { AuthContext } from '../context/AuthContext.jsx'
-import { RoleDashboard } from './RoleRoute.jsx'
+import { getUserRole, RoleDashboard } from './RoleRoute.jsx'
 
 // logged-in users should not reach the auth pages
 const PublicOnlyRoute = () => {
   const { user, token } = useContext(AuthContext)
 
   if (user && token) {
-    return <Navigate to={RoleDashboard[user.roles?.[0]] ?? '/'} replace />
+    return <Navigate to={RoleDashboard[getUserRole(user)] ?? '/'} replace />
   }
 
   return <Outlet />

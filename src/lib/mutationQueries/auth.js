@@ -10,12 +10,13 @@ export const loginMutation = (login) => ({
     },
     onError: (err) => {
         const errResponse = err?.response?.data?.error?.message || "Something went wrong!"
-        toast.error(errResponse)
+        if (errResponse)
+            toast.error(errResponse)
     }
 })
 export const registerMutation = (navigate) => ({
     mutationFn: (credentials) => api.post("/api/auth/sign-up/", credentials).then((r) => r.data),
-    onSuccess: (data,variables) => {
+    onSuccess: (data, variables) => {
         toast.success("Check email for verification.")
         navigate("/verify-email", { state: { email: variables.email } })
     },
@@ -25,6 +26,19 @@ export const registerMutation = (navigate) => ({
             toast.error(emailErr[0])
             return;
         }
+
+        const errResponse = err?.response?.data?.error?.message || "Something went wrong!"
+        toast.error(errResponse)
+    }
+})
+export const resetMutation = (navigate) => ({
+    mutationFn: ({email}) => api.post("/api/auth/password-reset/request/", {email}).then((r) => r.data),
+    onSuccess: (data, variables) => {
+        toast.success("Check email for reset detail.")
+        navigate('/reset-password/confirm', { state: { email:variables.email } })
+    },
+    onError: (err) => {
+        console.log(err);
 
         const errResponse = err?.response?.data?.error?.message || "Something went wrong!"
         toast.error(errResponse)

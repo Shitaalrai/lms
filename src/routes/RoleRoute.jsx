@@ -8,6 +8,16 @@ export const RoleDashboard = {
   ADMIN: '/admin',
 }
 
+// Learners have no role in the API (`roles: []`), so anything that is not
+
+export const getUserRole = (user) => {
+  const roles = user?.roles?.map(role => role.trim().toUpperCase()) ?? []
+
+  if (roles.includes('ADMIN')) return 'ADMIN'
+  if (roles.includes('TRAINER')) return 'TRAINER'
+  return 'LEARNER'
+}
+
 const RoleRoute = ({ allowedRoles }) => {
   const { user, token } = useContext(AuthContext)
 
@@ -15,11 +25,11 @@ const RoleRoute = ({ allowedRoles }) => {
     return <Navigate to="/auth" replace />
   }
 
-  const roles = user.roles ?? []
+  const role = getUserRole(user)
   const allowed = Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles]
 
-  if (!roles.some((role) => allowed.includes(role))) {
-    return <Navigate to={RoleDashboard[roles[0]] ?? '/'} replace />
+  if (!allowed.includes(role)) {
+    return <Navigate to={RoleDashboard[role] ?? '/'} replace />
   }
 
   return <Outlet />
