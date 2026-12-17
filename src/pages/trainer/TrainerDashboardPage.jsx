@@ -238,7 +238,7 @@ const TrainerDashboardPage = () => {
               </tr>
             </thead>
             <tbody className="bg-white">
-              {topCourse.results.map((info) => {
+              {topCourse?.results?.map((info) => {
                 return (
                   <tr>
                     <td className="py-4.5 px-5 font-semibold">
