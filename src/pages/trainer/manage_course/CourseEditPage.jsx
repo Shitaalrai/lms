@@ -1,9 +1,11 @@
 ﻿import React from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useParams } from "react-router-dom";
 import DashboardSectionHeader from "../../../components/ui/DashboardSectionHeader";
 import Badge from "../../../components/ui/Badge";
 import Button from "../../../components/ui/Button";
 import { FiEye, FiSave } from "react-icons/fi";
+import { useQuery } from "@tanstack/react-query";
+import api from "../../../api/api";
 
 const switchBar = [
   { title: "Basic", path: "basic" },
@@ -23,11 +25,21 @@ const STATUS_BADGE = {
 const CourseEditPage = () => {
   const course = {};
   const badge = STATUS_BADGE[course.status] ?? STATUS_BADGE.draft;
+    const { courseSlug } = useParams();
+   const {data:courseData} = useQuery(
+    {
+      queryKey:["Single-Course-Data"],
+      queryFn: async ()=>{
+        const res = await api.get(`/api/courses/${courseSlug}/`);
+        return res.data
+      }
+    }
+   )
 
   return (
     <div className="flex flex-col gap-6">
       <DashboardSectionHeader
-        title="React & Next.js Bootcamp"
+        title={courseData?.title}
         action={
           <div className="flex items-center justify-between gap-3">
             <Badge badgeType={badge.type}>{badge.label}</Badge>
@@ -68,7 +80,7 @@ const CourseEditPage = () => {
         ))}
       </div>
 
-      <Outlet />
+      <Outlet context={{courseData}}/>
     </div>
   );
 };
