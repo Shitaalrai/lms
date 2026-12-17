@@ -62,7 +62,6 @@ const PayoutMethodsPage = () => {
   const handleSubmit = useMutation({
     mutationFn: async ({ paymentData }) => {
       console.log(paymentData);
-
       const res = await api.post("/api/trainer/payment-methods/", paymentData);
       return res.data;
     },
@@ -71,6 +70,23 @@ const PayoutMethodsPage = () => {
       setFormData(Pinit);
     },
   });
+
+  const deletePayouts = useMutation({
+    mutationFn: async (id) => {
+      const deleteApi = await api.delete(`/api/trainer/payment-methods/${id}/`);
+      return deleteApi.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["trainer-payment-methods"],
+      });
+    },
+
+    onError: (error) => {
+      console.log("Failed to delete payment method:", error);
+    },
+  });
+
   if (isPending) return <Loader fullPage={true} label="" />;
 
   const handleChange = (e) => {
@@ -112,7 +128,13 @@ const PayoutMethodsPage = () => {
                       <Button btnType="secondary">Make default</Button>
                     )}
                     <Button btnType="secondary">Edit</Button>
-                    <Button btnType="reject">Remove</Button>
+                    <Button
+                      isLoading={deletePayouts.isPending}
+                      onClick={() => deletePayouts.mutate(paymentdata.id)}
+                      btnType="reject"
+                    >
+                      Remove
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -134,7 +156,7 @@ const PayoutMethodsPage = () => {
                 label="Provider"
                 name="provider"
                 placeholder="eSewa"
-                value={paymentMethods.provider}
+                value={formData.provider}
               />
             </div>
             <div>
@@ -143,7 +165,7 @@ const PayoutMethodsPage = () => {
                 label="Account name"
                 name="account_name"
                 placeholder="Sita Gurung"
-                value={paymentMethods.account_name}
+                value={formData.account_name}
               />
             </div>
             <div>
@@ -152,7 +174,7 @@ const PayoutMethodsPage = () => {
                 label="Account number / ID"
                 name="account_number"
                 placeholder="98XXXXXXXXXX"
-                value={paymentMethods.account_number}
+                value={formData.account_number}
               />
             </div>
             <div className="flex flex-col gap-2">
@@ -164,16 +186,14 @@ const PayoutMethodsPage = () => {
                   onChange={handleChange}
                   type="file"
                   name="qr_image"
-                  value={paymentMethods.qr_image}
+                  value={formData.qr_image}
                   id=""
                   className="hidden"
                 />
                 <div className="flex gap-1 text-gray-500">
                   <FiUploadCloud size={24} />
                   <span>
-                    {paymentMethods.qr_image
-                      ? paymentMethods.qr_image
-                      : "Upload Qr code"}
+                    {formData.qr_image ? formData.qr_image : "Upload Qr code"}
                   </span>
                 </div>
               </label>
@@ -184,7 +204,7 @@ const PayoutMethodsPage = () => {
                 label="Note"
                 name="note"
                 placeholder="optional"
-                value={paymentMethods.note}
+                value={formData.note}
               />
             </div>
             <div className="mt-2">
