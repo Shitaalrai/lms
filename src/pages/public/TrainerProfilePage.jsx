@@ -94,9 +94,6 @@ const TrainerProfilePage = () => {
                   )
                 })
               }
-
-
-
             </div>
           </div>
           <div >
