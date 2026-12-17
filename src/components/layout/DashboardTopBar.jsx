@@ -3,6 +3,7 @@ import { FiMenu } from 'react-icons/fi'
 import Avatar from '../ui/Avatar.jsx'
 import Logo from '../ui/Logo.jsx'
 import { AuthContext } from '../../context/AuthContext.jsx'
+import { getUserRole } from '../../routes/RoleRoute.jsx'
 
 const roleLabel = {
   LEARNER: 'Learner',
@@ -28,7 +29,7 @@ const DashboardTopBar = ({ logoTo = '/', onOpenSidebar }) => {
   const { user } = useContext(AuthContext)
 
   const name = user?.name ?? 'Guest'
-  const subtitle = roleLabel[user?.roles?.[0]] ?? 'Member'
+  const subtitle = roleLabel[getUserRole(user)] ?? 'Member'
 
   return (
     <header className='sticky top-0 z-10 flex h-19 shrink-0 items-center justify-between gap-3 border-b-2 border-slate-200/70 bg-white px-4 sm:px-6 lg:px-8'>

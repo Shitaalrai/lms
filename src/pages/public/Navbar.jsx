@@ -4,6 +4,7 @@ import { FaChevronDown } from "react-icons/fa6";
 import { FiBell, FiLogOut, FiMenu, FiMoon, FiUser, FiX } from "react-icons/fi";
 import { BsFillGridFill } from "react-icons/bs";
 import { AuthContext } from "../../context/AuthContext";
+import { getUserRole } from "../../routes/RoleRoute.jsx";
 import Button from "../../components/ui/Button";
 import Avatar from "../../components/ui/Avatar";
 import Logo from "../../components/ui/Logo";
@@ -43,6 +44,7 @@ const LoginBtns = () => (
 
 const UserMenu = ({ user, logout, hasUnread }) => {
   const [open, setOpen] = useState(false);
+  const role = getUserRole(user);
 
   return (
     <>
@@ -79,14 +81,14 @@ const UserMenu = ({ user, logout, hasUnread }) => {
           <div className="border-b border-gray-200 px-3 pb-3 pt-2">
             <p className="truncate text-sm font-semibold text-gray-900">{user.email}</p>
             <p className="mt-0.5 text-xs font-medium capitalize text-gray-400">
-              {user.roles.join(",")}
+              {role.toLowerCase()}
             </p>
           </div>
 
           <ul className="mt-2 space-y-1 text-sm font-medium text-gray-700">
             <li>
               <Link
-                to={redirectProfile[user.roles?.[0]] || "/"}
+                to={redirectProfile[role] || "/"}
                 onClick={() => setOpen(false)}
                 className="flex w-full items-center gap-3 rounded-md px-3 py-2 hover:bg-gray-100 hover:text-indigo-600"
               >
