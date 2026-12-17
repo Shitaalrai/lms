@@ -3,12 +3,13 @@ import DashboardSectionHeader from "../../../components/ui/DashboardSectionHeade
 import Input from "../../../components/ui/Input";
 import Button from "../../../components/ui/Button";
 import { FaArrowRight } from "react-icons/fa6";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, useOutletContext } from "react-router-dom";
 
 const CourseBuilderPage = ({
   title = "Create a course",
   subtitle = "Start with a title and a category. You can change everything later.",
   submitLabel = "Create and continue",
+  courseTitle = ""
 }) => {
   const navigate = useNavigate();
   const courseCategories = [
@@ -143,6 +144,7 @@ const CourseBuilderPage = ({
           id="courseTitle"
           name="courseTitle"
           type="text"
+          value={courseTitle}
           label={"Course title"}
           placeholder="e.g. React & Next.js Bootcamp"
         />

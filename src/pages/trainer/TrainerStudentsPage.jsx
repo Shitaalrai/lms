@@ -1,29 +1,42 @@
-import React from 'react'
-import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
-import { overview } from './TrainerDashboardPage'
+import React from "react";
+import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import { LuUsers } from "react-icons/lu";
 import { LuBook } from "react-icons/lu";
 import { HiMiniArrowTrendingUp } from "react-icons/hi2";
-import { topCourses } from './TrainerDashboardPage';
 import { IoIosStar } from "react-icons/io";
-import RatingCard from '../../components/ui/RatingCard';
-import { formatMoney, formatNum } from '../help/helper';
-import StatsCard from '../../components/ui/StatsCard';
-
-
-
+import RatingCard from "../../components/ui/RatingCard";
+import { formatMoney, formatNum } from "../help/helper";
+import StatsCard from "../../components/ui/StatsCard";
+import { useQueries } from "@tanstack/react-query";
+import { trainerCourses, trainerOverview } from "../../lib/mutationQueries/trainer";
+import Loader from "../../components/ui/Loader";
 
 const TrainerStudentsPage = () => {
-  const studentData = overview.students_and_enrollments;
-  const courseData = topCourses
-  // GET /api/courses/me/?status=published
+  const [{ data: studentData },{data:courseData,isPending}] = useQueries({
+    queries: [trainerOverview(),trainerCourses()],
+  });
+
+  if(isPending) return <Loader fullPage={true} />
+  
 
   // overview bata studenst stats aauxa
   // topCourses bata students by list
   const cards = [
-    { label: " Unique Students", value: formatNum(studentData.total_unique_students), icon: LuUsers },
-    { label: " Total enrollments", value: formatNum(studentData.total_enrollments), icon: LuBook },
-    { label: " New this month", value: formatNum(studentData.new_enrollments_this_month), icon: HiMiniArrowTrendingUp },
+    {
+      label: " Unique Students",
+      value: (studentData?.students_and_enrollments?.total_unique_students),
+      icon: LuUsers,
+    },
+    {
+      label: " Total enrollments",
+      value: (studentData?.students_and_enrollments?.total_enrollments),
+      icon: LuBook,
+    },
+    {
+      label: " New this month",
+      value: (studentData?.students_and_enrollments?.new_enrollments_this_month),
+      icon: HiMiniArrowTrendingUp,
+    },
   ];
   return (
     <>
@@ -35,7 +48,6 @@ const TrainerStudentsPage = () => {
         {cards.map(({ id, label, value, icon }) => (
           <StatsCard key={id} label={label} value={value} icon={icon} />
         ))}
-
       </div>
 
       <div className="card mt-4 flex flex-col">
@@ -55,7 +67,7 @@ const TrainerStudentsPage = () => {
           </thead>
 
           <tbody className="bg-white">
-            {courseData.results.map((courseData) => {
+            {courseData?.results?.map((courseData) => {
               return (
                 <tr key={courseData.id} className="border-b border-gray-100">
                   <td className="py-4.5 text-[13px] font-semibold text-gray-800">
@@ -82,6 +94,6 @@ const TrainerStudentsPage = () => {
       </div>
     </>
   );
-}
+};
 
-export default TrainerStudentsPage
+export default TrainerStudentsPage;

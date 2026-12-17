@@ -59,7 +59,10 @@ const EarningsPage = () => {
           </div>
 
           <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">
-            <table className="card overflow-hidden w-full text-left">
+            {
+              (!transactionsData?.results.length === 0)?
+              <table className="card overflow-hidden w-full text-left">
+              
               <thead className="border-b border-gray-200">
                 <tr className="text-[14px] uppercase tracking-wider  text-gray-500">
                   <th className=" py-4.5 px-5 font-semibold">DATE</th>
@@ -100,31 +103,47 @@ const EarningsPage = () => {
                   );
                 })}
               </tbody>
-            </table>
+            </table> :
+            <div className="flex justify-center items-center pt-10 text-xl text-gray-400">
+              No transactions yet.
+            </div>
+            }
+            
           </div>
         </div>
 
         <div className="card h-[13rem]">
-          <span className="font-bold text-[16px]">Payout History</span>
-          {payoutsData?.results?.map((payout) => {
-            return (
-              <div
-                key={payout.id}
-                className="border-b border-b-gray-300 flex items-center justify-between"
-              >
-                <div className=" py-3 font-semibold text-gray-600 flex gap-1">
-                  {monthFormattedDate(payout.created_at)} .
-                  <span>
-                    {payout.remarks.match(/eSewa|Nabil Bank/i)?.[0] || "N/A"}
-                  </span>
+           <span className="font-bold text-[16px]">Payout History</span>
+          {
+            (!payoutsData?.results.length === 0) ?
+             <div>
+            {payoutsData?.results?.map((payout) => {
+              return (
+                <div
+                  key={payout.id}
+                  className="border-b border-b-gray-300 flex items-center justify-between"
+                >
+                  <div className=" py-3 font-semibold text-gray-600 flex gap-1">
+                    {monthFormattedDate(payout.created_at)} .
+                    <span>
+                      {payout.remarks.match(/eSewa|Nabil Bank/i)?.[0] || "N/A"}
+                    </span>
+                  </div>
+                  <div className="font-bold flex gap-2">
+                    {formatMoney(payout.amount)}{" "}
+                    <Badge badgeType="published">paid</Badge>
+                  </div>
                 </div>
-                <div className="font-bold flex gap-2">
-                  {formatMoney(payout.amount)}{" "}
-                  <Badge badgeType="published">paid</Badge>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div> :
+          <div className="flex justify-center items-center text-gray-400 pt-10">
+            No payouts yet.
+          </div>
+
+          }
+          
+         
         </div>
       </div>
     </>

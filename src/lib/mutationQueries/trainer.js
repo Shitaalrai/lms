@@ -27,3 +27,14 @@ export const trainerPayouts = ()=>(
     }
   }
 );
+
+export const trainerCourses = ()=>(
+  {
+    queryKey:["trainercourses"],
+    queryFn: async ()=>{
+      const res = await api.get("/api/courses/me/?status=published");
+      return res.data;
+    }
+
+  }
+)
