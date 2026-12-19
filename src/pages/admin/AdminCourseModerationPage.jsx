@@ -10,6 +10,7 @@ import { adminCoursesQuery } from '../../lib/mutationQueries/Admin'
 import api from '../../api/api'
 import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router-dom'
+import { prompt } from 'react-confirm-alert'
 import { confirmModal } from '../../components/helpers/confirmModal'
 
 const statusStyles = {
@@ -44,6 +45,7 @@ const AdminCourseModerationPage = () => {
     },
     onError: () => toast.error("Something went wrong!")
   })
+  
   if (isPending) {
     return <Loader label='' fullPage={true} />
   }
@@ -52,6 +54,7 @@ const AdminCourseModerationPage = () => {
     return course.status === selectedFilter
   })
 
+  
   const askToggleFeatured = (course) => {
     const unfeature = course.is_featured
     const ask = unfeature ? confirmModal.negative : confirmModal.positive
@@ -73,6 +76,7 @@ const AdminCourseModerationPage = () => {
       <DashboardSectionHeader
         title="Course Moderation"
         subtitle="Approve, reject and feature courses."
+        
       />
 
       <div className='mt-6 flex flex-wrap items-center gap-2'>

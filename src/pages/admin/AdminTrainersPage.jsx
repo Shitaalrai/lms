@@ -10,6 +10,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { adminTrainersQuery } from "../../lib/mutationQueries/Admin";
 import Loader from "../../components/ui/Loader";
 import TrainerModal from "../../components/modals/TrainerModal";
+import { confirmModal } from "../../components/helpers/confirmModal";
+import { prompt } from "react-confirm-alert";
 import api from "../../api/api";
 import toast from "react-hot-toast";
 
@@ -40,6 +42,18 @@ const AdminTrainersPage = () => {
       queryClient.invalidateQueries({ queryKey: ["admin-trainers"] });
     },
   });
+  const setCommission = useMutation({
+    mutationFn: ({ id, commission_percentage }) =>
+      api.patch(`/api/admin/trainers/profiles/${id}/commission/`, {
+        id,
+        commission_percentage,
+      }),
+    onSuccess: () => {
+      toast.success("Commission updated.");
+      queryClient.invalidateQueries({ queryKey: ["admin-trainers"] });
+    },
+    onError: () => toast.error("Failed to update commission."),
+  });
   if (isPending) {
     return <Loader label="" fullPage={true} />;
   }
@@ -47,6 +61,40 @@ const AdminTrainersPage = () => {
     const term = search.trim().toLowerCase();
     return !term || trainer.user.name.toLowerCase().includes(term);
   });
+
+  const askSetCommission = async (trainer) => {
+    const value = await prompt({
+      title: "Set trainer commission",
+      defaultValue: String(trainer.commission_percentage ?? 0),
+      validate: (v) => (v.trim() ? null : "Give a commission rate"),
+    });
+
+    if (value === null) return;
+
+    setCommission.mutate({
+      id: trainer.id,
+      commission_percentage: value.trim(),
+    });
+  };
+
+  const askToggleSuspend = (trainer) => {
+    const unsuspend = trainer.is_suspended;
+    const ask = unsuspend ? confirmModal.positive : confirmModal.negative;
+
+    ask(
+      `${unsuspend ? "Unsuspend" : "Suspend"} trainer?`,
+      `${trainer.user.name} will ${
+        unsuspend
+          ? "regain access to their trainer account"
+          : "lose access to their trainer account"
+      }.`,
+      () =>
+        toggleSuspend.mutate({
+          id: trainer.id,
+          is_suspended: unsuspend,
+        }),
+    );
+  };
 
   return (
     <>
@@ -149,19 +197,16 @@ const AdminTrainersPage = () => {
                         {canManage && (
                           <>
                             <Button
+                              onClick={() => askSetCommission(trainer)}
+                              isLoading={setCommission.isPending}
                               btnType="secondary"
                               className="h-8 px-3 text-[12px]"
                             >
                               Commission
                             </Button>
                             <Button
-                              onClick={() =>
-                                toggleSuspend.mutate({
-                                  id: trainer.id,
-                                  is_suspended: trainer.is_suspended,
-                                })
-                              }
-                              isLoading={toggleSuspend.isPending}
+                              onClick={() => askToggleSuspend(trainer)}
+                              isLoading={toggleSuspend.isPending && toggleSuspend.variables?.id == trainer.id}
                               btnType={
                                 trainer.is_suspended ? "primary" : "reject"
                               }

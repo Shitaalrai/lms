@@ -13,7 +13,7 @@ const navLinks = [
   { label: "Courses", to: "/courses" },
   { label: "Trending", to: "/trending" },
   { label: "Community", to: "/forum" },
-  { label: "Become a Trainer", to: "/become-a-trainer" },
+  // { label: "Become a Trainer", to: "/become-a-trainer" },
 ];
 
 

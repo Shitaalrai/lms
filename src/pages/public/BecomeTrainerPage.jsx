@@ -1,20 +1,22 @@
+/*
 import React, { useContext, useState } from "react";
 import Section from "../../components/ui/Section";
 import Badge from "../../components/ui/Badge";
-import { FiDollarSign, FiPlus, FiUsers, FiX } from "react-icons/fi";
+import { FiDollarSign, FiUsers, FiX } from "react-icons/fi";
 import { BsPlayBtn } from "react-icons/bs";
 import { MdOutlineShield } from "react-icons/md";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { useMutation } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 import api from "../../api/api";
 import { AuthContext } from "../../context/AuthContext";
 
 const BecomeTrainerPage = () => {
   const { user } = useContext(AuthContext);
   const [tags, setTags] = useState([]);
-  const [tagInput, setTagInput] = useState();
+  const [tagInput, setTagInput] = useState("");
   const list = [
     {
       Icon: FiDollarSign,
@@ -39,7 +41,7 @@ const BecomeTrainerPage = () => {
   ];
 
   const formInit = {
-    phone_number: "",
+    phone_number: user?.phone_number ?? "",
     bio: "",
     expertise: "",
     experience_years: 0,
@@ -58,18 +60,44 @@ const BecomeTrainerPage = () => {
 
   const handleSubmit = useMutation({
     mutationFn: async (data) => {
-      console.log(data);
+      const social_links = Object.fromEntries(
+        Object.entries(data.social_links).filter(([, v]) => v.trim()),
+      );
+      const applyData = {
+        username: user?.username,
+        name: user?.name,
+        phone_number: data.phone_number || user?.phone_number || "",
+        bio: data.bio,
+        expertise: tags.join(),
+        experience_years: Number(data.experience_years) || 0,
+      social_links: social_links,
+      avatar: user?.avatar || "",
+      };
 
-      // const res = await api.post("/api/trainer/apply/",data);
-      // return res.data;
+      const res = await api.post("/api/trainer/apply/", applyData);
+      return res.data;
     },
     onSuccess: () => {
       toast.success("Your request have been sent.");
     },
+    onError: () => {
+      toast.error("Something went wrong.");
+    },
   });
 
   const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+
+    setFormData((prev) => {
+      if (name in prev.social_links) {
+        return {
+          ...prev,
+          social_links: { ...prev.social_links, [name]: value },
+        };
+      }
+
+      return { ...prev, [name]: value };
+    });
   };
 
   const addTag = (tagText) => {
@@ -109,7 +137,7 @@ const BecomeTrainerPage = () => {
         <div className="flex flex-col gap-4">
           {list.map(({ title, Icon, description }) => {
             return (
-              <div className="flex items-center gap-4">
+              <div key={title} className="flex items-center gap-4">
                 <span>
                   <Icon
                     size={35}
@@ -134,6 +162,12 @@ const BecomeTrainerPage = () => {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+
+            if (!user) {
+              toast.error("Please log in to apply.");
+              return;
+            }
+
             handleSubmit.mutate(formData);
           }}
           className="cursor-pointer"
@@ -261,6 +295,14 @@ const BecomeTrainerPage = () => {
                 />
                 <Input
                   onChange={handleChange}
+                  id="instagram"
+                  name="instagram"
+                  type="url"
+                  label="Instagram"
+                  placeholder="https://"
+                />
+                <Input
+                  onChange={handleChange}
                   id="x"
                   name="x"
                   type="url"
@@ -273,7 +315,7 @@ const BecomeTrainerPage = () => {
               <Button btnType="secondary">Back</Button>
               <Button
                 type="submit"
-                onClick={handleSubmit.isPending}
+                isLoading={handleSubmit.isPending}
                 btnType="primary"
               >
                 Submit <FaArrowRightLong />
@@ -287,3 +329,4 @@ const BecomeTrainerPage = () => {
 };
 
 export default BecomeTrainerPage;
+*/
