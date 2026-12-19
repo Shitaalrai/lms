@@ -1,184 +1,28 @@
 import React, { useState } from 'react'
 import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
 import Button from '../../components/ui/Button'
-import { FiChevronDown, FiChevronLeft, FiChevronRight, FiChevronUp } from 'react-icons/fi'
+import { FiChevronRight } from 'react-icons/fi'
 import { formatNum } from '../help/helper'
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { adminCategoryQuery } from '../../lib/mutationQueries/Admin'
 import Loader from '../../components/ui/Loader'
+import AddCategory from '../../components/modals/AddCategory'
+import { confirmModal } from '../../components/helpers/confirmModal'
+import api from '../../api/api'
+import toast from 'react-hot-toast'
 
- const adminCategoryTree = [
-  {
-    id: "cat-01",
-    parent: null,
-    name: "Programming",
-    slug: "programming",
-    description: "Learn to code",
-    is_active: true,
-    level: 0,
-    is_leaf: false,
-    full_path: "Programming",
-    children_count: "3",
-    course_count: 0,
-    children: [
-      {
-        id: "cat-02",
-        parent: "cat-01",
-        name: "Web Development",
-        slug: "web-development",
-        description: "",
-        is_active: true,
-        level: 1,
-        is_leaf: false,
-        full_path: "Programming > Web Development",
-        children_count: "3",
-        course_count: 0,
-        children: [
-          {
-            id: "cat-03",
-            parent: "cat-02",
-            name: "React",
-            slug: "react",
-            description: "",
-            is_active: true,
-            level: 2,
-            is_leaf: true,
-            full_path: "Programming > Web Development > React",
-            children_count: "0",
-            course_count: 42,
-            children: [],
-          },
-          {
-            id: "cat-04",
-            parent: "cat-02",
-            name: "Node.js",
-            slug: "nodejs",
-            description: "",
-            is_active: true,
-            level: 2,
-            is_leaf: true,
-            full_path: "Programming > Web Development > Node.js",
-            children_count: "0",
-            course_count: 28,
-            children: [],
-          },
-          {
-            id: "cat-05",
-            parent: "cat-02",
-            name: "CSS & Tailwind",
-            slug: "css-tailwind",
-            description: "",
-            is_active: false,
-            level: 2,
-            is_leaf: true,
-            full_path: "Programming > Web Development > CSS & Tailwind",
-            children_count: "0",
-            course_count: 0,
-            children: [],
-          },
-        ],
-      },
-      {
-        id: "cat-06",
-        parent: "cat-01",
-        name: "Mobile Development",
-        slug: "mobile-development",
-        description: "",
-        is_active: true,
-        level: 1,
-        is_leaf: false,
-        full_path: "Programming > Mobile Development",
-        children_count: "2",
-        course_count: 0,
-        children: [
-          {
-            id: "cat-07",
-            parent: "cat-06",
-            name: "Flutter",
-            slug: "flutter",
-            description: "",
-            is_active: true,
-            level: 2,
-            is_leaf: true,
-            full_path: "Programming > Mobile Development > Flutter",
-            children_count: "0",
-            course_count: 24,
-            children: [],
-          },
-          {
-            id: "cat-08",
-            parent: "cat-06",
-            name: "React Native",
-            slug: "react-native",
-            description: "",
-            is_active: true,
-            level: 2,
-            is_leaf: true,
-            full_path: "Programming > Mobile Development > React Native",
-            children_count: "0",
-            course_count: 15,
-            children: [],
-          },
-        ],
-      },
-      {
-        id: "cat-09",
-        parent: "cat-01",
-        name: "Data & AI",
-        slug: "data-ai",
-        description: "",
-        is_active: true,
-        level: 1,
-        is_leaf: true,
-        full_path: "Programming > Data & AI",
-        children_count: "0",
-        course_count: 15,
-        children: [],
-      },
-    ],
-  },
-  {
-    id: "cat-10",
-    parent: null,
-    name: "Design",
-    slug: "design",
-    description: "",
-    is_active: true,
-    level: 0,
-    is_leaf: false,
-    full_path: "Design",
-    children_count: "2",
-    course_count: 0,
-    children: [
-      {
-        id: "cat-11", parent: "cat-10", name: "UI/UX Design", slug: "ui-ux-design", description: "",
-        is_active: true, level: 1, is_leaf: true, full_path: "Design > UI/UX Design",
-        children_count: "0", course_count: 41, children: [],
-      },
-      {
-        id: "cat-12", parent: "cat-10", name: "Photography", slug: "photography", description: "",
-        is_active: true, level: 1, is_leaf: true, full_path: "Design > Photography",
-        children_count: "0", course_count: 0, children: [],
-      },
-    ],
-  },
-  {
-    id: "cat-13", parent: null, name: "Language", slug: "language", description: "",
-    is_active: false, level: 0, is_leaf: true, full_path: "Language",
-    children_count: "0", course_count: 61, children: [],
-  },
-];
-
-
-const Tree = ({ category, depth }) => {
+const Tree = ({ category, depth, onAddSubCategory, onDeleteCategory, deleteCategory, onToggleActive, toggleCategoryActive, onEditCategory }) => {
   const [isOpen, setIsOpen] = useState(false)
-  const haveChildren = category.children.length > 0
-
+  const children = category.children ?? []
+  const haveChildren = children.length > 0
+  const isActive = category.is_active
+  const isToggling = toggleCategoryActive.isPending && toggleCategoryActive.variables?.id === category.id;
+  const isDeleting = deleteCategory.isPending && deleteCategory.variables === category.id
 
   return (
     <>
 
-      <tr className='border-b border-gray-100 last:border-0 hover:bg-slate-50/60 '>
+      <tr className='relative border-b border-gray-100 last:border-0 hover:bg-slate-50/60 '>
         <td className=' py-4.5 whitespace-nowrap' style={{ paddingLeft: 10 + depth * 20 }}>
           <div className='flex items-center gap-2'>
             {
@@ -215,34 +59,66 @@ const Tree = ({ category, depth }) => {
           <label className='inline-flex cursor-pointer items-center'>
             <input
               type='checkbox'
-              defaultChecked={category.is_active}
-              className='peer sr-only'
+              checked={Boolean(isActive)}
+              className='sr-only'
+              onChange={(e) => onToggleActive(category, e.target.checked)}
             />
-            <span className="relative h-6 w-11 rounded-full bg-gray-200 transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-5" />
+
+            <span className={`relative h-6 w-11 rounded-full transition-colors ${isActive ? 'bg-primary' : 'bg-gray-200'
+              }`}>
+              <span className={`absolute left-0.5 top-0.5 size-5 rounded-full bg-white transition-transform ${isActive ? 'translate-x-5' : ''
+                }`} />
+            </span>
           </label>
         </td>
 
         <td className='px-5 py-4.5'>
           <div className='flex items-center justify-end gap-2'>
-            <Button btnType='secondary' className='h-8 px-3 text-[12px]'>
+            <Button
+              btnType='secondary'
+              className='h-8 px-3 text-[12px]'
+              onClick={() => onAddSubCategory(category)}
+            >
               + Sub category
             </Button>
-            <Button btnType='secondary' className='h-8 px-3 text-[12px]'>
+            <Button btnType='secondary' className='h-8 px-3 text-[12px]' onClick={() => onEditCategory(category)}>
               Edit
             </Button>
             {
               (category.course_count === 0 && !haveChildren) &&
-              <Button btnType='reject' className='h-8 px-3 text-[12px]'>
+              <Button
+                btnType='reject'
+                className='h-8 px-3 text-[12px]'
+                isLoading={isDeleting}
+                onClick={() => onDeleteCategory(category)}
+              >
                 Delete
               </Button>
             }
           </div>
         </td>
 
+        {isToggling && (
+          <td className='absolute inset-0 z-10 border-0 p-0'>
+            <div className='flex h-full w-full items-center justify-center bg-white/70 backdrop-blur-[1px]'>
+              <Loader label='' />
+            </div>
+          </td>
+        )}
       </tr>
       {
-        isOpen && category.children.map((c) => (
-          <Tree id={c.id} category={c} depth={depth + 1} />
+        isOpen && children.map((c) => (
+          <Tree
+            key={c.id}
+            category={c}
+            depth={depth + 1}
+            onAddSubCategory={onAddSubCategory}
+            onDeleteCategory={onDeleteCategory}
+            deleteCategory={deleteCategory}
+            onToggleActive={onToggleActive}
+            toggleCategoryActive={toggleCategoryActive}
+            onEditCategory={onEditCategory}
+          />
         ))
       }
     </>
@@ -250,17 +126,83 @@ const Tree = ({ category, depth }) => {
 }
 
 const AdminCategoriesPage = () => {
-    const { data, isPending } = useQuery(adminCategoryQuery())
-  const adminCategoryTree  = data ?? []
+  const queryClient = useQueryClient()
+  const { data, isPending } = useQuery(adminCategoryQuery())
+  const adminCategoryTree = data ?? []
+  // const getOnlyIds = (nodes) => nodes.flatMap(n => [{parentId:n.parent,name:n.name}, ...getOnlyIds(n.children || [])])
+  // const flatTree =  getOnlyIds(data ?? []);
+
+  const [addCategoryParent, setAddCategoryParent] = useState(null)
+  const [editCategoryParent, setEditCategoryParent] = useState(null)
+
+
+  const deleteCategory = useMutation({
+    mutationFn: (id) =>
+      api.delete(`/api/admin/categories/${id}/`).then((res) => res.data),
+    onSuccess: () => {
+      toast.success('Category deleted.')
+      queryClient.invalidateQueries({ queryKey: ['admin-categories'] })
+    },
+    onError: () =>
+      toast.error(
+        'Could not delete category.',
+      ),
+  })
+
+  const openAddCategory = (category = null) => {
+    setAddCategoryParent(
+      category
+        ? { parentId: category.id, parentName: category.name }
+        : { parentId: null, parentName: null },
+    )
+  }
+const openEditCategory = (category = null) => {
+  
+    setEditCategoryParent({...category,parentId:category.parent})
+  }
+  const toggleCategoryActive = useMutation({
+    mutationFn: ({ id, is_active }) =>
+      api
+        .patch(`/api/admin/categories/${id}/`, { is_active })
+        .then((res) => res.data),
+    onSuccess: () => {
+      return queryClient.invalidateQueries({ queryKey: ['admin-categories'] })
+    },
+  })
+
+  const handleToggleActive = (category, isActive) => {
+    toggleCategoryActive.mutate(
+      { id: category.id, is_active: isActive },
+      {
+        onError: () => {
+          toast.error('Could not update category status.')
+        },
+      },
+    )
+  }
+
+  const handleDeleteCategory = (category) => {
+    confirmModal.negative(
+      'Delete category?',
+      `Are you sure you want to delete "${category.name}"? This cannot be undone.`,
+      () => deleteCategory.mutate(category.id),
+    )
+  }
 
   if (isPending) {
     return <Loader label='' fullPage={true} />
   }
+  
   return (
     <>
       <DashboardSectionHeader
         title="Categories"
         subtitle="Hierarchical categories used across the catalog."
+        action={
+          <Button onClick={() => openAddCategory()}>
+            + Add category
+          </Button>
+        }
       />
 
       <div className='card mt-6 overflow-hidden p-0'>
@@ -278,12 +220,45 @@ const AdminCategoriesPage = () => {
 
             <tbody className='bg-white'>
               {adminCategoryTree.map((category) => (
-                <Tree key={category.id} category={category} depth={0} />
+                <Tree
+                  key={category.id}
+                  category={category}
+                  depth={0}
+                  onAddSubCategory={openAddCategory}
+                  onDeleteCategory={handleDeleteCategory}
+                  deleteCategory={deleteCategory}
+                  onToggleActive={handleToggleActive}
+                  toggleCategoryActive={
+                    toggleCategoryActive
+                  }
+                  onEditCategory={openEditCategory}
+                />
               ))}
             </tbody>
           </table>
         </div>
       </div>
+
+      {addCategoryParent && (
+        <AddCategory
+          parentId={addCategoryParent.parentId}
+          parentName={addCategoryParent.parentName}
+          onClose={() => setAddCategoryParent(null)}
+        />
+      )}
+      {editCategoryParent && (
+        <AddCategory
+          parentId={editCategoryParent?.parent}
+          name={editCategoryParent?.name || ""}
+          slug={editCategoryParent?.slug || ""}
+          description={editCategoryParent?.description || ""}
+          is_active={editCategoryParent?.is_active}
+          isEdit={true}
+          categoryId={editCategoryParent?.id }
+          parentName={editCategoryParent?.parentName}
+          onClose={() => setEditCategoryParent(null)}
+        />
+      )}
     </>
   )
 }

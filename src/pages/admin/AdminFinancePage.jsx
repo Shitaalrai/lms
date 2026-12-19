@@ -1,10 +1,18 @@
 import React, { useState } from 'react'
+import { useQueries } from '@tanstack/react-query'
 import DashboardSectionHeader from '../../components/ui/DashboardSectionHeader'
 import StatsCard from '../../components/ui/StatsCard'
 import Badge from '../../components/ui/Badge'
+import Loader from '../../components/ui/Loader'
 import { FaPercent, FaWallet } from 'react-icons/fa6'
 import { FaChalkboardTeacher } from 'react-icons/fa'
 import { formatMoney, formatNum, monthFormattedDate } from '../help/helper'
+import {
+  adminCourseCommissionQuery,
+  adminFinancePayoutsQuery,
+  adminFinanceTransactionsQuery,
+  adminOverviewQuery,
+} from '../../lib/mutationQueries/Admin'
 
 const typeStyles = {
   TRAINER_EARNING: { label: 'Trainer earning', badge: 'published' },
@@ -13,37 +21,7 @@ const typeStyles = {
   REFUND: { label: 'Refund', badge: 'rejected' },
 }
 
-const transactions = [
-  { id: "t1", amount: "4249.00", transaction_type: "TRAINER_EARNING", reference_id: "LMS-10431", description: "Aarav Sharma enrolled in React & Next.js Bootcamp", created_at: "2026-12-09T10:30:00Z" },
-  { id: "t2", amount: "750.00", transaction_type: "PLATFORM_COMMISSION", reference_id: "LMS-10431", description: "Platform commission (15%)", created_at: "2026-12-09T10:30:00Z" },
-  { id: "t3", amount: "28000.00", transaction_type: "TRAINER_PAYOUT", reference_id: "PAY-101", description: "Payout to Sita Gurung", created_at: "2026-12-01T09:00:00Z" },
-  { id: "t4", amount: "2974.00", transaction_type: "REFUND", reference_id: "LMS-10380", description: "Refund for cancelled order", created_at: "2026-11-20T11:05:00Z" },
-]
-
-const payouts = [
-  {
-    id: "p1",
-    amount: "28000.00",
-    reference_id: "PAY-101",
-    remarks: "December payout via eSewa",
-    receipt: null,
-    trainer_name: "Sita Gurung",
-    trainer_email: "sita@example.com",
-    created_at: "2026-12-01T09:00:00Z",
-  },
-  {
-    id: "p2",
-    amount: "15500.00",
-    reference_id: "PAY-100",
-    remarks: "November payout, Nabil Bank",
-    receipt: "https://lms.lunar.sanamtamang.com.np/media/receipts/pay-100.jpg",
-    trainer_name: "Rohan Thapa",
-    trainer_email: "rohan@example.com",
-    created_at: "2026-11-30T09:00:00Z",
-  },
-]
-
-const TransactionsTable = () => (
+const TransactionsTable = ({ transactions, isPending, isError }) => (
   <div className='card mt-4 overflow-hidden p-0'>
     <div className='w-full overflow-x-auto'>
       <table className='w-full min-w-[720px] text-left text-[14px]'>
@@ -57,43 +35,70 @@ const TransactionsTable = () => (
         </thead>
 
         <tbody className='bg-white'>
-          {transactions.map((transaction) => {
-            const type = typeStyles[transaction.transaction_type]
-            const isDebit =
-              transaction.transaction_type === 'TRAINER_PAYOUT' ||
-              transaction.transaction_type === 'REFUND'
-            const amount = Math.abs(Number(transaction.amount))
-            return (
-              <tr
-                key={transaction.id}
-                className='border-b border-gray-100 last:border-0 hover:bg-slate-50/60'
+          {isPending ? (
+            <tr>
+              <td colSpan={4}>
+                <Loader label='Loading transactions...' />
+              </td>
+            </tr>
+          ) : isError ? (
+            <tr>
+              <td
+                colSpan={4}
+                className='px-5 py-10 text-center text-[13px] text-gray-500'
               >
-                <td className='px-5 py-4.5 whitespace-nowrap text-gray-500'>
-                  {monthFormattedDate(transaction.created_at)}
-                </td>
-                <td className='px-5 py-4.5 font-semibold'>
-                  {transaction.description}
-                </td>
-                <td className='px-5 py-4.5'>
-                  <Badge badgeType={type.badge}>{type.label}</Badge>
-                </td>
-                <td
-                  className={`px-5 py-4.5 font-semibold whitespace-nowrap ${
-                    isDebit ? 'text-red-500' : 'text-green-500'
-                  }`}
+                Could not load transactions.
+              </td>
+            </tr>
+          ) : transactions.length === 0 ? (
+            <tr>
+              <td
+                colSpan={4}
+                className='px-5 py-10 text-center text-[13px] text-gray-500'
+              >
+                No transactions found.
+              </td>
+            </tr>
+          ) : (
+            transactions.map((transaction) => {
+              const type = typeStyles[transaction.transaction_type] ?? {
+                label: transaction.transaction_type,
+                badge: 'draft',
+              }
+              const amount = Number(transaction.amount)
+              const isDebit = amount < 0
+              return (
+                <tr
+                  key={transaction.id}
+                  className='border-b border-gray-100 last:border-0 hover:bg-slate-50/60'
                 >
-                  {isDebit ? '-' : '+'} Rs. {formatNum(amount)}
-                </td>
-              </tr>
-            )
-          })}
+                  <td className='px-5 py-4.5 whitespace-nowrap text-gray-500'>
+                    {monthFormattedDate(transaction.created_at)}
+                  </td>
+                  <td className='px-5 py-4.5 font-semibold'>
+                    {transaction.description ?? transaction.reference_id}
+                  </td>
+                  <td className='px-5 py-4.5'>
+                    <Badge badgeType={type.badge}>{type.label}</Badge>
+                  </td>
+                  <td
+                    className={`px-5 py-4.5 font-semibold whitespace-nowrap ${
+                      isDebit ? 'text-red-500' : 'text-green-500'
+                    }`}
+                  >
+                    {isDebit ? '-' : '+'} Rs. {formatNum(Math.abs(amount))}
+                  </td>
+                </tr>
+              )
+            })
+          )}
         </tbody>
       </table>
     </div>
   </div>
 )
 
-const PayoutsTable = () => (
+const PayoutsTable = ({ payouts, isPending, isError }) => (
   <div className='card mt-4 overflow-hidden p-0'>
     <div className='w-full overflow-x-auto'>
       <table className='w-full min-w-[820px] text-left text-[14px]'>
@@ -109,54 +114,76 @@ const PayoutsTable = () => (
         </thead>
 
         <tbody className='bg-white'>
-          {payouts.map((payout) => (
-            <tr
-              key={payout.id}
-              className='border-b border-gray-100 last:border-0 hover:bg-slate-50/60'
-            >
-              <td className='px-5 py-4.5 whitespace-nowrap text-gray-500'>
-                {monthFormattedDate(payout.created_at)}
-              </td>
-              <td className='px-5 py-4.5 whitespace-nowrap'>
-                <p className='font-semibold'>{payout.trainer_name}</p>
-                <p className='text-[12px] text-gray-400'>
-                  {payout.trainer_email}
-                </p>
-              </td>
-              <td className='px-5 py-4.5 whitespace-nowrap text-gray-500'>
-                {payout.reference_id}
-              </td>
-              <td className='px-5 py-4.5 text-gray-500'>{payout.remarks}</td>
-              <td className='px-5 py-4.5 whitespace-nowrap'>
-                {payout.receipt ? (
-                  <a
-                    href={payout.receipt}
-                    target='_blank'
-                    rel='noreferrer'
-                    className='font-semibold text-primary hover:underline'
-                  >
-                    View
-                  </a>
-                ) : (
-                  <span className='text-gray-400'>—</span>
-                )}
-              </td>
-              <td className='px-5 py-4.5 font-semibold whitespace-nowrap text-red-500'>
-                - Rs. {formatNum(Number(payout.amount))}
+          {isPending ? (
+            <tr>
+              <td colSpan={6}>
+                <Loader label='Loading payout history...' />
               </td>
             </tr>
-          ))}
+          ) : isError ? (
+            <tr>
+              <td
+                colSpan={6}
+                className='px-5 py-10 text-center text-[13px] text-gray-500'
+              >
+                Could not load payout history.
+              </td>
+            </tr>
+          ) : payouts.length === 0 ? (
+            <tr>
+              <td
+                colSpan={6}
+                className='px-5 py-10 text-center text-[13px] text-gray-500'
+              >
+                No payouts found.
+              </td>
+            </tr>
+          ) : (
+            payouts.map((payout) => (
+              <tr
+                key={payout.id}
+                className='border-b border-gray-100 last:border-0 hover:bg-slate-50/60'
+              >
+                <td className='px-5 py-4.5 whitespace-nowrap text-gray-500'>
+                  {monthFormattedDate(payout.created_at)}
+                </td>
+                <td className='px-5 py-4.5 whitespace-nowrap'>
+                  <p className='font-semibold'>{payout.trainer_name}</p>
+                  <p className='text-[12px] text-gray-400'>
+                    {payout.trainer_email}
+                  </p>
+                </td>
+                <td className='px-5 py-4.5 whitespace-nowrap text-gray-500'>
+                  {payout.reference_id}
+                </td>
+                <td className='px-5 py-4.5 text-gray-500'>
+                  {payout.remarks ?? '—'}
+                </td>
+                <td className='px-5 py-4.5 whitespace-nowrap'>
+                  {payout.receipt ? (
+                    <a
+                      href={payout.receipt}
+                      target='_blank'
+                      rel='noreferrer'
+                      className='font-semibold text-primary hover:underline'
+                    >
+                      View
+                    </a>
+                  ) : (
+                    <span className='text-gray-400'>—</span>
+                  )}
+                </td>
+                <td className='px-5 py-4.5 font-semibold whitespace-nowrap text-red-500'>
+                  - Rs. {formatNum(Number(payout.amount))}
+                </td>
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>
   </div>
 )
-
-const revenueSplit = [
-  { label: "Platform commission", value: formatMoney(612000), icon: FaPercent },
-  { label: "Trainers earned", value: formatMoney(27300000), icon: FaChalkboardTeacher },
-  { label: "Total revenue", value: formatMoney(723000), icon: FaWallet },
-]
 
 const tabs = [
   { id: 'transactions', label: 'Transactions' },
@@ -165,6 +192,50 @@ const tabs = [
 
 const AdminFinancePage = () => {
   const [activeTab, setActiveTab] = useState('transactions')
+
+  const [transactionsQuery, payoutsQuery, commissionQuery, overviewQuery] =
+    useQueries({
+      queries: [
+        adminFinanceTransactionsQuery(),
+        adminFinancePayoutsQuery(),
+        adminCourseCommissionQuery(),
+        adminOverviewQuery(),
+      ],
+    })
+
+  const commissionPercentage =
+    commissionQuery.data?.course_commission_percentage
+  const overview = overviewQuery.data
+  const totalRevenue = Number(overview?.revenue?.total_platform_revenue ?? 0)
+  const commissionRate = Number(commissionPercentage ?? 0)
+
+  const revenueSplit = [
+    {
+      label: 'Platform commission',
+      value:
+        overview && commissionPercentage != null
+          ? formatMoney((totalRevenue * commissionRate) / 100)
+          : '—',
+      icon: FaPercent,
+    },
+    {
+      label: 'Trainers earned',
+      value: overview
+        ? formatMoney(overview.revenue.total_trainer_earnings)
+        : '—',
+      icon: FaChalkboardTeacher,
+    },
+    {
+      label: 'Total revenue',
+      value: overview
+        ? formatMoney(overview.revenue.total_platform_revenue)
+        : '—',
+      icon: FaWallet,
+    },
+  ]
+
+  const transactions = transactionsQuery.data?.results ?? []
+  const payouts = payoutsQuery.data?.results ?? []
 
   return (
     <>
@@ -196,7 +267,19 @@ const AdminFinancePage = () => {
         ))}
       </div>
 
-      {activeTab === 'transactions' ? <TransactionsTable /> : <PayoutsTable />}
+      {activeTab === 'transactions' ? (
+        <TransactionsTable
+          transactions={transactions}
+          isPending={transactionsQuery.isPending}
+          isError={transactionsQuery.isError}
+        />
+      ) : (
+        <PayoutsTable
+          payouts={payouts}
+          isPending={payoutsQuery.isPending}
+          isError={payoutsQuery.isError}
+        />
+      )}
     </>
   )
 }

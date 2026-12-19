@@ -22,9 +22,26 @@ export const adminCoursesQuery = ()=>({
 })
 export const adminCategoryQuery = ()=>({
     queryKey:["admin-categories"],
-    queryFn:()=>api.get("/api/admin/categories/tree").then((r) => r.data)
+    queryFn:()=>api.get("/api/admin/categories/tree").then((r) => r.data),
+
 })
 export const adminOrdersQuery = ()=>({
     queryKey:["admin-orders"],
     queryFn:()=>api.get("/api/admin/orders",{ params: { page_size: 100 } }).then((r) => r.data)
+})
+export const adminFinanceTransactionsQuery = () => ({
+    queryKey: ["admin-finance-transactions"],
+    queryFn: () => api.get("/api/admin/finance/transaction-history/", { params: { page_size: 100 } }).then((r) => r.data)
+})
+export const adminFinancePayoutsQuery = () => ({
+    queryKey: ["admin-finance-payouts"],
+    queryFn: () => api.get("/api/admin/finance/payout-history/", { params: { page_size: 100 } }).then((r) => r.data)
+})
+export const adminCourseCommissionQuery = () => ({
+    queryKey: ["admin-course-commission"],
+    queryFn: () => api.get("/api/admin/courses/commission/").then((r) => r.data)
+})
+export const adminSystemPaymentMethodsQuery = () => ({
+    queryKey: ["admin-system-payment-methods"],
+    queryFn: () => api.get("/api/admin/system-payment-methods/").then((r) => r.data)
 })

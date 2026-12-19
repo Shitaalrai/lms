@@ -7,7 +7,7 @@ import CourseDetailPage from './pages/public/CourseDetailPage'
 import CourseCatalogPage from './pages/public/CourseCatalogPage'
 import ForumQuestionPage from './pages/public/ForumQuestionPage'
 import TrainerProfilePage from './pages/public/TrainerProfilePage'
-import BecomeTrainerPage from './pages/public/BecomeTrainerPage'
+// import BecomeTrainerPage from './pages/public/BecomeTrainerPage'
 import AuthLayout from './layouts/AuthLayout'
 import AuthPage from './pages/auth/AuthPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
@@ -17,6 +17,7 @@ import ResetPasswordConfirmPage from './pages/auth/ResetPasswordConfirmPage'
 import PublicOnlyRoute from './routes/PublicOnlyRoute'
 import RoleRoute from './routes/RoleRoute'
 import Help from './pages/help/Help'
+import ErrorPage from './pages/public/ErrorPage'
 import LearnerLayout from './layouts/LearnerLayout'
 import DashboardPage from './pages/learner/DashboardPage'
 import MyCoursesPage from './pages/learner/MyCoursesPage'
@@ -72,7 +73,7 @@ const router = createBrowserRouter([
       },
       { path: 'forum/:questionId', element: <ForumQuestionPage /> },
       { path: 'trainers/:trainerId', element: <TrainerProfilePage /> },
-      { path: 'become-a-trainer', element: <BecomeTrainerPage /> },
+      // { path: 'become-a-trainer', element: <BecomeTrainerPage /> },
     ],
   },
   {
@@ -162,6 +163,9 @@ const router = createBrowserRouter([
       },
     ],
   },
+  { path: '/unauthorized', element: <ErrorPage /> },
+  { path: '/not-found', element: <ErrorPage /> },
+  { path: '*', element: <Navigate to='/not-found' replace /> },
 ])
 
 const App = () => {
