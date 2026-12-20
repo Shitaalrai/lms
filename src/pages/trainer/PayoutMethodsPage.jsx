@@ -10,68 +10,83 @@ import Loader from "../../components/ui/Loader";
 import { confirmModal } from "../../components/helpers/confirmModal";
 import toast from "react-hot-toast";
 
-export const paymentMethods = [
-  {
-    id: "5f1c0a52-2b7e-4d3a-9a11-0a1b2c3d4e01",
-    provider: "eSewa",
-    account_name: "Sita Gurung",
-    account_number: "9841234567",
-    qr_image: "https://lms.lunar.sanamtamang.com.np/media/qr/esewa.png",
-    note: "Main account",
-    is_default: true,
-    created_at: "2026-03-20T08:00:00Z",
-    updated_at: "2026-11-02T10:30:00Z",
-  },
-  {
-    id: "5f1c0a52-2b7e-4d3a-9a11-0a1b2c3d4e02",
-    provider: "Nabil Bank",
-    account_name: "Sita Gurung",
-    account_number: "0123456789012",
-    qr_image: null,
-    note: "",
-    is_default: false,
-    created_at: "2026-05-11T09:15:00Z",
-    updated_at: "2026-05-11T09:15:00Z",
-  },
-  {
-    id: "5f1c0a52-2b7e-4d3a-9a11-0a1b2c3d4e03",
-    provider: "Khalti",
-    account_name: "Sita Gurung",
-    account_number: "9841234567",
-    qr_image: null,
-    note: "Use only if eSewa fails",
-    is_default: false,
-    created_at: "2026-08-02T06:40:00Z",
-    updated_at: "2026-08-02T06:40:00Z",
-  },
-];
+// export const paymentMethods = [
+//   {
+//     id: "5f1c0a52-2b7e-4d3a-9a11-0a1b2c3d4e01",
+//     provider: "eSewa",
+//     account_name: "Sita Gurung",
+//     account_number: "9841234567",
+//     qr_image: "https://lms.lunar.sanamtamang.com.np/media/qr/esewa.png",
+//     note: "Main account",
+//     is_default: true,
+//     created_at: "2026-03-20T08:00:00Z",
+//     updated_at: "2026-11-02T10:30:00Z",
+//   },
+//   {
+//     id: "5f1c0a52-2b7e-4d3a-9a11-0a1b2c3d4e02",
+//     provider: "Nabil Bank",
+//     account_name: "Sita Gurung",
+//     account_number: "0123456789012",
+//     qr_image: null,
+//     note: "",
+//     is_default: false,
+//     created_at: "2026-05-11T09:15:00Z",
+//     updated_at: "2026-05-11T09:15:00Z",
+//   },
+//   {
+//     id: "5f1c0a52-2b7e-4d3a-9a11-0a1b2c3d4e03",
+//     provider: "Khalti",
+//     account_name: "Sita Gurung",
+//     account_number: "9841234567",
+//     qr_image: null,
+//     note: "Use only if eSewa fails",
+//     is_default: false,
+//     created_at: "2026-08-02T06:40:00Z",
+//     updated_at: "2026-08-02T06:40:00Z",
+//   },
+// ];
 const PayoutMethodsPage = () => {
+  const methodsKey = ['trainer-payment-methods']
+  const showError = (error, message) => toast.error(error?.response?.data?.message ?? message)
   const { data, isPending } = useQuery({
-    queryKey: ["trainer-payment-methods"],
+    queryKey: methodsKey,
     queryFn: async () => {
       const res = await api.get("/api/trainer/payment-methods/");
       return res.data;
     },
   });
-  const Pinit = {
-    provider: "",
-    account_name: "",
-    account_number: "",
-    note: "",
-  };
-  const [formData, setFormData] = useState(Pinit);
+
+  const emptyPaymentMethod = {
+    provider: '',
+    account_name: '',
+    account_number: '',
+    note: '',
+    qr_image: null,
+  }
+  const [formData, setFormData] = useState(emptyPaymentMethod);
+  const [isEdit, setIsEdit] = useState(null)
   const queryClient = useQueryClient();
-  const handleSubmit = useMutation({
-    mutationFn: async ({ paymentData }) => {
-      console.log(paymentData);
-      const res = await api.post("/api/trainer/payment-methods/", paymentData);
-      return res.data;
+  const handlePayment = useMutation({
+    mutationFn: async () => {
+      const methodData = new FormData()
+      methodData.append("provider", formData.provider)
+      methodData.append('account_name', formData.account_name)
+      methodData.append('account_number', formData.account_number)
+      methodData.append('note', formData.note)
+      if (formData.qr_image instanceof File ) methodData.append('qr_image', formData.qr_image)
+      const url = "/api/trainer/payment-methods/"
+      return isEdit ?
+        api.patch(`${url}${isEdit}/`, methodData) :
+        api.post(url, formData)
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["trainer-payment-methods"] });
-      toast.success("Payment method added.")
-      setFormData(Pinit);
+      queryClient.invalidateQueries({ queryKey: methodsKey });
+      toast.success(isEdit ? "Payment method Updated." : "Payment method added.")
+      setFormData(emptyPaymentMethod);
+      setIsEdit(null)
+
     },
+    onError: (error) => showError(error, 'Could not process payment method.'),
   });
 
   const deletePayouts = useMutation({
@@ -100,17 +115,16 @@ const PayoutMethodsPage = () => {
 
       toast.success(`Payment was ${variables.is_default ? "removed from" : "made"} deafult`)
     },
-    onError: (err) => {
-      console.log(err);
-
-      const errResponse = err?.response?.data?.error?.message || "Something went wrong!"
-      toast.error(errResponse)
-    }
+    onError: (error) => showError(error, 'Could not delete payment method.'),
   })
   if (isPending) return <Loader fullPage={true} label="" />;
 
   const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value, type, files } = e.target
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'file' ? (files?.[0] ?? null) : value,
+    }))
   };
   const confirmDelete = (pDetails) => {
     console.log(pDetails);
@@ -120,7 +134,22 @@ const PayoutMethodsPage = () => {
       deletePayouts.mutate(providerId)
     })
   }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    handlePayment.mutate()
 
+  }
+  const startEdit = (method) => {
+    const methodId = method.id
+    setFormData({
+      provider: method.provider,
+      account_name: method.account_name,
+      account_number: method.account_number,
+      note: method.note,
+      qr_image: method.qr_image,
+    })
+    setIsEdit(methodId)
+  }
   return (
     <>
       <DashboardSectionHeader
@@ -131,7 +160,7 @@ const PayoutMethodsPage = () => {
         <div className="lg:col-span-2 flex flex-col gap-3">
           {data.map((paymentdata) => {
             return (
-              <div className="card flex flex-col md:flex-row gap-2 justify-between">
+              <div className="card flex flex-col md:flex-row gap-2 justify-between" key={paymentdata.id}>
                 <div className="flex gap-3">
                   <div className="h-[3rem] w-[3rem] bg-violet-200 rounded-2xl flex justify-center items-center text-violet-600">
                     <FiCreditCard size={20} />
@@ -156,7 +185,7 @@ const PayoutMethodsPage = () => {
                     {!paymentdata.is_default && (
                       <Button btnType="secondary" onClick={() => makeDefault.mutate({ id: paymentdata.id, is_default: paymentdata.is_default })}>Make default</Button>
                     )}
-                    <Button btnType="secondary">Edit</Button>
+                    <Button btnType="secondary" onClick={() => startEdit(paymentdata)}>Edit</Button>
                     <Button
                       isLoading={deletePayouts.isPending && paymentdata.id === deletePayouts.variables}
                       onClick={() => confirmDelete(paymentdata)}
@@ -174,10 +203,7 @@ const PayoutMethodsPage = () => {
         <div className="card flex gap-1 flex-col">
           <span className="font-bold text-[16px]">Add payment Method</span>
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSubmit.mutate({ paymentData: formData });
-            }}
+            onSubmit={handleSubmit}
           >
             <div>
               <Input
@@ -215,14 +241,14 @@ const PayoutMethodsPage = () => {
                   onChange={handleChange}
                   type="file"
                   name="qr_image"
-                  value={formData.qr_image}
-                  id=""
+                  accept='image/*'
+                  id="qr_image"
                   className="hidden"
                 />
                 <div className="flex gap-1 text-gray-500">
                   <FiUploadCloud size={24} />
                   <span>
-                    {formData.qr_image ? formData.qr_image : "Upload Qr code"}
+                    {formData.qr_image?.name || (isEdit ? "Upload new QR code (optional)" : "Upload QR code")}
                   </span>
                 </div>
               </label>
@@ -240,10 +266,10 @@ const PayoutMethodsPage = () => {
               <Button
                 btnType="primary"
                 type="submit"
-                isLoading={handleSubmit.isPending}
+                isLoading={handlePayment.isPending}
                 className="w-full"
               >
-                Save method
+                {isEdit ? "Update method" : "Save method"}
               </Button>
             </div>
           </form>
