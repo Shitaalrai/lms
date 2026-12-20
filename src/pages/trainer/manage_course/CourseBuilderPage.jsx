@@ -1,138 +1,53 @@
-import React from "react";
+import React, { useState } from "react";
 import DashboardSectionHeader from "../../../components/ui/DashboardSectionHeader";
 import Input from "../../../components/ui/Input";
 import Button from "../../../components/ui/Button";
 import { FaArrowRight } from "react-icons/fa6";
 import { Navigate, useNavigate, useOutletContext } from "react-router-dom";
+import Tag from "../../../components/ui/Tag";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import toast from "react-hot-toast";
+import api from "../../../api/api";
 
 const CourseBuilderPage = ({
   title = "Create a course",
   subtitle = "Start with a title and a category. You can change everything later.",
   submitLabel = "Create and continue",
-  courseTitle = ""
+  courseTitle = "",
+  categoryList = [],
+  selectedCategory = "",
+  slug = ""
+
 }) => {
   const navigate = useNavigate();
-  const courseCategories = [
-    {
-      id: "cat-01",
-      parent: null,
-      name: "Programming",
-      slug: "programming",
-      description: "Learn to code",
-      is_active: true,
-      children_count: "3",
-      course_count: 0,
-      is_leaf: false,
-      full_path: "Programming",
+  const [courseData, setCourseData] = useState({
+    title: courseTitle,
+    selectedCategory: selectedCategory
+  })
+  const changeCategory = (cId) => {
+    setCourseData((prev) => ({ ...prev, selectedCategory: cId }))
+  }
+  const query = useQueryClient()
+  const updateCourse = useMutation({
+    mutationFn: ({ slug, data }) => api.patch(`/api/courses/${slug}/`, data),
+    onSuccess: () => {
+      toast.success("Course updated")
+      query.invalidateQueries({queryKey:["trainer-courses"]})
+      query.invalidateQueries({queryKey: ["Single-Course-Data",slug]})
     },
-    {
-      id: "cat-02",
-      parent: "cat-01",
-      name: "Web Development",
-      slug: "web-development",
-      description: "",
-      is_active: true,
-      children_count: "3",
-      course_count: 0,
-      is_leaf: false,
-      full_path: "Programming > Web Development",
-    },
-    {
-      id: "cat-03",
-      parent: "cat-02",
-      name: "React",
-      slug: "react",
-      description: "",
-      is_active: true,
-      children_count: "0",
-      course_count: 42,
-      is_leaf: true,
-      full_path: "Programming > Web Development > React",
-    },
-    {
-      id: "cat-04",
-      parent: "cat-02",
-      name: "Node.js",
-      slug: "nodejs",
-      description: "",
-      is_active: true,
-      children_count: "0",
-      course_count: 28,
-      is_leaf: true,
-      full_path: "Programming > Web Development > Node.js",
-    },
-    {
-      id: "cat-05",
-      parent: "cat-02",
-      name: "CSS & Tailwind",
-      slug: "css-tailwind",
-      description: "",
-      is_active: false,
-      children_count: "0",
-      course_count: 0,
-      is_leaf: true,
-      full_path: "Programming > Web Development > CSS & Tailwind",
-    },
-    {
-      id: "cat-06",
-      parent: "cat-01",
-      name: "Mobile Development",
-      slug: "mobile-development",
-      description: "",
-      is_active: true,
-      children_count: "2",
-      course_count: 0,
-      is_leaf: false,
-      full_path: "Programming > Mobile Development",
-    },
-    {
-      id: "cat-07",
-      parent: "cat-06",
-      name: "Flutter",
-      slug: "flutter",
-      description: "",
-      is_active: true,
-      children_count: "0",
-      course_count: 24,
-      is_leaf: true,
-      full_path: "Programming > Mobile Development > Flutter",
-    },
-    {
-      id: "cat-08",
-      parent: "cat-06",
-      name: "React Native",
-      slug: "react-native",
-      description: "",
-      is_active: true,
-      children_count: "0",
-      course_count: 15,
-      is_leaf: true,
-      full_path: "Programming > Mobile Development > React Native",
-    },
-    {
-      id: "cat-09",
-      parent: "cat-01",
-      name: "Data & AI",
-      slug: "data-ai",
-      description: "",
-      is_active: true,
-      children_count: "0",
-      course_count: 15,
-      is_leaf: true,
-      full_path: "Programming > Data & AI",
-    },
-    {
-      id: "cat-10",
-      parent: null,
-      name: "Design",
-      slug: "design",
-      description: "",
-      is_active: true,
-      children_count: "2",
-      course_count: 0,
-      is_leaf: false,
-      full_path: "Design",
-    }]
+    
+  })
+  const submitChanges = () => {
+
+
+    updateCourse.mutate({
+      slug: slug,
+      data: {
+        title: courseData.title,
+        category_id: courseData.selectedCategory,
+      },
+    })
+  }
   return (
     <>
       <DashboardSectionHeader
@@ -144,7 +59,8 @@ const CourseBuilderPage = ({
           id="courseTitle"
           name="courseTitle"
           type="text"
-          value={courseTitle}
+          value={courseData.title}
+          onChange={(e) => setCourseData((prev) => ({ ...prev, title: e.target.value }))}
           label={"Course title"}
           placeholder="e.g. React & Next.js Bootcamp"
         />
@@ -153,42 +69,9 @@ const CourseBuilderPage = ({
             Category
           </p>
           <div className="grid grid-cols-3 md:flex gap-2.5">
-            <Button
-              btnType="secondary"
-              className="hover:bg-black! hover:text-white!"
-            >
-              Web Development
-            </Button>
-            <Button
-              btnType="secondary"
-              className="hover:bg-black! hover:text-white!"
-            >
-              Design
-            </Button>
-            <Button
-              btnType="secondary"
-              className="hover:bg-black! hover:text-white!"
-            >
-              Data
-            </Button>
-            <Button
-              btnType="secondary"
-              className="hover:bg-black! hover:text-white!"
-            >
-              Languages
-            </Button>
-            <Button
-              btnType="secondary"
-              className="hover:bg-black! hover:text-white!"
-            >
-              Mobile
-            </Button>
-            <Button
-              btnType="secondary"
-              className="hover:bg-black! hover:text-white!"
-            >
-              Business
-            </Button>
+            {
+              categoryList.map((c) => <Tag onClick={() => changeCategory(c.id)} tagType={c.id === courseData.selectedCategory ? "selected" : "chip"}>{c.name}</Tag>)
+            }
           </div>
         </div>
         <div className="card bg-gray-100!">
@@ -199,9 +82,9 @@ const CourseBuilderPage = ({
           </p>
         </div>
         <div className="flex justify-between items-center">
-          <Button btnType="secondary" onClick={()=>{navigate(-1)}
+          <Button btnType="secondary" onClick={() => { navigate(-1) }
           }>Cancel</Button>
-          <Button btnType="primary">{submitLabel} <FaArrowRight /></Button>
+          <Button btnType="primary" onClick={submitChanges} isLoading={updateCourse.isPending}>{submitLabel} <FaArrowRight /></Button>
         </div>
       </div>
     </>

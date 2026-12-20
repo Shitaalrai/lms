@@ -6,6 +6,7 @@ import Button from "../../../components/ui/Button";
 import { FiEye, FiSave } from "react-icons/fi";
 import { useQuery } from "@tanstack/react-query";
 import api from "../../../api/api";
+import Loader from "../../../components/ui/Loader";
 
 const switchBar = [
   { title: "Basic", path: "basic" },
@@ -23,19 +24,23 @@ const STATUS_BADGE = {
 };
 
 const CourseEditPage = () => {
-  const course = {};
-  const badge = STATUS_BADGE[course.status] ?? STATUS_BADGE.draft;
-    const { courseSlug } = useParams();
-   const {data:courseData} = useQuery(
+  const { courseSlug } = useParams();
+  const { data: courseData, isPending } = useQuery(
     {
-      queryKey:["Single-Course-Data"],
-      queryFn: async ()=>{
+      queryKey: ["Single-Course-Data",courseSlug],
+      queryFn: async () => {
         const res = await api.get(`/api/courses/${courseSlug}/`);
         return res.data
       }
     }
-   )
-
+  )
+  const { data: categoryList, isPending: categoryPending } = useQuery({
+    queryKey: ["course-categories-list"],
+    queryFn:()=> api.get("/api/courses/categories/").then((r) => r.data)
+  })
+  
+  if (isPending || categoryPending) return <Loader label="" fullPage={true} />
+  const badge = STATUS_BADGE[courseData.status] ?? STATUS_BADGE.draft;
   return (
     <div className="flex flex-col gap-6">
       <DashboardSectionHeader
@@ -68,10 +73,9 @@ const CourseEditPage = () => {
             key={item.title}
             to={item.path}
             className={({ isActive }) =>
-              `courseBefore pb-3! text-md font-semibold transition-colors duration-200 ${
-                isActive
-                  ? "text-purple-700 before:opacity-100"
-                  : "text-gray-500 before:opacity-0 hover:text-purple-700"
+              `courseBefore pb-3! text-md font-semibold transition-colors duration-200 ${isActive
+                ? "text-purple-700 before:opacity-100"
+                : "text-gray-500 before:opacity-0 hover:text-purple-700"
               }`
             }
           >
@@ -80,7 +84,7 @@ const CourseEditPage = () => {
         ))}
       </div>
 
-      <Outlet context={{courseData}}/>
+      <Outlet context={{ courseData,categoryList }} />
     </div>
   );
 };
