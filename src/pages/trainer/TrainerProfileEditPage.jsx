@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
@@ -8,6 +8,9 @@ import Avatar from "../../components/ui/Avatar";
 import Badge from "../../components/ui/Badge";
 import { DateFormat } from "../learner/MyOrdersPage";
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import api from "../../api/api";
+import Loader from "../../components/ui/Loader";
 
 const TrainerProfileEditPage = () => {
   const trainerMe = {
@@ -47,20 +50,45 @@ const TrainerProfileEditPage = () => {
     payment_account: "eSewa · 9841234567",
   };
 
-  const [inputData, setInputData] = useState({
-    name: trainerMe.user.name,
-    username: trainerMe.user.username,
-    experience: trainerMe.experience,
-    phone: trainerMe.user.phone_number,
-    expertise: trainerMe.expertise,
-    bio: trainerMe.bio,
-    website: trainerMe.social_links.website,
-    linkedin: trainerMe.social_links.linkedin,
-    github: trainerMe.social_links.github,
-    youtube: trainerMe.social_links.youtube,
-  });
+
+  const { data, isPending } = useQuery({
+    queryKey: ["trainer-profile"],
+    queryFn: () => api.get("/api/trainer/me/").then((r) => r.data)
+  })
+  const [form, setForm] = useState(null)
+
+
+  useEffect(() => {
+
+    setForm({
+      name: data?.user?.name || '',
+      username: data?.user?.username || '',
+      phone_number: data?.user?.phone_number || '',
+      bio: data?.bio || '',
+      expertise: data?.expertise || '',
+      experience_years: data?.experience_years ?? 0,
+      github: data?.social_links?.github || '',
+      linkedin: data?.social_links?.linkedin || '',
+      website: data?.social_links?.website || '',
+      youtube: data?.social_links?.youtube || '',
+      facebook: data?.social_links?.facebook || '',
+      instagram: data?.social_links?.instagram || '',
+      x: data?.social_links?.x || '',
+      avatar: data?.avatar || null
+    })
+  }, [data])
+
+  if (isPending) {
+    return <Loader label="" fullPage={true} />
+  }
+
   const handleChange = (e) => {
-    setInputData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value, type, files } = e.target
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === 'file' ? (files?.[0] ?? null) : value,
+    }))
   };
 
   return (
@@ -77,7 +105,7 @@ const TrainerProfileEditPage = () => {
               <h1 className="font-bold text-lg">Public profile</h1>
               <div className="flex items-center gap-2 ">
                 <div className="h-20 w-20 text-2xl">
-                  {trainerMe.user.avatar ? (
+                  {form.avatar ? (
                     <img
                       src={"avatar"}
                       alt="photo"
@@ -85,18 +113,27 @@ const TrainerProfileEditPage = () => {
                     />
                   ) : (
                     <div className="h-16 w-16">
-                      <Avatar name={inputData.name} />
+                      <Avatar name={form.name} />
                     </div>
                   )}
                 </div>
                 <div className="flex gap-2.5">
                   <div className="flex flex-col items-center gap-1">
-                    <Button btnType="secondary">
-                      <IoCloudUploadOutline size={18} /> Change photo
-                    </Button>
-                    <p className="text-gray-400 text-[12px]">
-                      JPG or PNG, up to 2 MB.
-                    </p>
+                    <label >
+                      <span className="btn btn-secondary mb-2" >
+                        <IoCloudUploadOutline size={18} /> {form.avatar?"Change avatar":"Set your avatar"}
+                      </span>
+                      <p className="text-gray-400 text-[12px]">
+                        JPG or PNG, up to 2 MB.
+                      </p>
+                        <input
+                      type='file'
+                      name='avatar'
+                      id='avatar'
+                      accept='image/*'
+                      className='hidden'
+                                        />
+                    </label>
                   </div>
                   <Button btnType="secondary">Remove</Button>
                 </div>
@@ -110,7 +147,7 @@ const TrainerProfileEditPage = () => {
                     name="name"
                     label={"Full name"}
                     placeholder="John"
-                    value={inputData.name}
+                    value={form.name}
                   />
                   <Input
                     onChange={handleChange}
@@ -118,7 +155,7 @@ const TrainerProfileEditPage = () => {
                     name="username"
                     label={"Username"}
                     placeholder="Willson@hero"
-                    value={inputData.username}
+                    value={form.username}
                   />
                 </div>
                 <div className="flex flex-col gap-4">
@@ -129,7 +166,7 @@ const TrainerProfileEditPage = () => {
                       name="phone"
                       label={"Phone"}
                       placeholder="+977 98XXXXXXX"
-                      value={inputData.phone}
+                      value={form.phone_number}
                     />
                     <Input
                       onChange={handleChange}
@@ -137,7 +174,7 @@ const TrainerProfileEditPage = () => {
                       name="experience"
                       label={"Experience(years)"}
                       placeholder="8"
-                      value={inputData.experience}
+                      value={form.experience_years}
                     />
                   </div>
                   <div className="">
@@ -147,7 +184,7 @@ const TrainerProfileEditPage = () => {
                       name="expertise"
                       label={"Expertise"}
                       placeholder="React,Next.js,Javascript"
-                      value={inputData.expertise}
+                      value={form.expertise}
                     />
                   </div>
                   <div>
@@ -157,7 +194,7 @@ const TrainerProfileEditPage = () => {
                       name="bio"
                       label={"Bio"}
                       placeholder="Computer science student learning web development."
-                      value={inputData.bio}
+                      value={form.bio}
                     />
                   </div>
                 </div>
@@ -177,7 +214,7 @@ const TrainerProfileEditPage = () => {
                     label={"Website"}
                     className="border-2"
                     placeholder="https://sita.dev"
-                    value={inputData.website}
+                    value={form.website}
                   />
                 </div>
                 <div>
@@ -189,7 +226,7 @@ const TrainerProfileEditPage = () => {
                     label={"Linkedin"}
                     className="border-2"
                     placeholder="linkedin.com/in/sitagurung"
-                    value={inputData.linkedin}
+                    value={form.linkedin}
                   />
                 </div>
               </div>
@@ -203,7 +240,7 @@ const TrainerProfileEditPage = () => {
                     label={"Github"}
                     className="border-2"
                     placeholder="github.com/sita.dev"
-                    value={inputData.github}
+                    value={form.github}
                   />
                 </div>
                 <div>
@@ -215,7 +252,7 @@ const TrainerProfileEditPage = () => {
                     label={"Youtube"}
                     className="border-2"
                     placeholder="Add link"
-                    value={inputData.youtube}
+                    value={form.youtube}
                   />
                 </div>
               </div>
