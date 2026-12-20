@@ -13,40 +13,9 @@ import { useQueries, useQuery } from "@tanstack/react-query";
 import api from "../../api/api";
 import Loader from "../../components/ui/Loader";
 import { trainerOverview } from "../../lib/mutationQueries/trainer";
+import { OverviewHelper } from "../admin/AdminOverviewPage";
 
-export const overview = {
-  courses: {
-    total_courses: 6,
-    published: 3,
-    in_review: 1,
-    draft: 1,
-    rejected: 1,
-    archived: 0,
-  },
-  students_and_enrollments: {
-    total_unique_students: 1284,
-    total_enrollments: 1602,
-    new_enrollments_this_month: 86,
-  },
-  earnings: {
-    total_lifetime_earnings: "184500.00",
-    earnings_this_month: "42300.00",
-    withdrawn_amount: "149900.00",
-    available_balance: "34600.00",
-    monthly_trend: [
-      { month: "2026-07", label: "Jul", earnings: "18200.00" },
-      { month: "2026-08", label: "Aug", earnings: "24500.00" },
-      { month: "2026-09", label: "Sep", earnings: "21800.00" },
-      { month: "2026-10", label: "Oct", earnings: "31200.00" },
-      { month: "2026-11", label: "Nov", earnings: "36800.00" },
-      { month: "2026-12", label: "Dec", earnings: "42300.00" },
-    ],
-  },
-  reviews: {
-    total_reviews: 326,
-    average_rating: "4.80",
-  },
-};
+
 export const topCourses = {
   count: 6,
   next: "https://lms.lunar.sanamtamang.com.np/api/courses/me/?page=2&page_size=4",
@@ -206,6 +175,85 @@ const TrainerDashboardPage = () => {
 
   // /api/courses/me/?page_size=4
 
+  const myCourses = [
+    {
+      label: "Published",
+      value: overView?.courses?.published ,
+      bg: "bg-green-500",
+    },
+    {
+      label: "In review",
+      value: overView?.courses?.in_review ?? 0,
+      bg: "bg-blue-500",
+    },
+    {
+      label: "Draft",
+      value: overView?.courses?.draft ?? 0,
+      bg: "bg-slate-400",
+    },
+    {
+      label: "Rejected",
+      value: overView?.courses?.rejected ?? 0,
+      bg: "bg-red-500",
+    },
+    {
+      label: "Archived",
+      value: overView?.courses?.archived ?? 0,
+      bg: "bg-slate-400",
+    },
+  ];
+
+  const revenue = [
+    {
+      label: "Lifetime earned",
+      color: "text-purple-700",
+      value: formatMoney(overView?.earnings?.total_lifetime_earnings ?? 0),
+    },
+    {
+      label: "Withdrawn",
+      color: "",
+      value: formatMoney(overView?.earnings?.withdrawn_amount ?? 0),
+    },
+    {
+      label: "New this month",
+      color: "text-green-700",
+      value: formatMoney(overView?.earnings?.earnings_this_month ?? 0),
+    },
+    {
+      label: "Available Balance",
+      color: "",
+      value: formatMoney(overView?.earnings?.available_balance ?? 0),
+    },
+  ];
+
+  const students = [
+    {
+      label: "Unique student",
+      color: "text-purple-700",
+      value: formatNum(
+        overView?.students_and_enrollments?.total_unique_students ?? 0,
+      ),
+    },
+    {
+      label: "In Enrollments",
+      color: "",
+      value: formatNum(
+        overView?.students_and_enrollments?.total_enrollments ?? 0,
+      ),
+    },
+    {
+      label: "New this month",
+      color: "text-green-700",
+      value: formatNum(
+        overView?.students_and_enrollments?.new_enrollments_this_month ?? 0,
+      ),
+    },
+    {
+      label: "Reviews",
+      color: "",
+      value: formatNum(overView?.reviews?.total_reviews ?? 0),
+    },
+  ];
   return (
     <>
       <DashboardSectionHeader
@@ -225,7 +273,56 @@ const TrainerDashboardPage = () => {
             <StatsCard key={id} label={label} value={value} icon={icon} />
           ))}
         </div>
-        <div className="card">Graph part</div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-3 gap-y-2 mb-4 ">
+          {/* Courses  */}
+          <OverviewHelper
+            title={"Your courses"}
+            subtitle={overView.courses.total_courses + " total"}
+          >
+            <div className="mt-4 divide-y divide-slate-100">
+              {myCourses.map(({ label, value, bg }) => (
+                <div
+                  key={label}
+                  className="flex items-center justify-between py-3"
+                >
+                  <span className="flex items-center gap-2.5 text-[13px] text-gray-600">
+                    <span className={`h-2 w-2 rounded-full ${bg}`} />
+                    {label}
+                  </span>
+                  <span className="text-[14px] font-bold">
+                    {value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </OverviewHelper>
+
+          {/* studnets */}
+          <OverviewHelper title={"Students"} subtitle={"all courses"}>
+            <div className="mt-4 flex flex-wrap gap-4">
+              {students.map(({ label, color, value }) => (
+                <div key={label} className="bg-blue-50/80 grow rounded-lg p-3">
+                  <span className="text-gray-600">{label}</span>
+                  <p className={`${color} font-bold text-[24px]`}>{value}</p>
+                </div>
+              ))}
+            </div>
+          </OverviewHelper>
+
+          {/* revenue splits */}
+          <OverviewHelper title={"Revenue split"} subtitle="Rs.">
+            <div className="mt-4 flex flex-wrap gap-4">
+              {revenue.map(({ label, color, value }) => (
+                <div key={label} className="bg-blue-50/80 grow rounded-lg p-3">
+                  <span className="text-gray-600">{label}</span>
+                  <p className={`${color} font-bold text-[24px]`}>{value}</p>
+                </div>
+              ))}
+            </div>
+          </OverviewHelper>
+        </div>
+
         <div className=" card w-full text-[12px] overflow-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">
           <p className="text-[18px] font-bold ">Top performing courses</p>
           <table className="overflow-hidden w-full text-left">

@@ -11,7 +11,7 @@ import api from '../../api/api'
 import Loader from '../../components/ui/Loader'
 import { adminNotificationQuery, adminOverviewQuery } from '../../lib/mutationQueries/Admin'
 
-const OverviewHelper = ({ title, subtitle, children }) => {
+export const OverviewHelper = ({ title, subtitle, children }) => {
   return (
     <div className="card flex flex-col">
       <div className='flex items-start justify-between gap-3'>
