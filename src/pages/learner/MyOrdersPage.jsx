@@ -2,9 +2,12 @@ import React from "react";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
-import { formattedDate } from "../help/helper";
+import { formatMoney, formattedDate } from "../help/helper";
+import { useQuery } from "@tanstack/react-query";
+import api from "../../api/api";
+import Loader from "../../components/ui/Loader";
 
- export const DateFormat = (date) =>
+export const DateFormat = (date) =>
   new Date(date).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -229,13 +232,22 @@ const MyOrdersPage = () => {
     },
   ];
 
+  const {data,isPending} = useQuery({
+    queryKey: ["Learner_orders"],
+    queryFn: async () => {
+      const res = await api.get("/api/orders/me/?page_size=100");
+      return res.data;
+    },
+  });
+  
+
   const statusBadge = {
     PENDING_PAYMENT: "pending",
     COMPLETED: "published",
     CANCELLED: "rejected",
     EXPIRED: "draft",
   };
-
+if(isPending) return <Loader fullPage={true} label=""/>
   return (
     <div className="flex flex-col gap-4">
       <DashboardSectionHeader
@@ -256,23 +268,25 @@ const MyOrdersPage = () => {
               <th className=" py-4.5 px-5 font-semibold"></th>
             </tr>
           </thead>
+           {data?.results?.length === 0 ? (
+              <tr><td colSpan={5} className="px-5 py-10 text-center text-[13px] text-gray-500"> No Orders found.</td></tr>
+            ) : (
           <tbody className="bg-white">
-            {ordersJson.map((order) => {
+            {data?.results?.map((order) => {
               return (
                 <tr key={order.id}>
                   <td className=" py-4.5 px-5 font-semibold">
-                    {order.order_number}
+                   {order.order_number}
                   </td>
                   <td className=" py-4.5 px-5  text-gray-500">
                     {order.course.title}
                   </td>
                   <td className=" py-4.5 px-5 font-semibold">
-                    {order.course.price_detail.currency}{" "}
-                    {order.course.price_detail.amount}
+                    {formatMoney(order.course.price_detail.amount)}
                   </td>
                   <td className=" py-4.5 px-5 ">
                     <Badge badgeType={statusBadge[order.status]}>
-                      {order.status}
+                      {order.course.status}
                     </Badge>
                   </td>
                   <td className=" py-4.5 px-5  text-gray-500">
@@ -288,7 +302,7 @@ const MyOrdersPage = () => {
                 </tr>
               );
             })}
-          </tbody>
+          </tbody>)}
         </table>
       </div>
     </div>
