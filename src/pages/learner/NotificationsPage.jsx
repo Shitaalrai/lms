@@ -45,7 +45,7 @@ const NotificationsPage = ({ type = 'learner' }) => {
     queryKey: config.queryKey,
     queryFn: () =>
       api
-        .get(config.listUrl, { params: { page_size: 100 } })
+        .get(config.listUrl, { params: { page_size: 10 } })
         .then((r) => r.data),
   })
 

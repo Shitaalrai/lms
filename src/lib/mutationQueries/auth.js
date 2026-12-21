@@ -1,12 +1,15 @@
 import toast from "react-hot-toast"
 import api from "../../api/api"
 
-export const loginMutation = (login) => ({
+export const loginMutation = (login, queryClient) => ({
     mutationFn: (credentials) => api.post("/api/auth/login/", credentials).then((r) => r.data),
     onSuccess: (data) => {
+
         const { user, token } = data
         login(user, token)
         toast.success("Login successful")
+        queryClient.invalidateQueries({ queryKey: ['profile-avatar'] })
+
     },
     onError: (err) => {
         const errResponse = err?.response?.data?.error?.message || "Something went wrong!"
@@ -32,10 +35,10 @@ export const registerMutation = (navigate) => ({
     }
 })
 export const resetMutation = (navigate) => ({
-    mutationFn: ({email}) => api.post("/api/auth/password-reset/request/", {email}).then((r) => r.data),
+    mutationFn: ({ email }) => api.post("/api/auth/password-reset/request/", { email }).then((r) => r.data),
     onSuccess: (data, variables) => {
         toast.success("Check email for reset detail.")
-        navigate('/reset-password/confirm', { state: { email:variables.email } })
+        navigate('/reset-password/confirm', { state: { email: variables.email } })
     },
     onError: (err) => {
         console.log(err);

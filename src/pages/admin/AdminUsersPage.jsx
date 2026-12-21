@@ -39,11 +39,11 @@ const AdminUsersPage = () => {
     onSuccess: (data, variables) => {
       toast.success(
         variables.activate ? "User activated." : "User deactivated."
-      ) 
-      queryClient.invalidateQueries({queryKey:["admin-users"]})
+      )
+      queryClient.invalidateQueries({ queryKey: ["admin-users"] })
 
     },
-    onError:()=>{
+    onError: () => {
       toast.error("Something went wrong.")
     }
   })
@@ -61,10 +61,9 @@ const AdminUsersPage = () => {
 
     ask(
       `${deactivate ? 'Deactivate' : 'Activate'} user?`,
-      `${user.name} will ${
-        deactivate
-          ? 'lose access until reactivated'
-          : 'regain access to their account'
+      `${user.name} will ${deactivate
+        ? 'lose access until reactivated'
+        : 'regain access to their account'
       }.`,
       () =>
         handleUserActive.mutate({
@@ -119,7 +118,15 @@ const AdminUsersPage = () => {
                     <td className='px-5 py-4 whitespace-nowrap'>
                       <div className='flex items-center gap-3'>
                         <div className='size-9 shrink-0'>
-                          <Avatar name={user.name} />
+                          {user.avatar ? (
+                            <img
+                              src={user.avatar}
+                              alt={user.name}
+                              className='size-9 rounded-full object-cover'
+                            />
+                          ) : (
+                            <Avatar name={user.name} />
+                          )}
                         </div>
                         <div className='leading-tight'>
                           <p className='text-[14px] font-semibold text-slate-900'>

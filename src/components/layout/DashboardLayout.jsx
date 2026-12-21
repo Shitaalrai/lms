@@ -4,13 +4,17 @@ import { FiLogOut } from 'react-icons/fi'
 import DashboardTopBar from './DashboardTopBar.jsx'
 import Logo from '../ui/Logo.jsx'
 import { AuthContext } from '../../context/AuthContext.jsx'
+import { useQueryClient } from '@tanstack/react-query'
 
 const DashboardLayout = ({ logoTo = '/', navGroups = [] }) => {
   const { logout } = useContext(AuthContext)
   const [sidebarOpen, setSidebarOpen] = useState(false)
-
+ const queryClient = useQueryClient()
   const handleLogout = () => {
+
     setSidebarOpen(false)
+    queryClient.removeQueries({ queryKey: ['profile-avatar'] })
+
     logout()
   }
 

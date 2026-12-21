@@ -8,7 +8,7 @@ import api from '../../api/api'
 import { FaEye, FaEyeSlash } from 'react-icons/fa6'
 import toast from 'react-hot-toast'
 import { AuthContext } from '../../context/AuthContext'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { loginMutation } from '../../lib/mutationQueries/auth'
 
 const LoginForm = () => {
@@ -26,8 +26,8 @@ const LoginForm = () => {
             [name]: value
         }))
     }
-
-    const handleLogin = useMutation(loginMutation(login))
+  const queryClient = useQueryClient()
+    const handleLogin = useMutation(loginMutation(login,queryClient))
     return (
         <form onSubmit={(e) => {
             e.preventDefault()
