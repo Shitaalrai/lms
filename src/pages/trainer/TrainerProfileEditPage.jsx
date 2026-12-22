@@ -342,9 +342,10 @@ const TrainerProfileEditPage = () => {
 
   return <TrainerProfileForm data={data} />;
 };
+export default TrainerProfileEditPage;
+
 export const refreshUser = async (updateUser, queryClient) => {
   const res = await api.get('/api/profile/me/')
   queryClient.invalidateQueries({ queryKey: ['profile-avatar'] })
   updateUser(res.data)
 }
-export default TrainerProfileEditPage;
