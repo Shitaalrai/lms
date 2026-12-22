@@ -8,6 +8,8 @@ import { getUserRole } from "../../routes/RoleRoute.jsx";
 import Button from "../../components/ui/Button";
 import Avatar from "../../components/ui/Avatar";
 import Logo from "../../components/ui/Logo";
+import { useQuery } from "@tanstack/react-query";
+import { getAvatar } from "../../lib/mutationQueries/trainer.js";
 
 const navLinks = [
   { label: "Courses", to: "/courses" },
@@ -25,14 +27,14 @@ const redirectProfile = {
 
 const LoginBtns = () => (
   <>
-    <Link to="/auth" state={{tab:"login"}} className="hidden sm:block">
+    <Link to="/auth" state={{ tab: "login" }} className="hidden sm:block">
       <Button
         btnType="secondary"
       >
         Log in
       </Button>
     </Link>
-    <Link to="/auth" state={{tab:"signup"}} className="hidden sm:block">
+    <Link to="/auth" state={{ tab: "signup" }} className="hidden sm:block">
       <Button
         btnType="primary"
       >
@@ -45,10 +47,9 @@ const LoginBtns = () => (
 const UserMenu = ({ user, logout, hasUnread }) => {
   const [open, setOpen] = useState(false);
   const role = getUserRole(user);
-
+  const { data: avatar,isPending } = useQuery(getAvatar())
   return (
     <>
-
 
 
 
@@ -59,8 +60,18 @@ const UserMenu = ({ user, logout, hasUnread }) => {
           className="cursor-pointer"
         >
           <div className="flex items-center gap-2.5 rounded-full bg-white py-1 pl-1 pr-3 transition hover:bg-[#F6F7FB]">
-            <div className="h-9 w-9 shrink-0">
-              <Avatar name={user.name} />
+            <div className='size-9 shrink-0'>
+              {isPending ? (
+                <div className='size-9 animate-pulse rounded-full bg-slate-200' />
+              ) : avatar ? (
+                <img
+                  src={avatar}
+                  alt={user.name}
+                  className='size-9 rounded-full object-cover'
+                />
+              ) : (
+                <Avatar name={user.name} />
+              )}
             </div>
             <div className="max-w-[140px] truncate text-[13px] font-semibold text-[#14142B]">
               {user.name}
@@ -74,8 +85,8 @@ const UserMenu = ({ user, logout, hasUnread }) => {
 
         <div
           className={`absolute right-0 z-10 mt-2 w-64 rounded-lg border border-gray-200 bg-white p-2 shadow-lg transition-all duration-300 ease-out ${open
-              ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
-              : "pointer-events-none -translate-y-2 scale-95 opacity-0"
+            ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none -translate-y-2 scale-95 opacity-0"
             }`}
         >
           <div className="border-b border-gray-200 px-3 pb-3 pt-2">

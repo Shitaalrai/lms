@@ -1,19 +1,6 @@
 import { createContext, useState } from 'react'
 
 
-const TEST_USER = {
-  id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',
-  username: 'trainer',
-  name: 'Trainer',
-  email: 'trainer@gmail.com',
-  phone_number: '+9779800000000',
-  roles: ['TRAINER'],
-  has_trainer_profile: true,
-  avatar: null,
-}
-
-const TEST_TOKEN =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTc2MDYxLCJpYXQiOjE3OTY1NzI0NjEsImp0aSI6ImQwYzFjMmZlYzM5ZDQ0YWJhOWVhZjFhY2EzNWYzNThjIiwidXNlcl9pZCI6ImJiYmJiYmJiLWJiYmItYmJiYi1iYmJiLWJiYmJiYmJiYmJiYiJ9.xhUDb_Jm1WPowhulJIjvPEOw4R6sauMGtyigtSNC6eI'
 
 const AuthContext = createContext()
 
@@ -46,8 +33,13 @@ const AuthContextProvider = ({ children }) => {
     setToken('')
   }
 
+  const updateUser = (updatedUser) => {
+    if (!updatedUser) return
+    localStorage.setItem('user', JSON.stringify(updatedUser))
+    setUser(updatedUser)
+  }
   return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
+    <AuthContext.Provider value={{ user, token, login, logout,updateUser }}>
       {children}
     </AuthContext.Provider>
   )

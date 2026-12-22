@@ -29,7 +29,7 @@ import ProfilePage from './pages/learner/ProfilePage'
 import TrainerLayout from './layouts/TrainerLayout'
 import TrainerDashboardPage from './pages/trainer/TrainerDashboardPage'
 import TrainerCoursesPage from './pages/trainer/TrainerCoursesPage'
-import CourseBuilderPage from './pages/trainer/manage_course/CourseBuilderPage'
+import NewCoursePage from './pages/trainer/manage_course/NewCoursePage'
 import CourseEditPage from './pages/trainer/manage_course/CourseEditPage'
 import CourseBasicPage from './pages/trainer/manage_course/CourseBasicPage'
 import CourseCurriculumPage from './pages/trainer/manage_course/CourseCurriculumPage'
@@ -106,7 +106,7 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <TrainerDashboardPage /> },
           { path: 'courses', element: <TrainerCoursesPage /> },
-          { path: 'courses/new', element: <CourseBuilderPage /> },
+          { path: 'courses/new', element: <NewCoursePage /> },
           {
             path: 'courses/:courseSlug',
             element: <CourseEditPage />,

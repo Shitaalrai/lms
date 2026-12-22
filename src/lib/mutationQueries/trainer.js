@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import api from "../../api/api";
 
 export const trainerOverview = () => ({
@@ -8,33 +9,40 @@ export const trainerOverview = () => ({
   },
 });
 
-export const trainerTransactions = ()=>(
+export const trainerTransactions = () => (
   {
-    queryKey:["trainerTransactions"],
-    queryFn: async ()=>{
+    queryKey: ["trainerTransactions"],
+    queryFn: async () => {
       const res = await api.get("/api/trainer/transactions/");
       return res.data;
     }
   }
 );
 
-export const trainerPayouts = ()=>(
+export const trainerPayouts = () => (
   {
-    queryKey:["trainerpayouts"],
-    queryFn: async ()=>{
+    queryKey: ["trainerpayouts"],
+    queryFn: async () => {
       const res = await api.get("/api/trainer/payouts/");
       return res.data;
     }
   }
 );
 
-export const trainerCourses = ()=>(
+export const trainerCourses = () => (
   {
-    queryKey:["trainercourses"],
-    queryFn: async ()=>{
+    queryKey: ["trainercourses"],
+    queryFn: async () => {
       const res = await api.get("/api/courses/me/?status=published");
       return res.data;
     }
 
   }
 )
+export const getAvatar = () => ({
+  queryKey: ['profile-avatar'],
+  queryFn: () => api.get('/api/profile/me/').then((res) => res.data),
+  select: (profile) => profile.avatar,
+  staleTime: 1000 * 60 * 30,
+  refetchInterval: 1000 * 60 * 30,
+})
