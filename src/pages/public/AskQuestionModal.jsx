@@ -24,14 +24,24 @@ const AskQuestionModal = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        const title = form.title.trim();
+        const content = form.content.trim();
+
+        if (!title) {
+            toast.error("Title is required.");
+            return;
+        }
+
+        if (content.length < 10) {
+            toast.error("Details must be at least 10 characters.");
+            return;
+        }
+
         const data = {
-            // ...form,
-            // tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
-            title:form.title,
-            content:form.content,
-            tags:tags,
+            title,
+            content,
+            tags,
         };
-        console.log(data);
         createQuestion.mutate(data);
     };
     const addTag = (tagText) => {
@@ -56,11 +66,11 @@ const AskQuestionModal = () => {
             return res.data;
         },
         onSuccess:()=>{
-            queryClient.invalidateQueries({queryKey:["formquestions"]});
+            queryClient.invalidateQueries({queryKey:["form-questions"]});
             toast.success("Question posted successfully!");
             onClose();
         },
-         onError: (error) => showError(error, 'Could not post question'),
+         onError: (error) => toast.error('Could not post question'),
     },
 )
 
