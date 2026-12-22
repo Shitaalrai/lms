@@ -4,9 +4,13 @@ import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import Badge from "../../components/ui/Badge";
 import { FiX } from "react-icons/fi";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import api from "../../api/api";
+import toast from "react-hot-toast";
 
 const AskQuestionModal = () => {
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
 
     const [form, setForm] = useState({ title: "", content: "" });
     const [tags, setTags] = useState(["React", "Node.js"]);
@@ -21,11 +25,14 @@ const AskQuestionModal = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         const data = {
-            ...form,
-            tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
+            // ...form,
+            // tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
+            title:form.title,
+            content:form.content,
+            tags:tags,
         };
         console.log(data);
-        onClose();
+        createQuestion.mutate(data);
     };
     const addTag = (tagText) => {
         const t = tagText.trim().replace(/^#/, "").toLowerCase();
@@ -42,6 +49,21 @@ const AskQuestionModal = () => {
             addTag(tagInput);
         }
     }
+
+    const createQuestion = useMutation({
+        mutationFn:async (questionData) =>{
+            const res = await api.post("/api/forum/questions/",questionData);
+            return res.data;
+        },
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["formquestions"]});
+            toast.success("Question posted successfully!");
+            onClose();
+        },
+         onError: (error) => showError(error, 'Could not post question'),
+    },
+)
+
     return (
         <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
@@ -109,7 +131,10 @@ const AskQuestionModal = () => {
                     <Button type="button" btnType="secondary" onClick={onClose}>
                         Cancel
                     </Button>
-                    <Button type="submit" btnType="primary">
+                    <Button type="submit" btnType="primary"
+                    
+                        isLoading={createQuestion.isPending}
+                    >
                         Post question
                     </Button>
                 </div>
