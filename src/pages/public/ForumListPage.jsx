@@ -7,18 +7,20 @@ import CommunityCard from '../../components/ui/CommunityCard'
 import Button from '../../components/ui/Button'
 import { FaPlus } from "react-icons/fa6";
 import Badge from '../../components/ui/Badge'
-import Avatar from '../../components/ui/Avatar'
 import { Link, Outlet } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { forumQuestion } from '../../lib/mutationQueries/local'
+import { forumQuestion, forumTags } from '../../lib/mutationQueries/local'
 import Loader from '../../components/ui/Loader'
 
 
 const ForumListPage = () => {
-const {data:forumQuestions,ispending} = useQuery(
-  forumQuestion()
-)
-if (ispending) return <Loader fullPage={true} label='' />
+  const { data: forumQuestions, isPending } = useQuery(
+    forumQuestion()
+  )
+  const { data: forumTagsData, isPending: isTagsPending } = useQuery(
+    forumTags()
+  )
+
 
 
 
@@ -27,7 +29,7 @@ if (ispending) return <Loader fullPage={true} label='' />
       <Section
         title={"Community Q&A"}
         subtitle={"Ask questions, Share questions, Learn together."}
-        
+
       >
         <div className="flex flex-col lg:flex-row gap-5 items-center">
           <div className="lg:w-[75%] w-full ">
@@ -46,18 +48,28 @@ if (ispending) return <Loader fullPage={true} label='' />
         </div>
 
         <div className=" flex flex-col gap-4 lg:grid lg:grid-cols-4 mt-5 lg:gap-x-2 ">
+
           <div className="col-span-3 flex flex-col gap-4">
-            {forumQuestions?.results?.map((question, index) => {
+            {
+              isPending && (<div className='flex justify-center items-center flex-1'>
+                <Loader fullPage={true} label='' />
+              </div>)
+            }
+            {forumQuestions?.results?.map((question) => {
               return (
                 <CommunityCard
                   key={question.id}
                   id={question.id}
                   title={question.title}
-                  upvotes={question.upvotes_count}
-                  ansCount={question.answers_count}
-                  authorName={question.author.name}
+                  content={question.content}
+                  upvotes={question.upvotes_count ?? 0}
+                  ansCount={question.answers_count ?? 0}
+                  authorName={question.author?.name ?? ""}
+                  authorId={question.author?.id}
                   uploaddate={question.created_at}
-                  tags={question.tags}
+                  tags={question.tags ?? []}
+                  avatar={question.author?.avatar || null}
+                  isUpvoted={question.is_upvoted_by_me ?? false}
                 />
               );
             })}
@@ -71,31 +83,33 @@ if (ispending) return <Loader fullPage={true} label='' />
             </Link>
             <div className="card flex flex-col gap-3">
               <p className="font-bold">Popular Tags</p>
-            
-              <div className="flex gap-2">
-                <Badge badgeType="draft">#next.js</Badge>
-                <Badge badgeType="draft">#react</Badge>
-                <Badge badgeType="draft">#python</Badge>
-              </div>
-              <div className="flex gap-2">
-                <Badge badgeType="draft">#sql</Badge>
-                <Badge badgeType="draft">#figma</Badge>
-                <Badge badgeType="draft">#ielts</Badge>
-                <Badge badgeType="draft">#flutter</Badge>
-              </div>
-              <div className="flex gap-2">
-                <Badge badgeType="draft">#excel</Badge>
-                <Badge badgeType="draft">#career</Badge>
-                <Badge badgeType="draft">#seo</Badge>
+
+              <div className="h-[116px] w-full overflow-y-auto">
+                {isTagsPending ? (
+                  <div className="flex h-full items-center justify-center">
+                    <Loader size="sm" label="" />
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap content-start gap-2">
+                    {(forumTagsData?.results ?? []).slice(0, 10).map((tag) => (
+                      <Badge key={tag.id} badgeType="draft">
+                        #{tag.slug ?? tag.name}
+                      </Badge>
+                    ))}
+                    {!forumTagsData?.results?.length && (
+                      <p className="text-[12px] text-gray-400">No tags yet.</p>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
-            
-            
-      
+
+
+
           </div>
         </div>
       </Section>
-       <Outlet /> 
+      <Outlet />
     </>
   );
 }
