@@ -7,6 +7,7 @@ import { FiEye, FiSave } from "react-icons/fi";
 import { useQuery } from "@tanstack/react-query";
 import api from "../../../api/api";
 import Loader from "../../../components/ui/Loader";
+import { getCategories } from "../../../lib/mutationQueries/trainer";
 
 const switchBar = [
   { title: "Basic", path: "basic" },
@@ -34,10 +35,7 @@ const CourseEditPage = () => {
       }
     }
   )
-  const { data: categoryList, isPending: categoryPending } = useQuery({
-    queryKey: ["course-categories-list"],
-    queryFn:()=> api.get("/api/courses/categories/").then((r) => r.data)
-  })
+  const { data: categoryList, isPending: categoryPending } = useQuery(getCategories())
   
   if (isPending || categoryPending) return <Loader label="" fullPage={true} />
   const badge = STATUS_BADGE[courseData.status] ?? STATUS_BADGE.draft;
