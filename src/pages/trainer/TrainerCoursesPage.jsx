@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import { CiFlag1 } from "react-icons/ci";
 import Button from "../../components/ui/Button";
-import { FaPlus } from "react-icons/fa6";
+import { FaPlus, FaStar } from "react-icons/fa6";
 import Badge from "../../components/ui/Badge";
 import { Link } from "react-router-dom";
 import { FiPlus } from "react-icons/fi";
@@ -273,12 +273,20 @@ const TrainerCoursesPage = () => {
                     <div className="flex flex-col lg:flex-row gap-4">
                       <div>
                         <img
-                          src={info.thumbnail}
-                          alt="picture"
-                          className="w-18 h-12 rounded-lg"
+                          src={info.thumbnail || "/images/no-image.svg"}
+                          alt={info.thumbnail ? info.title : "No image available"}
+                          className="w-18 h-12 rounded-lg object-cover"
                         />
                       </div>
-                      <div>
+                      <div className="relative pr-5">
+                        {info.is_featured && (
+                          <span
+                            title="Featured"
+                            className="absolute top-0 right-0 text-amber-600"
+                          >
+                            <FaStar size={12} aria-label="Featured" />
+                          </span>
+                        )}
                         <p className="text-[16px] font-bold">{info.title}</p>
                         <p className="text-[12px] text-gray-400">
                           {info.total_lessons} lessons
@@ -294,8 +302,10 @@ const TrainerCoursesPage = () => {
                   <td className=" py-4.5 px-5 font-semibold">
                     {info.total_students == 0 ? "_" : info.total_students}
                   </td>
-                  <td className=" py-4.5 px-5 ">
-                    {`Rs. ${info.price_detail?.amount}`}
+                  <td className="py-4.5 px-5 whitespace-nowrap">
+                    {info.price_detail?.amount != null
+                      ? `Rs. ${info.price_detail.amount}`
+                      : "_"}
                   </td>
                   <td className="py-4 px-5 font-semibold">
                     <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
