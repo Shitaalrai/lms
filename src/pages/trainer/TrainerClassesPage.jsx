@@ -3,7 +3,8 @@ import DashboardSectionHeader from "../../components/ui/DashboardSectionHeader";
 import { SlCamrecorder } from "react-icons/sl";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import Input from "../../components/ui/Input";
+import Loader from "../../components/ui/Loader";
+import { FiPlus } from "react-icons/fi";
 import { format, parseISO } from "date-fns";
 import { useQuery } from "@tanstack/react-query";
 import api from "../../api/api";
@@ -12,69 +13,32 @@ import EditClassModal from "../../components/modals/EditClassModal";
 export const formatDateTime = (date) =>
   format(parseISO(date), "MMM d, yyyy '·' h:mm a");
 
-const TrainerClassesPage = () => {
-  const onlineClasses = [
-    {
-      id: "oc-001",
-      title: "Live Q&A: Next.js routing",
-      description:
-        "Bring your routing questions. We will cover the app router and layouts.",
-      platform: "google_meet",
-      meeting_url: "https://meet.google.com/abc-defg-hij",
-      start_at: "2026-12-12T13:15:00Z",
-      end_at: "2026-12-12T14:15:00Z",
-      status: "scheduled",
-      created_at: "2026-12-05T08:00:00Z",
-      updated_at: "2026-12-05T08:00:00Z",
-    },
-    {
-      id: "oc-002",
-      title: "Project review workshop",
-      description: "Share your project and get feedback live.",
-      platform: "zoom",
-      meeting_url: "https://zoom.us/j/123456789",
-      start_at: "2026-12-19T12:45:00Z",
-      end_at: "2026-12-19T14:15:00Z",
-      status: "scheduled",
-      created_at: "2026-12-06T09:30:00Z",
-      updated_at: "2026-12-06T09:30:00Z",
-    },
-    {
-      id: "oc-003",
-      title: "Intro to React (kick-off)",
-      description: "",
-      platform: "google_meet",
-      meeting_url: "https://meet.google.com/xyz-uvwx-rst",
-      start_at: "2026-11-28T13:15:00Z",
-      end_at: "2026-11-28T14:15:00Z",
-      status: "scheduled",
-      created_at: "2026-11-20T07:10:00Z",
-      updated_at: "2026-11-20T07:10:00Z",
-    },
-    {
-      id: "oc-004",
-      title: "Figma auto-layout deep dive",
-      description: "Cancelled because the trainer is unavailable.",
-      platform: "other",
-      meeting_url: "https://teams.microsoft.com/l/meetup-join/abc",
-      start_at: "2026-12-15T11:00:00Z",
-      end_at: "2026-12-15T12:00:00Z",
-      status: "cancelled",
-      created_at: "2026-12-01T10:00:00Z",
-      updated_at: "2026-12-07T06:00:00Z",
-    },
-  ];
+const TrainerClassesPage = ({ courseId }) => {
   const statusBadge = {
     scheduled: "review",
     cancelled: "rejected",
   };
-  // GET /api/courses/{course_id}/online-classes/
-  const [edit, setisEdit] = useState(null)
+  const [classModal, setClassModal] = useState(null);
+
+  const { data: onlineClasses = [], isPending } = useQuery({
+    queryKey: ["course-online-classes", courseId],
+    queryFn: async () => {
+      const res = await api.get(`/api/courses/${courseId}/online-classes/`);
+      return res.data;
+    },
+    enabled: Boolean(courseId),
+  });
+
   return (
     <>
       <DashboardSectionHeader
         title="Online Classes"
         subtitle="Schedule and track your live sessions."
+        action={
+          <Button btnType="primary" onClick={() => setClassModal({})}>
+            <FiPlus /> Add class
+          </Button>
+        }
       />
       <div className="flex mt-6 flex-col md:flex-row gap-6">
         <div className="w-full text-[12px] overflow-y-scroll lg:overflow-hidden lg:text-[14px] hide-scrollbar">
@@ -88,44 +52,71 @@ const TrainerClassesPage = () => {
                 <th className=" py-4.5 px-5 font-semibold"></th>
               </tr>
             </thead>
-            {onlineClasses.map((info) => {
-              return (
-                <tbody className="bg-white">
-                  <tr>
+            <tbody className="bg-white">
+              {!courseId ? (
+                <tr>
+                  <td colSpan={5} className="py-8 px-5 text-center text-gray-400">
+                    Open a course to manage its online classes.
+                  </td>
+                </tr>
+              ) : isPending ? (
+                <tr>
+                  <td colSpan={5} className="py-4">
+                    <Loader label="" />
+                  </td>
+                </tr>
+              ) : onlineClasses.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="py-8 px-5 text-center text-gray-400">
+                    No online classes scheduled yet.
+                  </td>
+                </tr>
+              ) : (
+                onlineClasses.map((info) => (
+                  <tr key={info.id}>
                     <td className="py-4.5 px-5 font-semibold">
                       <div>
                         <span className="flex items-center gap-2">
                           <div className="h-[34px] w-[34px] flex justify-center items-center rounded-lg bg-primary/10 text-primary">
                             <SlCamrecorder size={20} />
                           </div>
-
                           {info.title}
                         </span>
                       </div>
                     </td>
-                    <td className=" py-4.5 px-5  text-gray-500">
-                      {formatDateTime(info.created_at)}
+                    <td className=" py-4.5 px-5  text-gray-500 whitespace-nowrap">
+                      {formatDateTime(info.start_at)}
                     </td>
                     <td className=" py-4.5 px-5 capitalize font-semibold text-nowrap">
-                      {info.platform.replace("_", " ")}
+                      {info.platform?.replace("_", " ")}
                     </td>
                     <td className=" py-4.5 px-5 capitalize  text-gray-500">
-                      <Badge badgeType={statusBadge[info.status]}>
+                      <Badge badgeType={statusBadge[info.status] ?? "pending"}>
                         {info.status}
                       </Badge>
                     </td>
-                    <td className="flex justify-center items-center  gap-2 py-4.5 px-5 font-semibold">
-                      <Button btnType="secondary" onClick={() => setisEdit(info)}>Edit</Button>
+                    <td className="py-4.5 px-5 font-semibold">
+                      <div className="flex justify-center items-center gap-2">
+                        <Button
+                          btnType="secondary"
+                          onClick={() => setClassModal(info)}
+                        >
+                          Edit
+                        </Button>
+                      </div>
                     </td>
                   </tr>
-                </tbody>
-              );
-            })}
+                ))
+              )}
+            </tbody>
           </table>
         </div>
-        {
-          edit && <EditClassModal onlineClass={edit}  onClose={() => setisEdit(null)} />
-        }
+        {classModal && (
+          <EditClassModal
+            onlineClass={classModal}
+            onClose={() => setClassModal(null)}
+          />
+        )}
       </div>
     </>
   );
