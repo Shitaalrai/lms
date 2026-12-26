@@ -7,8 +7,9 @@ import Badge from "../../components/ui/Badge";
 import { Link } from "react-router-dom";
 import { FiPlus } from "react-icons/fi";
 import Tag from "../../components/ui/Tag";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import api from "../../api/api";
+import toast from "react-hot-toast";
 import Loader from "../../components/ui/Loader";
 
 const TrainerCoursesPage = () => {
@@ -183,9 +184,30 @@ const TrainerCoursesPage = () => {
     rejected: "rejected",
     draft: "draft",
   };
+  const queryClient = useQueryClient();
   const { data, isPending } = useQuery({
     queryKey: ["trainer-courses"],
     queryFn: () => trainerCourses(),
+  });
+
+  const submitForReview = useMutation({
+    mutationFn: (courseId) =>
+      api.post(`/api/courses/${courseId}/submit-for-review/`),
+    onSuccess: () => {
+      toast.success("Course submitted for review.");
+      queryClient.invalidateQueries({ queryKey: ["trainer-courses"] });
+      queryClient.invalidateQueries({ queryKey: ["Single-Course-Data"] });
+    },
+    onError: (error) => {
+      const data = error?.response?.data;
+      const message =
+        typeof data?.detail === "string"
+          ? data.detail
+          : typeof data === "string"
+            ? data
+            : "Could not submit course for review.";
+      toast.error(message);
+    },
   });
 
   const trainerCourses = async () => {
@@ -268,7 +290,7 @@ const TrainerCoursesPage = () => {
             {getFilteredCourses.length == 0 && <tr><td colSpan={5} className="px-5 py-10 text-center text-[13px] text-gray-500"> No Courses found.</td></tr>}
             {getFilteredCourses.map((info) => {
               return (
-                <tr>
+                <tr key={info.id}>
                   <td className=" py-4.5 px-5 font-semibold">
                     <div className="flex flex-col lg:flex-row gap-4">
                       <div>
@@ -316,7 +338,17 @@ const TrainerCoursesPage = () => {
                       )}
 
                       {info.status === "draft" && (
-                        <Button btnType="primary">Submit for review</Button>
+                        <Button
+                          btnType="primary"
+                          isLoading={
+                            submitForReview.isPending &&
+                            submitForReview.variables === info.id
+                          }
+                          disabled={submitForReview.isPending}
+                          onClick={() => submitForReview.mutate(info.id)}
+                        >
+                          Submit for review
+                        </Button>
                       )}
                     </div>
                   </td>

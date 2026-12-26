@@ -194,3 +194,63 @@ captions/sub-text:14px
 .courseBefore{
   @apply relative  pb-5 before:absolute  before:transition-all before:duration-200 before:content-[""] before:h-0.5  before:-inset-x-[6px]  before:-bottom-px before:bg-primary
 }
+
+.articleClass {
+  @apply max-h-[420px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-[14px] leading-relaxed text-slate-700;
+}
+
+.articleClass p {
+  @apply mb-2;
+}
+
+.articleClass a {
+  @apply text-primary underline;
+}
+
+.articleClass blockquote {
+  @apply border-l-2 border-slate-300 pl-3 italic;
+}
+
+.articleClass h1 {
+  @apply mb-2 text-xl font-bold;
+}
+
+.articleClass h2 {
+  @apply mb-2 text-lg font-semibold;
+}
+
+.articleClass h3 {
+  @apply mb-1.5 text-base font-semibold;
+}
+
+.articleClass img {
+  @apply max-w-full rounded-lg;
+}
+
+.articleClass li {
+  @apply ml-5;
+}
+
+.articleClass ol {
+  @apply list-decimal;
+}
+
+.articleClass ul {
+  @apply list-disc;
+}
+
+.articleClass pre {
+  @apply overflow-x-auto rounded-lg bg-slate-900 p-3 text-slate-100;
+}
+
+.lesson-icon-btn {
+  @apply flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100;
+}
+
+.lesson-menu-item {
+  @apply flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.lesson-menu-item-danger {
+  @apply text-red-600 hover:bg-red-50;
+}
