@@ -131,7 +131,7 @@ const CoursePricingPage = () => {
                 <p className="text-sm text-gray-500">Price</p>
                 <p className="text-md font-semibold">Rs. {price.amount || "0"}</p>
               </div>
-              <div className="flex justify-between items-center border-b border-gray-400">
+              <div className="flex justify-between items-center border-b pb-2 border-gray-400">
                 <p className="text-sm text-gray-500">Discount</p>
                 <p className="text-md text-red-600 font-semibold">
                   - Rs. {price.discount || "0"}
@@ -160,28 +160,7 @@ const CoursePricingPage = () => {
         </form>
       </div>
       <div>
-        <div className=" flex flex-col gap-2 w-full lg:w-[30rem] card">
-          <div className="border-b border-gray-300 p-1">
-            <p className="text-lg font-bold">Free videos</p>
-          </div>
-          <div>
-            <p className="text-md font-extrabold">
-              Make all videos free to watch
-            </p>
-            <div className="flex justify-between items-center">
-              <p className="text-sm text-gray-400">
-                Learner can watch every lesson video without buying the course.
-              </p>
-              <span className="cursor-pointer" onClick={OnToggleclick}>
-                {toggle ? (
-                  <IoToggle size={40} color="purple" />
-                ) : (
-                  <PiToggleLeftFill size={40} color="gray" />
-                )}
-              </span>
-            </div>
-          </div>
-        </div>
+       
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import React from 'react'
 import { FiX } from 'react-icons/fi'
 
-const Modal = ({ title, subtitle, onClose, children }) => {
+const Modal = ({ title, subtitle, onClose, children, className = 'max-w-md' }) => {
   return (
     <div
       onClick={onClose}
@@ -9,7 +9,7 @@ const Modal = ({ title, subtitle, onClose, children }) => {
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className='w-full max-w-md rounded-2xl bg-white p-6'
+        className={`w-full ${className} rounded-2xl bg-white p-6`}
       >
         <div className='flex items-start justify-between gap-3'>
           <div>
