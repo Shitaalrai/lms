@@ -31,7 +31,9 @@ export const trainerPayouts = () => (
 
 export const trainerCourses = () => (
   {
-    queryKey: ["trainer-courses"],
+    // Separate key from the all-courses query on TrainerCoursesPage,
+    // so published-only and all-status lists do not overwrite each other.
+    queryKey: ["trainer-courses", "published"],
     queryFn: async () => {
       const res = await api.get("/api/courses/me/?status=published");
       return res.data;
