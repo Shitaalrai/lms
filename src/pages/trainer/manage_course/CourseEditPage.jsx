@@ -18,10 +18,11 @@ const switchBar = [
 ];
 
 const STATUS_BADGE = {
-  draft: { type: "pending", label: "Draft" },
-  in_review: { type: "review", label: "In review" },
-  published: { type: "published", label: "Published" },
+  draft: { type: "draft", label: "Draft" },
+  in_review: { type: "pending", label: "Pending review" },
+  published: { type: "published", label: "Approved" },
   rejected: { type: "rejected", label: "Rejected" },
+  archived: { type: "draft", label: "Archived" },
 };
 
 const CourseEditPage = () => {
