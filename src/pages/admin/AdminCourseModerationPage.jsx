@@ -9,9 +9,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { adminCoursesQuery } from '../../lib/mutationQueries/Admin'
 import api from '../../api/api'
 import toast from 'react-hot-toast'
-import { prompt } from 'react-confirm-alert'
 import { confirmModal } from '../../components/helpers/confirmModal'
 import CourseViewModal from '../../components/modals/CourseViewModal'
+import RejectCourseModal from '../../components/modals/RejectCourseModal'
 
 const statusStyles = {
   published: { label: 'Published', badge: 'published' },
@@ -28,6 +28,7 @@ const filters = ['All', 'in_review', 'published', 'rejected', 'draft', 'archived
 const AdminCourseModerationPage = () => {
   const [selectedFilter, setSelectedFilter] = useState('All')
   const [selectedCourse, setSelectedCourse] = useState(null)
+  const [rejectTarget, setRejectTarget] = useState(null)
 
   const queryClient = useQueryClient();
   const { data, isPending } = useQuery(adminCoursesQuery())
@@ -62,17 +63,6 @@ const AdminCourseModerationPage = () => {
       toast.error(error?.response?.data?.detail ?? "Could not approve course."),
   })
 
-  const rejectCourse = useMutation({
-    mutationFn: ({ id, reason }) =>
-      api.post(`/api/admin/courses/${id}/reject/`, { reason }),
-    onSuccess: () => {
-      toast.success("Course rejected.")
-      refreshCourses()
-    },
-    onError: (error) =>
-      toast.error(error?.response?.data?.detail ?? "Could not reject course."),
-  })
-  
   if (isPending) {
     return <Loader label='' fullPage={true} />
   }
@@ -104,25 +94,6 @@ const AdminCourseModerationPage = () => {
       () => approveCourse.mutate(course.id),
     )
   }
-
-  const askReject = async (course) => {
-    const reason = await prompt({
-      title: 'Reject course?',
-      message: `${course.title} will be rejected. Tell the trainer what to fix.`,
-      label: 'Rejection reason',
-      inputProps: {
-        maxLength: 1000,
-        placeholder: 'e.g. Add a thumbnail and at least 5 lessons.',
-      },
-      submitLabel: 'Reject',
-      cancelLabel: 'Cancel',
-      validate: (value) =>
-        value.trim() ? null : 'Rejection reason is required.',
-    })
-    if (!reason) return
-    rejectCourse.mutate({ id: course.id, reason: reason.trim() })
-  }
-
 
   return (
     <>
@@ -233,10 +204,7 @@ const AdminCourseModerationPage = () => {
                                 approveCourse.isPending &&
                                 approveCourse.variables === course.id
                               }
-                              disabled={
-                                approveCourse.isPending ||
-                                rejectCourse.isPending
-                              }
+                              disabled={approveCourse.isPending}
                               onClick={() => askApprove(course)}
                             >
                               Approve
@@ -244,15 +212,8 @@ const AdminCourseModerationPage = () => {
                             <Button
                               btnType='reject'
                               className='h-8 px-3 text-[12px]'
-                              isLoading={
-                                rejectCourse.isPending &&
-                                rejectCourse.variables?.id === course.id
-                              }
-                              disabled={
-                                approveCourse.isPending ||
-                                rejectCourse.isPending
-                              }
-                              onClick={() => askReject(course)}
+                              disabled={approveCourse.isPending}
+                              onClick={() => setRejectTarget(course)}
                             >
                               Reject
                             </Button>
@@ -292,6 +253,14 @@ const AdminCourseModerationPage = () => {
         <CourseViewModal
           course={selectedCourse}
           onClose={() => setSelectedCourse(null)}
+        />
+      )}
+
+      {rejectTarget && (
+        <RejectCourseModal
+          key={rejectTarget.id}
+          course={rejectTarget}
+          onClose={() => setRejectTarget(null)}
         />
       )}
     </>
