@@ -77,7 +77,7 @@ const PayoutMethodsPage = () => {
       const url = "/api/trainer/payment-methods/"
       return isEdit ?
         api.patch(`${url}${isEdit}/`, methodData) :
-        api.post(url, formData)
+        api.post(url, methodData)
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: methodsKey });
